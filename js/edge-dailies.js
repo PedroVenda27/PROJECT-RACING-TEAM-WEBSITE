@@ -9,19 +9,29 @@
    ===================================================================== */
 const EDGE_DAILIES = {
   updated: "2026-11-30",
-  updatedAt: "2026-11-30T00:18:00+00:00",
+  updatedAt: "2026-11-30T18:26:00+00:00",
   races: [
-    {"type":"A","id":702,"week":48,"year":2026,"from":"2026-11-23 08:00:00","to":"2026-11-30 07:59:59","track":"Kyoto Driving Park — Miyabi","car":"Gran Turismo Racing Kart 125 Shifter","tyres":"SS","lead":44041,"leader":"BW-_ららぴぴ","players":32250,"url":"https://www.dg-edge.com/events/dailies/week-48-2026-race-a-kyoto-driving-park-miyabi/702"},
-    {"type":"B","id":703,"week":48,"year":2026,"from":"2026-11-23 08:00:00","to":"2026-11-30 07:59:59","track":"Kyoto Driving Park — Yamagiwa","car":"Gr.4","tyres":"RM","lead":101722,"leader":"RTR_Nyjah","players":45448,"url":"https://www.dg-edge.com/events/dailies/week-48-2026-race-b-kyoto-driving-park-yamagiwa/703"},
-    {"type":"C","id":704,"week":48,"year":2026,"from":"2026-11-23 08:00:00","to":"2026-11-30 07:59:59","track":"24 Heures du Mans Racing Circuit","car":"Gr.1","tyres":"RM, IM, W","lead":207189,"leader":"K. Drumont","players":26766,"url":"https://www.dg-edge.com/events/dailies/week-48-2026-race-c-24-heures-du-mans-racing-circuit/704"}
+    {"type":"A","id":711,"week":49,"year":2026,"from":"2026-11-30 08:00:00","to":"2026-12-07 07:59:59","track":"Sardegna - Road Track","car":"Toyota 2000GT '67","tyres":"CM","lead":134585,"leader":"AT__1826","players":2943,"url":"https://www.dg-edge.com/events/dailies/week-49-2026-race-a-sardegna-road-track/711"},
+    {"type":"B","id":712,"week":49,"year":2026,"from":"2026-11-30 08:00:00","to":"2026-12-07 07:59:59","track":"SUGO International Racing Course","car":"Gr.3","tyres":"RS","lead":76218,"leader":"ごとう@youtube","players":8900,"url":"https://www.dg-edge.com/events/dailies/week-49-2026-race-b-sugo-international-racing-course/712"},
+    {"type":"C","id":713,"week":49,"year":2026,"from":"2026-11-30 08:00:00","to":"2026-12-07 07:59:59","track":"Autodrome Lago Maggiore — Full Course","car":"Gr.4","tyres":"RS","lead":123738,"leader":"Wiilly66","players":6055,"url":"https://www.dg-edge.com/events/dailies/week-49-2026-race-c-autodrome-lago-maggiore-full-course/713"}
   ],
   times: {
-    "Wilson_TheFirst": {"B":{"ms":103760,"time":"01:43.760","pos":2173,"posPT":30,"car":"Lamborghini Huracán Gr.4"},"A":{"ms":44425,"time":"00:44.425","pos":398,"posPT":9,"car":"Gran Turismo Racing Kart 125 Shifter"}},
-    "laferia777": {"B":{"ms":107117,"time":"01:47.117","pos":27721,"posPT":437,"car":"Lamborghini Huracán Gr.4"}},
-    "KajuNN": {"B":{"ms":102786,"time":"01:42.786","pos":231,"posPT":2,"car":"Lamborghini Huracán Gr.4"}},
-    "FVenda117": {"B":{"ms":104116,"time":"01:44.116","pos":3832,"posPT":59,"car":"Lamborghini Huracán Gr.4"},"A":{"ms":44440,"time":"00:44.440","pos":430,"posPT":10,"car":"Gran Turismo Racing Kart 125 Shifter"}}
+    "pandafrass": {"B":{"ms":77472,"time":"01:17.472","pos":291,"posPT":2,"car":"Subaru BRZ GT300 '21"}},
+    "KajuNN": {"C":{"ms":124988,"time":"02:04.988","pos":113,"posPT":4,"car":"Audi TT Cup '16"}}
   },
   history: [
+    { week: 48, year: 2026,
+      races: [
+        {"type":"A","id":702,"week":48,"year":2026,"from":"2026-11-23 08:00:00","to":"2026-11-30 07:59:59","track":"Kyoto Driving Park — Miyabi","car":"Gran Turismo Racing Kart 125 Shifter","tyres":"SS","lead":44041,"leader":"BW-_ららぴぴ","players":32250,"url":"https://www.dg-edge.com/events/dailies/week-48-2026-race-a-kyoto-driving-park-miyabi/702"},
+        {"type":"B","id":703,"week":48,"year":2026,"from":"2026-11-23 08:00:00","to":"2026-11-30 07:59:59","track":"Kyoto Driving Park — Yamagiwa","car":"Gr.4","tyres":"RM","lead":101722,"leader":"RTR_Nyjah","players":45448,"url":"https://www.dg-edge.com/events/dailies/week-48-2026-race-b-kyoto-driving-park-yamagiwa/703"},
+        {"type":"C","id":704,"week":48,"year":2026,"from":"2026-11-23 08:00:00","to":"2026-11-30 07:59:59","track":"24 Heures du Mans Racing Circuit","car":"Gr.1","tyres":"RM, IM, W","lead":207189,"leader":"K. Drumont","players":26766,"url":"https://www.dg-edge.com/events/dailies/week-48-2026-race-c-24-heures-du-mans-racing-circuit/704"}
+      ],
+      times: {
+        "Wilson_TheFirst": {"B":{"ms":103760,"time":"01:43.760","pos":2173,"posPT":30,"car":"Lamborghini Huracán Gr.4"},"A":{"ms":44425,"time":"00:44.425","pos":398,"posPT":9,"car":"Gran Turismo Racing Kart 125 Shifter"}},
+        "laferia777": {"B":{"ms":107117,"time":"01:47.117","pos":27721,"posPT":437,"car":"Lamborghini Huracán Gr.4"}},
+        "KajuNN": {"B":{"ms":102786,"time":"01:42.786","pos":231,"posPT":2,"car":"Lamborghini Huracán Gr.4"}},
+        "FVenda117": {"B":{"ms":104116,"time":"01:44.116","pos":3832,"posPT":59,"car":"Lamborghini Huracán Gr.4"},"A":{"ms":44440,"time":"00:44.440","pos":430,"posPT":10,"car":"Gran Turismo Racing Kart 125 Shifter"}}
+      } },
     { week: 47, year: 2026,
       races: [
         {"type":"A","id":698,"week":47,"year":2026,"from":"2026-11-16 08:00:00","to":"2026-11-23 07:59:59","track":"Blue Moon Bay Speedway — Infield A","car":"Gr.4","tyres":"RM","lead":72136,"leader":"RTR_Nyjah","players":31863,"url":"https://www.dg-edge.com/events/dailies/week-47-2026-race-a-blue-moon-bay-speedway-infield-a/698"},
