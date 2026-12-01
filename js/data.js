@@ -1082,7 +1082,7 @@ const SITE_DATA = {
        ───────────────────────────────────────────── */
     {
       competition: "lpgt",
-      title: "Liga Portugal GT",
+      title: "Liga Portugal GT 2026",
       subtitle: "Gran Turismo 7 · GT6 · Competição Externa · Após Ronda 5 (provisória)",
       logo: "images/LPGT_WORLDSERIES_LOGO.jpg",
       type: "drivers-external",
