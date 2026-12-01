@@ -103,6 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </tr>
       `;
     }).join("");
+    const rowsHTML = rows || `<tr><td class="cell-dns" colspan="${s.roundLabels.length + 4}" style="padding:1.2rem;text-align:center;">${s.emptyLabel || "Sem resultados ainda."}</td></tr>`;
 
     // competitions with s.teams get Pilotos / Equipas buttons over one table
     const viewTabs = s.teams ? `
@@ -126,7 +127,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <th class="th-total">Total</th>
               </tr>
             </thead>
-            <tbody>${rows}</tbody>
+            <tbody>${rowsHTML}</tbody>
           </table>
         </div>
       </div>

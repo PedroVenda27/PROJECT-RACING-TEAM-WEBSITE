@@ -1026,6 +1026,54 @@ const SITE_DATA = {
     },
 
     /* ─────────────────────────────────────────────
+       LPGT 2027 — Liga Portugal GT · Sprint Series (external, 6 rondas).
+       Championship table fills in from R1 (janeiro 2027). The time-trial
+       sessions (tomadas de tempos) come first as their own "round".
+       ───────────────────────────────────────────── */
+    {
+      competition: "lpgt2027",
+      title: "LPGT 2027 · Liga Portugal GT",
+      subtitle: "Gran Turismo 7 · Sprint Series · Competição Externa · 6 rondas · janeiro a junho de 2027",
+      logo: "images/LOGO%20LPGTEVENTS.png",
+      type: "drivers",
+      nullLabel: "—",
+      emptyLabel: "A classificação do campeonato começa na 1.ª ronda (SUGO, 11 a 15 de janeiro de 2027).",
+      raceLegend: "Liga Portugal GT 2027 · Sprint Series",
+      roundLabels: ["R1", "R2", "R3", "R4", "R5", "R6"],
+      roundFlags: ["jp", "gb", "es", "de", "at", "be"],
+      drivers: [],
+      raceResults: [
+        { round: 1, label: "Ronda 1", date: "11–15 Jan 2027", track: "SUGO", sessions: [ { type: "race", label: "Corrida", results: [] } ] },
+        { round: 2, label: "Ronda 2", date: "8–12 Fev 2027", track: "Brands Hatch", sessions: [ { type: "race", label: "Corrida", results: [] } ] },
+        { round: 3, label: "Ronda 3", date: "8–12 Mar 2027", track: "Barcelona-Catalunya", sessions: [ { type: "race", label: "Corrida", results: [] } ] },
+        { round: 4, label: "Ronda 4", date: "12–16 Abr 2027", track: "Nürburgring GP", sessions: [ { type: "race", label: "Corrida", results: [] } ] },
+        { round: 5, label: "Ronda 5", date: "3–7 Mai 2027", track: "Red Bull Ring", sessions: [ { type: "race", label: "Corrida", results: [] } ] },
+        { round: 6, label: "Ronda 6", date: "31 Mai – 4 Jun 2027", track: "Circuit de Spa-Francorchamps", sessions: [ { type: "race", label: "Corrida", results: [] } ] }
+      ]
+    },
+
+    {
+      competition: "taca2027",
+      title: "LPGT 2027 · Taça de Portugal GT",
+      subtitle: "Gran Turismo 7 · Taça · Competição Externa · 5 eliminatórias · fevereiro a junho de 2027",
+      logo: "images/LOGO%20LPGTEVENTS.png",
+      type: "drivers",
+      nullLabel: "—",
+      emptyLabel: "A Taça começa na 1.ª eliminatória (15 a 18 de fevereiro de 2027).",
+      raceLegend: "Taça de Portugal GT 2027 · eliminatórias",
+      roundLabels: ["E1", "E2", "E3", "E4", "E5"],
+      drivers: [],
+      raceResults: [
+        { round: 1, label: "1.ª Eliminatória", date: "15–18 Fev 2027", track: "A definir", sessions: [ { type: "race", label: "Corrida", results: [] } ] },
+        { round: 2, label: "2.ª Eliminatória", date: "15–18 Mar 2027", track: "A definir", sessions: [ { type: "race", label: "Corrida", results: [] } ] },
+        { round: 3, label: "3.ª Eliminatória", date: "5–9 Abr 2027", track: "A definir", sessions: [ { type: "race", label: "Corrida", results: [] } ] },
+        { round: 4, label: "4.ª Eliminatória", date: "17–19 Mai 2027", track: "A definir", sessions: [ { type: "race", label: "Corrida", results: [] } ] },
+        { round: 5, label: "5.ª Eliminatória", date: "7–8 Jun 2027", track: "A definir", sessions: [ { type: "race", label: "Corrida", results: [] } ] }
+      ]
+    },
+
+
+    /* ─────────────────────────────────────────────
        Liga Portugal GT — EXTERNAL competition. This is not run by
        RTP; only Pedro Venda races here for us, everyone else races
        for other teams. We only get a periodic overall standings
