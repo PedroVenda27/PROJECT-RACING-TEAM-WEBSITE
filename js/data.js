@@ -1032,7 +1032,7 @@ const SITE_DATA = {
        ───────────────────────────────────────────── */
     {
       competition: "lpgt2027",
-      title: "LPGT 2027 · Liga Portugal GT",
+      title: "Liga Portugal GT 2027",
       subtitle: "Gran Turismo 7 · Sprint Series · Competição Externa · 6 rondas · janeiro a junho de 2027",
       logo: "images/LOGO%20LPGTEVENTS.png",
       type: "drivers",
@@ -1054,7 +1054,7 @@ const SITE_DATA = {
 
     {
       competition: "taca2027",
-      title: "LPGT 2027 · Taça de Portugal GT",
+      title: "Taça Portugal GT 2027",
       subtitle: "Gran Turismo 7 · Taça · Competição Externa · 5 eliminatórias · fevereiro a junho de 2027",
       logo: "images/LOGO%20LPGTEVENTS.png",
       type: "drivers",
