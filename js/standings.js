@@ -153,7 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!raceResultsState[compId]) {
       // open on the latest round that already has results (later ones may be placeholders)
       const done = s.raceResults.map(r => r.sessions.some(x => x.results && x.results.length)).lastIndexOf(true);
-      const roundIdx = done >= 0 ? done : s.raceResults.length - 1;
+      const roundIdx = done >= 0 ? done : 0;
       raceResultsState[compId] = { roundIdx, raceIdx: firstSessionWithResults(s.raceResults[roundIdx]) };
     }
     const roundTabs = s.raceResults.map((r, i) => `
@@ -864,7 +864,20 @@ document.addEventListener("DOMContentLoaded", () => {
     ? SITE_DATA.standings.filter(s => compFilter.includes(s.competition))
     : SITE_DATA.standings;
 
-  contentEl.innerHTML = standingsToShow.map(renderCompetition).join("");
+  // optional switch between the competitions of one page (e.g. LPGT 2027: Liga | Taça)
+  const switchLabels = contentEl.dataset.switch ? contentEl.dataset.switch.split("|") : null;
+  if (switchLabels && standingsToShow.length > 1) {
+    contentEl.innerHTML = `<div class="standings-tabs comp-switch" style="margin-bottom:1.5rem;">${standingsToShow.map((c, i) =>
+        `<button type="button" class="standings-tab comp-switch-btn${i === 0 ? " active" : ""}" data-pane="${i}">${switchLabels[i] || c.title}</button>`).join("")}</div>` +
+      standingsToShow.map((c, i) => `<div class="comp-pane" data-pane="${i}"${i ? " hidden" : ""}>${renderCompetition(c)}</div>`).join("");
+    contentEl.addEventListener("click", e => {
+      const b = e.target.closest(".comp-switch-btn"); if (!b) return;
+      contentEl.querySelectorAll(".comp-switch-btn").forEach(x => x.classList.toggle("active", x === b));
+      contentEl.querySelectorAll(".comp-pane").forEach(p => { p.hidden = p.dataset.pane !== b.dataset.pane; });
+    });
+  } else {
+    contentEl.innerHTML = standingsToShow.map(renderCompetition).join("");
+  }
 
   contentEl.addEventListener("click", (e) => {
     const viewBtn = e.target.closest(".st-view-tab");
