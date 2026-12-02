@@ -1038,11 +1038,28 @@ const SITE_DATA = {
       type: "drivers",
       nullLabel: "—",
       emptyLabel: "A classificação do campeonato começa na 1.ª ronda (SUGO, 11 a 15 de janeiro de 2027).",
-      raceLegend: "Liga Portugal GT 2027 · Sprint Series",
+      raceLegend: "Tomada de tempos: ordenada pela melhor volta · Peugeot RCZ Gr.3 · a laranja os pilotos RTP",
       roundLabels: ["R1", "R2", "R3", "R4", "R5", "R6"],
       roundFlags: ["jp", "gb", "es", "de", "at", "be"],
       drivers: [],
       raceResults: [
+        {
+          round: 0,
+          label: "Tomada de Tempos",
+          date: "30 Nov – 4 Dez 2026",
+          track: "Dragon Trail — Jardins (invertida)",
+          car: "Peugeot RCZ Gr.3",
+          sessions: [
+            {
+              type: "qualifying",
+              label: "TT 01/12",
+              results: [
+                { pos: 1, name: "Wilson Barreto", driverRef: "Wilson Barreto", psnId: "Barreto", gap: "—", bestLap: "1:31.215", penalty: "", fastestLap: true, ourDriver: true },
+                { pos: 3, name: "Pedro Venda", driverRef: "Pedro Venda", psnId: "FVenda117", gap: "+00.757", bestLap: "1:31.972", penalty: "", fastestLap: false, ourDriver: true }
+              ]
+            }
+          ]
+        },
         { round: 1, label: "Ronda 1", date: "11–15 Jan 2027", track: "SUGO", sessions: [ { type: "race", label: "Corrida", results: [] } ] },
         { round: 2, label: "Ronda 2", date: "8–12 Fev 2027", track: "Brands Hatch", sessions: [ { type: "race", label: "Corrida", results: [] } ] },
         { round: 3, label: "Ronda 3", date: "8–12 Mar 2027", track: "Barcelona-Catalunya", sessions: [ { type: "race", label: "Corrida", results: [] } ] },
