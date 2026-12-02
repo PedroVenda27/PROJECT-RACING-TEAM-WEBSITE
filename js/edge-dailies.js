@@ -9,11 +9,11 @@
    ===================================================================== */
 const EDGE_DAILIES = {
   updated: "2026-12-02",
-  updatedAt: "2026-12-02T22:09:00+00:00",
+  updatedAt: "2026-12-02T23:09:00+00:00",
   races: [
-    {"type":"A","id":711,"week":49,"year":2026,"from":"2026-11-30 08:00:00","to":"2026-12-07 07:59:59","track":"Sardegna - Road Track","car":"Toyota 2000GT '67","tyres":"CM","lead":134445,"leader":"holl01","players":8429,"url":"https://www.dg-edge.com/events/dailies/week-49-2026-race-a-sardegna-road-track/711"},
-    {"type":"B","id":712,"week":49,"year":2026,"from":"2026-11-30 08:00:00","to":"2026-12-07 07:59:59","track":"SUGO International Racing Course","car":"Gr.3","tyres":"RS","lead":76167,"leader":"ごとう@youtube","players":34181,"url":"https://www.dg-edge.com/events/dailies/week-49-2026-race-b-sugo-international-racing-course/712"},
-    {"type":"C","id":713,"week":49,"year":2026,"from":"2026-11-30 08:00:00","to":"2026-12-07 07:59:59","track":"Autodrome Lago Maggiore — Full Course","car":"Gr.4","tyres":"RS","lead":123598,"leader":"TGX_Zagaam2","players":16552,"url":"https://www.dg-edge.com/events/dailies/week-49-2026-race-c-autodrome-lago-maggiore-full-course/713"}
+    {"type":"A","id":711,"week":49,"year":2026,"from":"2026-11-30 08:00:00","to":"2026-12-07 07:59:59","track":"Sardegna - Road Track","car":"Toyota 2000GT '67","tyres":"CM","lead":134445,"leader":"holl01","players":8476,"url":"https://www.dg-edge.com/events/dailies/week-49-2026-race-a-sardegna-road-track/711"},
+    {"type":"B","id":712,"week":49,"year":2026,"from":"2026-11-30 08:00:00","to":"2026-12-07 07:59:59","track":"SUGO International Racing Course","car":"Gr.3","tyres":"RS","lead":76167,"leader":"ごとう@youtube","players":34216,"url":"https://www.dg-edge.com/events/dailies/week-49-2026-race-b-sugo-international-racing-course/712"},
+    {"type":"C","id":713,"week":49,"year":2026,"from":"2026-11-30 08:00:00","to":"2026-12-07 07:59:59","track":"Autodrome Lago Maggiore — Full Course","car":"Gr.4","tyres":"RS","lead":123598,"leader":"TGX_Zagaam2","players":16595,"url":"https://www.dg-edge.com/events/dailies/week-49-2026-race-c-autodrome-lago-maggiore-full-course/713"}
   ],
   times: {
     "pandafrass": {"B":{"ms":76951,"time":"01:16.951","pos":209,"posPT":2,"car":"Subaru BRZ GT300 '21"}},
