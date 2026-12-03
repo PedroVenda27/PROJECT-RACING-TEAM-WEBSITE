@@ -1052,10 +1052,11 @@ const SITE_DATA = {
           sessions: [
             {
               type: "qualifying",
-              label: "TT 01/12",
+              label: "TT 30/11 – 04/12",
               results: [
-                { pos: 1, name: "Wilson Barreto", driverRef: "Wilson Barreto", psnId: "Barreto", gap: "—", bestLap: "1:31.215", penalty: "", fastestLap: true, ourDriver: true },
-                { pos: 3, name: "Pedro Venda", driverRef: "Pedro Venda", psnId: "FVenda117", gap: "+00.757", bestLap: "1:31.972", penalty: "", fastestLap: false, ourDriver: true }
+                { pos: 1, name: "Bruno Teixeira", driverRef: "Bruno Teixeira", psnId: "RTP_Brunocm97", gap: "—", bestLap: "1:30.729", penalty: "", fastestLap: true, ourDriver: true },
+                { pos: 2, name: "Wilson Barreto", driverRef: "Wilson Barreto", psnId: "Barreto", gap: "+00.486", bestLap: "1:31.215", penalty: "", fastestLap: false, ourDriver: true },
+                { pos: 4, name: "Pedro Venda", driverRef: "Pedro Venda", psnId: "FVenda117", gap: "+01.243", bestLap: "1:31.972", penalty: "", fastestLap: false, ourDriver: true }
               ]
             }
           ]
