@@ -7,14 +7,16 @@
    (.ics) feeds that Google Calendar / Apple Calendar can subscribe to.
    ===================================================================== */
 (function (root) {
-  const YEAR = 2026;
+  const DEFAULT_YEAR = 2026;
   const MONTH_IDX = { JAN:0,FEV:1,MAR:2,ABR:3,MAI:4,JUN:5,JUL:6,AGO:7,SET:8,OUT:9,NOV:10,DEZ:11 };
   const TEAM_TOKENS = ['rtp', 'all', 'todos'];
   const SITE = 'racingteamproject.eu';
   const FEED_PATH = 'calendar/';
 
-  // "10/OUT" -> [date]; "20–23 OUT" -> every day of the range; anything else -> []
-  function parseDates(str) {
+  // "10/OUT" -> [date]; "20–23 OUT" or "31 MAI – 4 JUN" -> every day of the range; anything else -> []
+  // year: taken from the competition title when it names one (e.g. "Liga Portugal GT 2027")
+  function parseDates(str, year) {
+    const YEAR = year || DEFAULT_YEAR;
     str = String(str).trim().toUpperCase();
     let m = str.match(/^(\d{1,2})\/([A-Z]{3})$/);
     if (m && MONTH_IDX[m[2]] !== undefined) return [new Date(YEAR, MONTH_IDX[m[2]], +m[1])];
@@ -22,6 +24,12 @@
     if (m && MONTH_IDX[m[3]] !== undefined) {
       const out = [];
       for (let d = +m[1]; d <= +m[2]; d++) out.push(new Date(YEAR, MONTH_IDX[m[3]], d));
+      return out;
+    }
+    m = str.match(/^(\d{1,2})\s*([A-Z]{3})\s*[–-]\s*(\d{1,2})\s*([A-Z]{3})$/);
+    if (m && MONTH_IDX[m[2]] !== undefined && MONTH_IDX[m[4]] !== undefined) {
+      const out = [], endD = new Date(YEAR, MONTH_IDX[m[4]], +m[3]);
+      for (let d = new Date(YEAR, MONTH_IDX[m[2]], +m[1]); d <= endD; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) out.push(d);
       return out;
     }
     return [];
@@ -53,7 +61,8 @@
 
   function makeEvent(comp, cells) {
     const tokens = pilotTokens(cells[3]);
-    return parseDates(cells[1]).map(date => ({
+    const y = (String(comp).match(/\b(20\d\d)\b/) || [])[1];
+    return parseDates(cells[1], y ? +y : undefined).map(date => ({
       date, comp,
       round: cells[0], circuit: cells[2], pilots: cells[3],
       tokens, team: isTeamEvent(tokens)

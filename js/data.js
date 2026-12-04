@@ -1071,6 +1071,27 @@ const SITE_DATA = {
     },
 
     {
+      competition: "universitario",
+      title: "Campeonato Inter Universitário UPV 2027",
+      subtitle: "Gran Turismo 7 · Competição Externa · Universitat Politècnica de València · 5 rondas + fase final presencial · Piloto RTP: Pedro Venda (Universidade de Aveiro)",
+      logo: "images/UNIVERSITARIO/LOGO_UPV_branco.svg",
+      type: "drivers",
+      nullLabel: "—",
+      emptyLabel: "O campeonato começa na Ronda 1 (15 de fevereiro de 2027).",
+      raceLegend: "Campeonato Inter Universitário UPV 2027",
+      roundLabels: ["R1", "R2", "R3", "R4", "R5", "Final"],
+      drivers: [],
+      raceResults: [
+        { round: 1, label: "Ronda 1", date: "15 Fev 2027", track: "A definir", sessions: [ { type: "race", label: "Corrida", results: [] } ] },
+        { round: 2, label: "Ronda 2", date: "8 Mar 2027", track: "A definir", sessions: [ { type: "race", label: "Corrida", results: [] } ] },
+        { round: 3, label: "Ronda 3", date: "5 Abr 2027", track: "A definir", sessions: [ { type: "race", label: "Corrida", results: [] } ] },
+        { round: 4, label: "Ronda 4", date: "3 Mai 2027", track: "A definir", sessions: [ { type: "race", label: "Corrida", results: [] } ] },
+        { round: 5, label: "Ronda 5", date: "14 Jun 2027", track: "A definir", sessions: [ { type: "race", label: "Corrida", results: [] } ] },
+        { round: 6, label: "Fase Final", date: "10–11 Jul 2027", track: "Presencial · Universitat Politècnica de València", sessions: [ { type: "race", label: "Corrida", results: [] } ] }
+      ]
+    },
+
+    {
       competition: "taca2027",
       title: "Taça Portugal GT 2027",
       subtitle: "Gran Turismo 7 · Taça · Competição Externa · 5 eliminatórias · fevereiro a junho de 2027",
