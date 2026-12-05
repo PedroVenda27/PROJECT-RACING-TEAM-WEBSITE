@@ -9,17 +9,17 @@
    ===================================================================== */
 const EDGE_DAILIES = {
   updated: "2026-12-05",
-  updatedAt: "2026-12-05T15:45:00+00:00",
+  updatedAt: "2026-12-05T16:09:00+00:00",
   races: [
     {"type":"A","id":711,"week":49,"year":2026,"from":"2026-11-30 08:00:00","to":"2026-12-07 07:59:59","track":"Sardegna - Road Track","car":"Toyota 2000GT '67","tyres":"CM","lead":134445,"leader":"holl01","players":12899,"url":"https://www.dg-edge.com/events/dailies/week-49-2026-race-a-sardegna-road-track/711"},
     {"type":"B","id":712,"week":49,"year":2026,"from":"2026-11-30 08:00:00","to":"2026-12-07 07:59:59","track":"SUGO International Racing Course","car":"Gr.3","tyres":"RS","lead":76072,"leader":"ごとう@youtube","players":52197,"url":"https://www.dg-edge.com/events/dailies/week-49-2026-race-b-sugo-international-racing-course/712"},
-    {"type":"C","id":713,"week":49,"year":2026,"from":"2026-11-30 08:00:00","to":"2026-12-07 07:59:59","track":"Autodrome Lago Maggiore — Full Course","car":"Gr.4","tyres":"RS","lead":123438,"leader":"G. Dal Pont","players":25119,"url":"https://www.dg-edge.com/events/dailies/week-49-2026-race-c-autodrome-lago-maggiore-full-course/713"}
+    {"type":"C","id":713,"week":49,"year":2026,"from":"2026-11-30 08:00:00","to":"2026-12-07 07:59:59","track":"Autodrome Lago Maggiore — Full Course","car":"Gr.4","tyres":"RS","lead":123438,"leader":"G. Dal Pont","players":25138,"url":"https://www.dg-edge.com/events/dailies/week-49-2026-race-c-autodrome-lago-maggiore-full-course/713"}
   ],
   times: {
-    "Wilson_TheFirst": {"B":{"ms":77108,"time":"01:17.108","pos":390,"posPT":5,"car":"Subaru BRZ GT300 '21"}},
-    "FVenda117": {"C":{"ms":126551,"time":"02:06.551","pos":3435,"posPT":59,"car":"Audi TT Cup '16"}},
-    "pandafrass": {"B":{"ms":76951,"time":"01:16.951","pos":229,"posPT":2,"car":"Subaru BRZ GT300 '21"}},
+    "Wilson_TheFirst": {"B":{"ms":77108,"time":"01:17.108","pos":485,"posPT":7,"car":"Subaru BRZ GT300 '21"}},
     "KajuNN": {"C":{"ms":124988,"time":"02:04.988","pos":649,"posPT":14,"car":"Audi TT Cup '16"},"B":{"ms":77918,"time":"01:17.918","pos":3438,"posPT":46,"car":"Subaru BRZ GT300 '21"}},
+    "pandafrass": {"B":{"ms":76951,"time":"01:16.951","pos":229,"posPT":2,"car":"Subaru BRZ GT300 '21"}},
+    "FVenda117": {"C":{"ms":126551,"time":"02:06.551","pos":3435,"posPT":59,"car":"Audi TT Cup '16"}},
     "laferia777": {"B":{"ms":80420,"time":"01:20.420","pos":24735,"posPT":371,"car":"Subaru BRZ GT300 '21"}}
   },
   history: [
