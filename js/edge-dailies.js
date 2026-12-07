@@ -8,21 +8,31 @@
    history: semanas anteriores { week, year, races, times }, mais recente primeiro
    ===================================================================== */
 const EDGE_DAILIES = {
-  updated: "2026-12-05",
-  updatedAt: "2026-12-05T20:08:00+00:00",
+  updated: "2026-12-07",
+  updatedAt: "2026-12-07T16:20:00+00:00",
   races: [
-    {"type":"A","id":711,"week":49,"year":2026,"from":"2026-11-30 08:00:00","to":"2026-12-07 07:59:59","track":"Sardegna - Road Track","car":"Toyota 2000GT '67","tyres":"CM","lead":134445,"leader":"holl01","players":13044,"url":"https://www.dg-edge.com/events/dailies/week-49-2026-race-a-sardegna-road-track/711"},
-    {"type":"B","id":712,"week":49,"year":2026,"from":"2026-11-30 08:00:00","to":"2026-12-07 07:59:59","track":"SUGO International Racing Course","car":"Gr.3","tyres":"RS","lead":76072,"leader":"ごとう@youtube","players":52245,"url":"https://www.dg-edge.com/events/dailies/week-49-2026-race-b-sugo-international-racing-course/712"},
-    {"type":"C","id":713,"week":49,"year":2026,"from":"2026-11-30 08:00:00","to":"2026-12-07 07:59:59","track":"Autodrome Lago Maggiore — Full Course","car":"Gr.4","tyres":"RS","lead":123438,"leader":"G. Dal Pont","players":25196,"url":"https://www.dg-edge.com/events/dailies/week-49-2026-race-c-autodrome-lago-maggiore-full-course/713"}
+    {"type":"A","id":715,"week":50,"year":2026,"from":"2026-12-07 08:00:00","to":"2026-12-14 07:59:59","track":"Daytona International Speedway — Road Course","car":"Mazda SPIRIT RACING ROADSTER 12R '25","tyres":"SH","lead":131669,"leader":"holl01","players":2954,"url":"https://www.dg-edge.com/events/dailies/week-50-2026-race-a-daytona-international-speedway-road-course/715"},
+    {"type":"B","id":716,"week":50,"year":2026,"from":"2026-12-07 08:00:00","to":"2026-12-14 07:59:59","track":"Autodrome Lago Maggiore — Full Course Reverse","car":"Gr.4","tyres":"RM","lead":126129,"leader":"L. Pobric","players":5912,"url":"https://www.dg-edge.com/events/dailies/week-50-2026-race-b-autodrome-lago-maggiore-full-course-reverse/716"},
+    {"type":"C","id":717,"week":50,"year":2026,"from":"2026-12-07 08:00:00","to":"2026-12-14 07:59:59","track":"Yas Marina Circuit","car":"Gr.3","tyres":"RM, RS","lead":110983,"leader":"Monkis","players":7288,"url":"https://www.dg-edge.com/events/dailies/week-50-2026-race-c-yas-marina-circuit/717"}
   ],
   times: {
-    "Wilson_TheFirst": {"B":{"ms":77108,"time":"01:17.108","pos":490,"posPT":7,"car":"Subaru BRZ GT300 '21"}},
-    "pandafrass": {"B":{"ms":76951,"time":"01:16.951","pos":229,"posPT":2,"car":"Subaru BRZ GT300 '21"}},
-    "FVenda117": {"C":{"ms":126551,"time":"02:06.551","pos":3435,"posPT":59,"car":"Audi TT Cup '16"}},
-    "KajuNN": {"C":{"ms":124988,"time":"02:04.988","pos":649,"posPT":14,"car":"Audi TT Cup '16"},"B":{"ms":77918,"time":"01:17.918","pos":3438,"posPT":46,"car":"Subaru BRZ GT300 '21"}},
-    "laferia777": {"B":{"ms":80420,"time":"01:20.420","pos":24735,"posPT":371,"car":"Subaru BRZ GT300 '21"}}
+    "KajuNN": {"B":{"ms":127063,"time":"02:07.063","pos":18,"posPT":1,"car":"Audi TT Cup '16"}},
+    "CyberserGT": {"C":{"ms":112547,"time":"01:52.547","pos":247,"posPT":4,"car":"Jaguar F-type Gr.3"}}
   },
   history: [
+    { week: 49, year: 2026,
+      races: [
+        {"type":"A","id":711,"week":49,"year":2026,"from":"2026-11-30 08:00:00","to":"2026-12-07 07:59:59","track":"Sardegna - Road Track","car":"Toyota 2000GT '67","tyres":"CM","lead":134445,"leader":"holl01","players":13044,"url":"https://www.dg-edge.com/events/dailies/week-49-2026-race-a-sardegna-road-track/711"},
+        {"type":"B","id":712,"week":49,"year":2026,"from":"2026-11-30 08:00:00","to":"2026-12-07 07:59:59","track":"SUGO International Racing Course","car":"Gr.3","tyres":"RS","lead":76072,"leader":"ごとう@youtube","players":52245,"url":"https://www.dg-edge.com/events/dailies/week-49-2026-race-b-sugo-international-racing-course/712"},
+        {"type":"C","id":713,"week":49,"year":2026,"from":"2026-11-30 08:00:00","to":"2026-12-07 07:59:59","track":"Autodrome Lago Maggiore — Full Course","car":"Gr.4","tyres":"RS","lead":123438,"leader":"G. Dal Pont","players":25196,"url":"https://www.dg-edge.com/events/dailies/week-49-2026-race-c-autodrome-lago-maggiore-full-course/713"}
+      ],
+      times: {
+        "Wilson_TheFirst": {"B":{"ms":77108,"time":"01:17.108","pos":490,"posPT":7,"car":"Subaru BRZ GT300 '21"}},
+        "pandafrass": {"B":{"ms":76951,"time":"01:16.951","pos":229,"posPT":2,"car":"Subaru BRZ GT300 '21"}},
+        "FVenda117": {"C":{"ms":126551,"time":"02:06.551","pos":3435,"posPT":59,"car":"Audi TT Cup '16"}},
+        "KajuNN": {"C":{"ms":124988,"time":"02:04.988","pos":649,"posPT":14,"car":"Audi TT Cup '16"},"B":{"ms":77918,"time":"01:17.918","pos":3438,"posPT":46,"car":"Subaru BRZ GT300 '21"}},
+        "laferia777": {"B":{"ms":80420,"time":"01:20.420","pos":24735,"posPT":371,"car":"Subaru BRZ GT300 '21"}}
+      } },
     { week: 48, year: 2026,
       races: [
         {"type":"A","id":702,"week":48,"year":2026,"from":"2026-11-23 08:00:00","to":"2026-11-30 07:59:59","track":"Kyoto Driving Park — Miyabi","car":"Gran Turismo Racing Kart 125 Shifter","tyres":"SS","lead":44041,"leader":"BW-_ららぴぴ","players":32250,"url":"https://www.dg-edge.com/events/dailies/week-48-2026-race-a-kyoto-driving-park-miyabi/702"},
