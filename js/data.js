@@ -1031,6 +1031,7 @@ const SITE_DATA = {
             {
               type: "race",
               label: "Sprint · Nürburgring GP",
+              duration: "20 min",
               results: [
                 { pos: 1, name: "Sérgio Marques", driverRef: "Sérgio Marques", psnId: "S. Marques", time: "12:40.948", gap: "", penalty: "", points: 8, pole: false, fastestLap: false },
                 { pos: 2, name: "Rafael Agostinho", driverRef: "Rafael Agostinho", psnId: "R. Agostinho", time: "", gap: "+00.225", penalty: "", points: 7, pole: false, fastestLap: false },
@@ -1045,6 +1046,7 @@ const SITE_DATA = {
             {
               type: "race",
               label: "Endurance · 24h Nürburgring",
+              duration: "40 min",
               results: [
                 { pos: 1, name: "Pedro Dias", driverRef: "Pedro Dias", psnId: "RTP_Travincas24", time: "42:16.265", gap: "", penalty: "", points: 25, pole: false, fastestLap: false },
                 { pos: 2, name: "Rafael Agostinho", driverRef: "Rafael Agostinho", psnId: "R. Agostinho", time: "", gap: "+09.902", penalty: "", points: 18, pole: false, fastestLap: false },
@@ -1074,7 +1076,7 @@ const SITE_DATA = {
       type: "drivers",
       nullLabel: "—",
       emptyLabel: "A classificação do campeonato começa na 1.ª ronda (SUGO, 11 a 15 de janeiro de 2027).",
-      raceLegend: "Tomada de tempos: ordenada pela melhor volta · Peugeot RCZ Gr.3 · a laranja os pilotos RTP",
+      raceLegend: "Tomada de tempos (Dragon Trail Jardins invertida · Peugeot RCZ Gr.3): pilotos distribuídos pelas salas por tempo · gap para o mais rápido da sala · a laranja os pilotos RTP · Bruno Teixeira GT1 Sala A (segundas), Wilson Barreto GT1 Sala B (terças), Pedro Venda GT3 Sala A (sextas), sempre às 22h00",
       roundLabels: ["R1", "R2", "R3", "R4", "R5", "R6"],
       roundFlags: ["jp", "gb", "es", "de", "at", "be"],
       drivers: [],
@@ -1088,11 +1090,170 @@ const SITE_DATA = {
           sessions: [
             {
               type: "qualifying",
-              label: "TT 30/11 – 04/12",
+              label: "GT1 · Sala A",
+              note: "Segundas · 22h00",
               results: [
-                { pos: 1, name: "Bruno Teixeira", driverRef: "Bruno Teixeira", psnId: "RTP_Brunocm97", gap: "—", bestLap: "1:30.729", penalty: "", fastestLap: true, ourDriver: true },
-                { pos: 2, name: "Wilson Barreto", driverRef: "Wilson Barreto", psnId: "Barreto", gap: "+00.486", bestLap: "1:31.215", penalty: "", fastestLap: false, ourDriver: true },
-                { pos: 4, name: "Pedro Venda", driverRef: "Pedro Venda", psnId: "FVenda117", gap: "+01.243", bestLap: "1:31.972", penalty: "", fastestLap: false, ourDriver: true }
+                {pos: 1, name: "BPM_Migas <span style=\"opacity:.55;font-size:.85em\">· BOM_Migas</span>", driverRef: "—", psnId: "BOM_Migas", gap: "—", bestLap: "Entrada direta", penalty: "", fastestLap: false},
+                {pos: 2, name: "cesarini <span style=\"opacity:.55;font-size:.85em\">· Cesar7Almeida26</span>", driverRef: "—", psnId: "Cesar7Almeida26", gap: "—", bestLap: "Entrada direta", penalty: "", fastestLap: false},
+                {pos: 3, name: "Domparreira <span style=\"opacity:.55;font-size:.85em\">· Domparreira</span>", driverRef: "—", psnId: "Domparreira", gap: "—", bestLap: "Entrada direta", penalty: "", fastestLap: false},
+                {pos: 4, name: "Pred_Hakuna#17 <span style=\"opacity:.55;font-size:.85em\">· Loolvsxd77</span>", driverRef: "—", psnId: "Loolvsxd77", gap: "—", bestLap: "Entrada direta", penalty: "", fastestLap: false},
+                {pos: 5, name: "ORT_gomes <span style=\"opacity:.55;font-size:.85em\">· ORT_gomes</span>", driverRef: "—", psnId: "ORT_gomes", gap: "—", bestLap: "Entrada direta", penalty: "", fastestLap: false},
+                {pos: 6, name: "Joey <span style=\"opacity:.55;font-size:.85em\">· RCC_Joey</span>", driverRef: "—", psnId: "RCC_Joey", gap: "—", bestLap: "Entrada direta", penalty: "", fastestLap: false},
+                {pos: 7, name: "João Gomes <span style=\"opacity:.55;font-size:.85em\">· STONKS_1997</span>", driverRef: "—", psnId: "STONKS_1997", gap: "—", bestLap: "Entrada direta", penalty: "", fastestLap: false},
+                {pos: 8, name: "Bruno Teixeira", driverRef: "Bruno Teixeira", psnId: "Brunocm1997", gap: "—", bestLap: "1:30.729", penalty: "", fastestLap: true, ourDriver: true},
+                {pos: 9, name: "Telmo Custódio <span style=\"opacity:.55;font-size:.85em\">· Telmo2430</span>", driverRef: "—", psnId: "Telmo2430", gap: "+00.097", bestLap: "1:30.826", penalty: "", fastestLap: false},
+                {pos: 10, name: "Fabio Santos <span style=\"opacity:.55;font-size:.85em\">· FSthemagic46</span>", driverRef: "—", psnId: "FSthemagic46", gap: "+00.120", bestLap: "1:30.849", penalty: "", fastestLap: false},
+                {pos: 11, name: "João Portugal <span style=\"opacity:.55;font-size:.85em\">· Portas_e_Janelas</span>", driverRef: "—", psnId: "Portas_e_Janelas", gap: "+00.152", bestLap: "1:30.881", penalty: "", fastestLap: false},
+                {pos: 12, name: "Rui Pereira <span style=\"opacity:.55;font-size:.85em\">· MisterPereira14</span>", driverRef: "—", psnId: "MisterPereira14", gap: "+00.227", bestLap: "1:30.956", penalty: "", fastestLap: false},
+                {pos: 13, name: "Flávio Azevedo <span style=\"opacity:.55;font-size:.85em\">· Pred_Alface#33</span>", driverRef: "—", psnId: "Pred_Alface#33", gap: "+00.244", bestLap: "1:30.973", penalty: "", fastestLap: false},
+                {pos: 14, name: "Abilio Costa <span style=\"opacity:.55;font-size:.85em\">· Pre_ABilio</span>", driverRef: "—", psnId: "Pre_ABilio", gap: "+00.250", bestLap: "1:30.979", penalty: "", fastestLap: false}
+              ]
+            },
+            {
+              type: "qualifying",
+              label: "GT1 · Sala B",
+              note: "Terças · 22h00",
+              results: [
+                {pos: 1, name: "Nuno Pica <span style=\"opacity:.55;font-size:.85em\">· Sir_Pika</span>", driverRef: "—", psnId: "Sir_Pika", gap: "—", bestLap: "1:31.002", penalty: "", fastestLap: true},
+                {pos: 2, name: "Nuno Goncalves <span style=\"opacity:.55;font-size:.85em\">· Pred_Karycaz#09</span>", driverRef: "—", psnId: "Pred_Karycaz#09", gap: "+00.010", bestLap: "1:31.012", penalty: "", fastestLap: false},
+                {pos: 3, name: "Edgar Santos <span style=\"opacity:.55;font-size:.85em\">· Doge_VII</span>", driverRef: "—", psnId: "Doge_VII", gap: "+00.045", bestLap: "1:31.047", penalty: "", fastestLap: false},
+                {pos: 4, name: "Daniel Rosa <span style=\"opacity:.55;font-size:.85em\">· Pred_83DAN</span>", driverRef: "—", psnId: "Pred_83DAN", gap: "+00.087", bestLap: "1:31.089", penalty: "", fastestLap: false},
+                {pos: 5, name: "Micael Neves <span style=\"opacity:.55;font-size:.85em\">· micaelneves87</span>", driverRef: "—", psnId: "micaelneves87", gap: "+00.100", bestLap: "1:31.102", penalty: "", fastestLap: false},
+                {pos: 6, name: "Sérgio Guedes <span style=\"opacity:.55;font-size:.85em\">· SGuedes-_-4R</span>", driverRef: "—", psnId: "SGuedes-_-4R", gap: "+00.114", bestLap: "1:31.116", penalty: "", fastestLap: false},
+                {pos: 7, name: "LSRPACHECO <span style=\"opacity:.55;font-size:.85em\">· Sai Pacheco</span>", driverRef: "—", psnId: "Sai Pacheco", gap: "+00.147", bestLap: "1:31.149", penalty: "", fastestLap: false},
+                {pos: 8, name: "Flavio Oliveira <span style=\"opacity:.55;font-size:.85em\">· One_f_oliveira</span>", driverRef: "—", psnId: "One_f_oliveira", gap: "+00.160", bestLap: "1:31.162", penalty: "", fastestLap: false},
+                {pos: 9, name: "PRT Jhonny 20 <span style=\"opacity:.55;font-size:.85em\">· PRT_SILVAJHONNY</span>", driverRef: "—", psnId: "PRT_SILVAJHONNY", gap: "+00.211", bestLap: "1:31.213", penalty: "", fastestLap: false},
+                {pos: 10, name: "Wilson Barreto", driverRef: "Wilson Barreto", psnId: "Wilson_thefirst", gap: "+00.213", bestLap: "1:31.215", penalty: "", fastestLap: false, ourDriver: true},
+                {pos: 11, name: "Marjelin <span style=\"opacity:.55;font-size:.85em\">· Marjelin_pred#69</span>", driverRef: "—", psnId: "Marjelin_pred#69", gap: "+00.219", bestLap: "1:31.221", penalty: "", fastestLap: false},
+                {pos: 12, name: "Carlos Miguel <span style=\"opacity:.55;font-size:.85em\">· Carlos_miguel58</span>", driverRef: "—", psnId: "Carlos_miguel58", gap: "+00.220", bestLap: "1:31.222", penalty: "", fastestLap: false},
+                {pos: 13, name: "Pedro Martins <span style=\"opacity:.55;font-size:.85em\">· Djoliv</span>", driverRef: "—", psnId: "Djoliv", gap: "+00.221", bestLap: "1:31.223", penalty: "", fastestLap: false},
+                {pos: 14, name: "Francisco Oliveira <span style=\"opacity:.55;font-size:.85em\">· Ocix10-_-4R</span>", driverRef: "—", psnId: "Ocix10-_-4R", gap: "+00.248", bestLap: "1:31.250", penalty: "", fastestLap: false}
+              ]
+            },
+            {
+              type: "qualifying",
+              label: "GT2 · Sala A",
+              note: "Quartas · 22h00",
+              results: [
+                {pos: 1, name: "TopChefe <span style=\"opacity:.55;font-size:.85em\">· topchefe100</span>", driverRef: "—", psnId: "topchefe100", gap: "—", bestLap: "1:31.273", penalty: "", fastestLap: true},
+                {pos: 2, name: "Carlos Passarinho <span style=\"opacity:.55;font-size:.85em\">· Cfilipe</span>", driverRef: "—", psnId: "Cfilipe", gap: "+00.015", bestLap: "1:31.288", penalty: "", fastestLap: false},
+                {pos: 3, name: "H Tavares <span style=\"opacity:.55;font-size:.85em\">· H_tavares18</span>", driverRef: "—", psnId: "H_tavares18", gap: "+00.047", bestLap: "1:31.320", penalty: "", fastestLap: false},
+                {pos: 4, name: "H. Lopes <span style=\"opacity:.55;font-size:.85em\">· H_L_37</span>", driverRef: "—", psnId: "H_L_37", gap: "+00.062", bestLap: "1:31.335", penalty: "", fastestLap: false},
+                {pos: 5, name: "FatBoy <span style=\"opacity:.55;font-size:.85em\">· ff_fatboy</span>", driverRef: "—", psnId: "ff_fatboy", gap: "+00.079", bestLap: "1:31.352", penalty: "", fastestLap: false},
+                {pos: 6, name: "Pefes <span style=\"opacity:.55;font-size:.85em\">· Twitch_Pefes1323</span>", driverRef: "—", psnId: "Twitch_Pefes1323", gap: "+00.125", bestLap: "1:31.398", penalty: "", fastestLap: false},
+                {pos: 7, name: "Ruben Semanas <span style=\"opacity:.55;font-size:.85em\">· Ruben_s_91</span>", driverRef: "—", psnId: "Ruben_s_91", gap: "+00.134", bestLap: "1:31.407", penalty: "", fastestLap: false},
+                {pos: 8, name: "Bruno Cerqueira <span style=\"opacity:.55;font-size:.85em\">· GRID_Soneka</span>", driverRef: "—", psnId: "GRID_Soneka", gap: "+00.158", bestLap: "1:31.431", penalty: "", fastestLap: false},
+                {pos: 9, name: "Vlad III <span style=\"opacity:.55;font-size:.85em\">· lostsoil</span>", driverRef: "—", psnId: "lostsoil", gap: "+00.185", bestLap: "1:31.458", penalty: "", fastestLap: false},
+                {pos: 10, name: "Luis Torres <span style=\"opacity:.55;font-size:.85em\">· Luis_Torres2989</span>", driverRef: "—", psnId: "Luis_Torres2989", gap: "+00.195", bestLap: "1:31.468", penalty: "", fastestLap: false},
+                {pos: 11, name: "Marco Francisco <span style=\"opacity:.55;font-size:.85em\">· CodFishSiniper</span>", driverRef: "—", psnId: "CodFishSiniper", gap: "+00.197", bestLap: "1:31.470", penalty: "", fastestLap: false},
+                {pos: 12, name: "Alexandre Barreiros <span style=\"opacity:.55;font-size:.85em\">· A.Barreiros</span>", driverRef: "—", psnId: "A.Barreiros", gap: "+00.222", bestLap: "1:31.495", penalty: "", fastestLap: false},
+                {pos: 13, name: "LSR_Sapo <span style=\"opacity:.55;font-size:.85em\">· Gordo_sapo</span>", driverRef: "—", psnId: "Gordo_sapo", gap: "+00.233", bestLap: "1:31.506", penalty: "", fastestLap: false},
+                {pos: 14, name: "João Carneiro (JMCarneiro_PTM) <span style=\"opacity:.55;font-size:.85em\">· JoaoCarne1ro</span>", driverRef: "—", psnId: "JoaoCarne1ro", gap: "+00.248", bestLap: "1:31.521", penalty: "", fastestLap: false}
+              ]
+            },
+            {
+              type: "qualifying",
+              label: "GT2 · Sala B",
+              note: "Quintas · 22h00",
+              results: [
+                {pos: 1, name: "Shadow <span style=\"opacity:.55;font-size:.85em\">· RJAMES14</span>", driverRef: "—", psnId: "RJAMES14", gap: "—", bestLap: "1:31.524", penalty: "", fastestLap: true},
+                {pos: 2, name: "marioscp <span style=\"opacity:.55;font-size:.85em\">· marioscp</span>", driverRef: "—", psnId: "marioscp", gap: "+00.010", bestLap: "1:31.534", penalty: "", fastestLap: false},
+                {pos: 3, name: "Axe Steel <span style=\"opacity:.55;font-size:.85em\">· Axe Steel</span>", driverRef: "—", psnId: "Axe Steel", gap: "+00.024", bestLap: "1:31.548", penalty: "", fastestLap: false},
+                {pos: 4, name: "Francisco Azevedo <span style=\"opacity:.55;font-size:.85em\">· F_Chikinho10</span>", driverRef: "—", psnId: "F_Chikinho10", gap: "+00.049", bestLap: "1:31.573", penalty: "", fastestLap: false},
+                {pos: 5, name: "Cmr7 <span style=\"opacity:.55;font-size:.85em\">· Cmr7</span>", driverRef: "—", psnId: "Cmr7", gap: "+00.105", bestLap: "1:31.629", penalty: "", fastestLap: false},
+                {pos: 6, name: "FLRebelo <span style=\"opacity:.55;font-size:.85em\">· Filipe-LRebelo</span>", driverRef: "—", psnId: "Filipe-LRebelo", gap: "+00.164", bestLap: "1:31.688", penalty: "", fastestLap: false},
+                {pos: 7, name: "Rui Vilão <span style=\"opacity:.55;font-size:.85em\">· Lacost3_k1LL3r</span>", driverRef: "—", psnId: "Lacost3_k1LL3r", gap: "+00.164", bestLap: "1:31.688", penalty: "", fastestLap: false},
+                {pos: 8, name: "Nuno Ferreira <span style=\"opacity:.55;font-size:.85em\">· Diabinho</span>", driverRef: "—", psnId: "Diabinho", gap: "+00.172", bestLap: "1:31.696", penalty: "", fastestLap: false},
+                {pos: 9, name: "André Dias <span style=\"opacity:.55;font-size:.85em\">· PRT_Riango79</span>", driverRef: "—", psnId: "PRT_Riango79", gap: "+00.186", bestLap: "1:31.710", penalty: "", fastestLap: false},
+                {pos: 10, name: "Manuel Santos <span style=\"opacity:.55;font-size:.85em\">· Pred_manu#66</span>", driverRef: "—", psnId: "Pred_manu#66", gap: "+00.208", bestLap: "1:31.732", penalty: "", fastestLap: false},
+                {pos: 11, name: "Luis Calatré <span style=\"opacity:.55;font-size:.85em\">· Pred_trica#19</span>", driverRef: "—", psnId: "Pred_trica#19", gap: "+00.215", bestLap: "1:31.739", penalty: "", fastestLap: false},
+                {pos: 12, name: "PRT - Hugo Lopes <span style=\"opacity:.55;font-size:.85em\">· Hyuugo85</span>", driverRef: "—", psnId: "Hyuugo85", gap: "+00.221", bestLap: "1:31.745", penalty: "", fastestLap: false},
+                {pos: 13, name: "Hugo Matos <span style=\"opacity:.55;font-size:.85em\">· AatchuM</span>", driverRef: "—", psnId: "AatchuM", gap: "+00.227", bestLap: "1:31.751", penalty: "", fastestLap: false},
+                {pos: 14, name: "Felipe Duarte <span style=\"opacity:.55;font-size:.85em\">· FellDuarte</span>", driverRef: "—", psnId: "FellDuarte", gap: "+00.252", bestLap: "1:31.776", penalty: "", fastestLap: false}
+              ]
+            },
+            {
+              type: "qualifying",
+              label: "GT3 · Sala A",
+              note: "Sextas · 22h00",
+              results: [
+                {pos: 1, name: "BPM_Zedko <span style=\"opacity:.55;font-size:.85em\">· Paulo_ZedKo</span>", driverRef: "—", psnId: "Paulo_ZedKo", gap: "—", bestLap: "1:31.779", penalty: "", fastestLap: true},
+                {pos: 2, name: "PRT-DSANTOS38 <span style=\"opacity:.55;font-size:.85em\">· DMsantos93</span>", driverRef: "—", psnId: "DMsantos93", gap: "+00.018", bestLap: "1:31.797", penalty: "", fastestLap: false},
+                {pos: 3, name: "PRT-Rafa_27 <span style=\"opacity:.55;font-size:.85em\">· PRT - Rafa_27</span>", driverRef: "—", psnId: "PRT - Rafa_27", gap: "+00.103", bestLap: "1:31.882", penalty: "", fastestLap: false},
+                {pos: 4, name: "Tiago Cardoso <span style=\"opacity:.55;font-size:.85em\">· PRED_TiCardoso</span>", driverRef: "—", psnId: "PRED_TiCardoso", gap: "+00.113", bestLap: "1:31.892", penalty: "", fastestLap: false},
+                {pos: 5, name: "Samuel Cardoso <span style=\"opacity:.55;font-size:.85em\">· Samuel</span>", driverRef: "—", psnId: "Samuel", gap: "+00.113", bestLap: "1:31.892", penalty: "", fastestLap: false},
+                {pos: 6, name: "Emanuel Melo <span style=\"opacity:.55;font-size:.85em\">· Pred_imanR86</span>", driverRef: "—", psnId: "Pred_imanR86", gap: "+00.115", bestLap: "1:31.894", penalty: "", fastestLap: false},
+                {pos: 7, name: "Marco Ferreira <span style=\"opacity:.55;font-size:.85em\">· GinTonic2022</span>", driverRef: "—", psnId: "GinTonic2022", gap: "+00.134", bestLap: "1:31.913", penalty: "", fastestLap: false},
+                {pos: 8, name: "Fred Marques <span style=\"opacity:.55;font-size:.85em\">· FredMarques_46</span>", driverRef: "—", psnId: "FredMarques_46", gap: "+00.137", bestLap: "1:31.916", penalty: "", fastestLap: false},
+                {pos: 9, name: "Carlos Ferreira <span style=\"opacity:.55;font-size:.85em\">· Carlosferreira00</span>", driverRef: "—", psnId: "Carlosferreira00", gap: "+00.150", bestLap: "1:31.929", penalty: "", fastestLap: false},
+                {pos: 10, name: "Duarte Costa <span style=\"opacity:.55;font-size:.85em\">· FamiliarAFjuniorDu_AF</span>", driverRef: "—", psnId: "FamiliarAFjuniorDu_AF", gap: "+00.172", bestLap: "1:31.951", penalty: "", fastestLap: false},
+                {pos: 11, name: "Pedro Venda", driverRef: "Pedro Venda", psnId: "FVenda117", gap: "+00.193", bestLap: "1:31.972", penalty: "", fastestLap: false, ourDriver: true},
+                {pos: 12, name: "Marcelo Algarvio <span style=\"opacity:.55;font-size:.85em\">· M.Algarvio</span>", driverRef: "—", psnId: "M.Algarvio", gap: "+00.204", bestLap: "1:31.983", penalty: "", fastestLap: false},
+                {pos: 13, name: "Frost <span style=\"opacity:.55;font-size:.85em\">· FMichael02</span>", driverRef: "—", psnId: "FMichael02", gap: "+00.264", bestLap: "1:32.043", penalty: "", fastestLap: false},
+                {pos: 14, name: "Leonel Coelho <span style=\"opacity:.55;font-size:.85em\">· CoelhoMotors</span>", driverRef: "—", psnId: "CoelhoMotors", gap: "+00.310", bestLap: "1:32.089", penalty: "", fastestLap: false}
+              ]
+            },
+            {
+              type: "qualifying",
+              label: "GT3 · Sala B",
+              note: "Sextas · 22h00",
+              results: [
+                {pos: 1, name: "Emanuel Magalhaes <span style=\"opacity:.55;font-size:.85em\">· Emanuel_M2020</span>", driverRef: "—", psnId: "Emanuel_M2020", gap: "—", bestLap: "1:32.100", penalty: "", fastestLap: true},
+                {pos: 2, name: "PRT_Magnorace <span style=\"opacity:.55;font-size:.85em\">· Magnorace</span>", driverRef: "—", psnId: "Magnorace", gap: "+00.012", bestLap: "1:32.112", penalty: "", fastestLap: false},
+                {pos: 3, name: "Ghost <span style=\"opacity:.55;font-size:.85em\">· Ghost_iluminado1</span>", driverRef: "—", psnId: "Ghost_iluminado1", gap: "+00.026", bestLap: "1:32.126", penalty: "", fastestLap: false},
+                {pos: 4, name: "Rui Morgado <span style=\"opacity:.55;font-size:.85em\">· Morgas</span>", driverRef: "—", psnId: "Morgas", gap: "+00.099", bestLap: "1:32.199", penalty: "", fastestLap: false},
+                {pos: 5, name: "dragao77 <span style=\"opacity:.55;font-size:.85em\">· dragao1977</span>", driverRef: "—", psnId: "dragao1977", gap: "+00.131", bestLap: "1:32.231", penalty: "", fastestLap: false},
+                {pos: 6, name: "Rabadabadu <span style=\"opacity:.55;font-size:.85em\">· Rabadabadu_4</span>", driverRef: "—", psnId: "Rabadabadu_4", gap: "+00.193", bestLap: "1:32.293", penalty: "", fastestLap: false},
+                {pos: 7, name: "Zaga <span style=\"opacity:.55;font-size:.85em\">· LuisGonzaga8</span>", driverRef: "—", psnId: "LuisGonzaga8", gap: "+00.218", bestLap: "1:32.318", penalty: "", fastestLap: false},
+                {pos: 8, name: "B.Moreira <span style=\"opacity:.55;font-size:.85em\">· BMoldaf</span>", driverRef: "—", psnId: "BMoldaf", gap: "+00.229", bestLap: "1:32.329", penalty: "", fastestLap: false},
+                {pos: 9, name: "VP_powerman_74 <span style=\"opacity:.55;font-size:.85em\">· VP_powerman_74</span>", driverRef: "—", psnId: "VP_powerman_74", gap: "+00.231", bestLap: "1:32.331", penalty: "", fastestLap: false},
+                {pos: 10, name: "André Tempest <span style=\"opacity:.55;font-size:.85em\">· M-Sport_Ribeiro</span>", driverRef: "—", psnId: "M-Sport_Ribeiro", gap: "+00.233", bestLap: "1:32.333", penalty: "", fastestLap: false},
+                {pos: 11, name: "KidSilvestre <span style=\"opacity:.55;font-size:.85em\">· SS_SwiftGTI</span>", driverRef: "—", psnId: "SS_SwiftGTI", gap: "+00.276", bestLap: "1:32.376", penalty: "", fastestLap: false},
+                {pos: 12, name: "XISPA <span style=\"opacity:.55;font-size:.85em\">· Xispa net</span>", driverRef: "—", psnId: "Xispa net", gap: "+00.320", bestLap: "1:32.420", penalty: "", fastestLap: false},
+                {pos: 13, name: "Flash <span style=\"opacity:.55;font-size:.85em\">· Flash75_s</span>", driverRef: "—", psnId: "Flash75_s", gap: "+00.331", bestLap: "1:32.431", penalty: "", fastestLap: false},
+                {pos: 14, name: "Fábio Eleutério <span style=\"opacity:.55;font-size:.85em\">· Pred_Eleuterio14</span>", driverRef: "—", psnId: "Pred_Eleuterio14", gap: "+00.375", bestLap: "1:32.475", penalty: "", fastestLap: false}
+              ]
+            },
+            {
+              type: "qualifying",
+              label: "Super Sunday · Sala A",
+              note: "Domingos · 22h00",
+              results: [
+                {pos: 1, name: "Tiago Fernandes <span style=\"opacity:.55;font-size:.85em\">· LSR_Fernandes</span>", driverRef: "—", psnId: "LSR_Fernandes", gap: "—", bestLap: "1:30.839", penalty: "", fastestLap: true},
+                {pos: 2, name: "Dorito <span style=\"opacity:.55;font-size:.85em\">· Dorito___wee</span>", driverRef: "—", psnId: "Dorito___wee", gap: "+00.376", bestLap: "1:31.215", penalty: "", fastestLap: false},
+                {pos: 3, name: "Rennan Cattem <span style=\"opacity:.55;font-size:.85em\">· RCattemPT</span>", driverRef: "—", psnId: "RCattemPT", gap: "+00.797", bestLap: "1:31.636", penalty: "", fastestLap: false},
+                {pos: 4, name: "Ermelindo Monteiro <span style=\"opacity:.55;font-size:.85em\">· Congo-opcR24 PRT</span>", driverRef: "—", psnId: "Congo-opcR24 PRT", gap: "+00.846", bestLap: "1:31.685", penalty: "", fastestLap: false},
+                {pos: 5, name: "Robin #8 <span style=\"opacity:.55;font-size:.85em\">· Azex-8</span>", driverRef: "—", psnId: "Azex-8", gap: "+01.472", bestLap: "1:32.311", penalty: "", fastestLap: false},
+                {pos: 6, name: "Santi Moreira <span style=\"opacity:.55;font-size:.85em\">· Santi_moreira</span>", driverRef: "—", psnId: "Santi_moreira", gap: "+01.638", bestLap: "1:32.477", penalty: "", fastestLap: false},
+                {pos: 7, name: "Martinix PTM <span style=\"opacity:.55;font-size:.85em\">· martini_ta</span>", driverRef: "—", psnId: "martini_ta", gap: "+01.688", bestLap: "1:32.527", penalty: "", fastestLap: false},
+                {pos: 8, name: "Valter <span style=\"opacity:.55;font-size:.85em\">· clarinetes94</span>", driverRef: "—", psnId: "clarinetes94", gap: "+01.712", bestLap: "1:32.551", penalty: "", fastestLap: false},
+                {pos: 9, name: "H de Sousa <span style=\"opacity:.55;font-size:.85em\">· H_deSousa_80</span>", driverRef: "—", psnId: "H_deSousa_80", gap: "+01.753", bestLap: "1:32.592", penalty: "", fastestLap: false},
+                {pos: 10, name: "Helder Santos <span style=\"opacity:.55;font-size:.85em\">· Hsantos333</span>", driverRef: "—", psnId: "Hsantos333", gap: "+01.753", bestLap: "1:32.592", penalty: "", fastestLap: false},
+                {pos: 11, name: "PRT Manilha13 <span style=\"opacity:.55;font-size:.85em\">· PRT_Manilha13</span>", driverRef: "—", psnId: "PRT_Manilha13", gap: "+01.815", bestLap: "1:32.654", penalty: "", fastestLap: false},
+                {pos: 12, name: "GodDeviL <span style=\"opacity:.55;font-size:.85em\">· GodDeviL_PT</span>", driverRef: "—", psnId: "GodDeviL_PT", gap: "+01.876", bestLap: "1:32.715", penalty: "", fastestLap: false},
+                {pos: 13, name: "Sainz_PT <span style=\"opacity:.55;font-size:.85em\">· P3dro Fernandes</span>", driverRef: "—", psnId: "P3dro Fernandes", gap: "+01.922", bestLap: "1:32.761", penalty: "", fastestLap: false},
+                {pos: 14, name: "J. Silva <span style=\"opacity:.55;font-size:.85em\">· RCE_S.Silva</span>", driverRef: "—", psnId: "RCE_S.Silva", gap: "+02.020", bestLap: "1:32.859", penalty: "", fastestLap: false}
+              ]
+            },
+            {
+              type: "qualifying",
+              label: "Super Sunday · Sala B",
+              note: "Domingos · 22h00",
+              results: [
+                {pos: 1, name: "Slowdriver <span style=\"opacity:.55;font-size:.85em\">· Davidrelvas</span>", driverRef: "—", psnId: "Davidrelvas", gap: "—", bestLap: "1:32.910", penalty: "", fastestLap: true},
+                {pos: 2, name: "Dani MK6 GTI <span style=\"opacity:.55;font-size:.85em\">· Dani MK6 GTI</span>", driverRef: "—", psnId: "Dani MK6 GTI", gap: "+00.019", bestLap: "1:32.929", penalty: "", fastestLap: false},
+                {pos: 3, name: "Barbas_77 <span style=\"opacity:.55;font-size:.85em\">· Barbas_77</span>", driverRef: "—", psnId: "Barbas_77", gap: "+00.087", bestLap: "1:32.997", penalty: "", fastestLap: false},
+                {pos: 4, name: "Pitbox_M@rco <span style=\"opacity:.55;font-size:.85em\">· MaRcoSilvaRiDeR</span>", driverRef: "—", psnId: "MaRcoSilvaRiDeR", gap: "+00.292", bestLap: "1:33.202", penalty: "", fastestLap: false},
+                {pos: 5, name: "Fábio Toledo <span style=\"opacity:.55;font-size:.85em\">· Pred_Toledo#13</span>", driverRef: "—", psnId: "Pred_Toledo#13", gap: "+00.595", bestLap: "1:33.505", penalty: "", fastestLap: false},
+                {pos: 6, name: "Mad Max <span style=\"opacity:.55;font-size:.85em\">· TeamSilvaRacing</span>", driverRef: "—", psnId: "TeamSilvaRacing", gap: "+00.937", bestLap: "1:33.847", penalty: "", fastestLap: false},
+                {pos: 7, name: "xapas <span style=\"opacity:.55;font-size:.85em\">· xapas85</span>", driverRef: "—", psnId: "xapas85", gap: "+01.190", bestLap: "1:34.100", penalty: "", fastestLap: false},
+                {pos: 8, name: "Brissos69 Pitbox <span style=\"opacity:.55;font-size:.85em\">· Brissos69</span>", driverRef: "—", psnId: "Brissos69", gap: "+01.277", bestLap: "1:34.187", penalty: "", fastestLap: false},
+                {pos: 9, name: "Pedro Santos <span style=\"opacity:.55;font-size:.85em\">· springa00</span>", driverRef: "—", psnId: "springa00", gap: "+01.513", bestLap: "1:34.423", penalty: "", fastestLap: false},
+                {pos: 10, name: "Prt_Ibiza <span style=\"opacity:.55;font-size:.85em\">· Ibiza_JP</span>", driverRef: "—", psnId: "Ibiza_JP", gap: "+01.538", bestLap: "1:34.448", penalty: "", fastestLap: false},
+                {pos: 11, name: "OC_Stig <span style=\"opacity:.55;font-size:.85em\">· OC_Stig</span>", driverRef: "—", psnId: "OC_Stig", gap: "+01.827", bestLap: "1:34.737", penalty: "", fastestLap: false},
+                {pos: 12, name: "OC_Rev <span style=\"opacity:.55;font-size:.85em\">· OC_Rev</span>", driverRef: "—", psnId: "OC_Rev", gap: "+01.833", bestLap: "1:34.743", penalty: "", fastestLap: false},
+                {pos: 13, name: "OC_eui <span style=\"opacity:.55;font-size:.85em\">· OC_eui</span>", driverRef: "—", psnId: "OC_eui", gap: "+02.446", bestLap: "1:35.356", penalty: "", fastestLap: false},
+                {pos: 14, name: "Bruno Pereira <span style=\"opacity:.55;font-size:.85em\">· Bruno Afonso Pereira</span>", driverRef: "—", psnId: "Bruno Afonso Pereira", gap: "+03.009", bestLap: "1:35.919", penalty: "", fastestLap: false}
               ]
             }
           ]
