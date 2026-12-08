@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:mazda-mx-5-cup-r1-high-speed-ring-20260717@racingteamproject.eu
-DTSTAMP:20261011T222536Z
+DTSTAMP:20261208T014157Z
 DTSTART;VALUE=DATE:20260717
 DTEND;VALUE=DATE:20260718
 SUMMARY:🏁 Mazda MX-5 Cup — R1
@@ -22,7 +22,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:mazda-mx-5-cup-r2-michelin-raceway-road-atlanta-20260724@racingteamproj
  ect.eu
-DTSTAMP:20261011T222536Z
+DTSTAMP:20261208T014157Z
 DTSTART;VALUE=DATE:20260724
 DTEND;VALUE=DATE:20260725
 SUMMARY:🏁 Mazda MX-5 Cup — R2
@@ -34,7 +34,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mazda-mx-5-cup-r3-tsukuba-circuit-20260731@racingteamproject.eu
-DTSTAMP:20261011T222536Z
+DTSTAMP:20261208T014157Z
 DTSTART;VALUE=DATE:20260731
 DTEND;VALUE=DATE:20260801
 SUMMARY:🏁 Mazda MX-5 Cup — R3
@@ -46,7 +46,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mazda-mx-5-cup-r4-watkins-glen-short-20260807@racingteamproject.eu
-DTSTAMP:20261011T222536Z
+DTSTAMP:20261208T014157Z
 DTSTART;VALUE=DATE:20260807
 DTEND;VALUE=DATE:20260808
 SUMMARY:🏁 Mazda MX-5 Cup — R4
@@ -58,7 +58,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mazda-mx-5-cup-r5-goodwood-motor-circuit-20260814@racingteamproject.eu
-DTSTAMP:20261011T222536Z
+DTSTAMP:20261208T014157Z
 DTSTART;VALUE=DATE:20260814
 DTEND;VALUE=DATE:20260815
 SUMMARY:🏁 Mazda MX-5 Cup — R5
@@ -71,7 +71,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:wrt-events-daytona-fun-race-daytona-international-speedway-20260822@rac
  ingteamproject.eu
-DTSTAMP:20261011T222536Z
+DTSTAMP:20261208T014157Z
 DTSTART;VALUE=DATE:20260822
 DTEND;VALUE=DATE:20260823
 SUMMARY:🏁 WRT Events — Daytona - Fun Race
@@ -85,7 +85,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:mazda-mx-5-cup-r6-circuit-gilles-villeneuve-20260828@racingteamproject.
  eu
-DTSTAMP:20261011T222536Z
+DTSTAMP:20261208T014157Z
 DTSTART;VALUE=DATE:20260828
 DTEND;VALUE=DATE:20260829
 SUMMARY:🏁 Mazda MX-5 Cup — R6
@@ -98,7 +98,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:wrt-events-spa-circuit-de-spa-francorchamps-20260912@racingteamproject.
  eu
-DTSTAMP:20261011T222536Z
+DTSTAMP:20261208T014157Z
 DTSTART;VALUE=DATE:20260912
 DTEND;VALUE=DATE:20260913
 SUMMARY:🏁 WRT Events — Spa
@@ -112,7 +112,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:campeonato-interno-rtp-r1-deep-forest-raceway-20261003@racingteamprojec
  t.eu
-DTSTAMP:20261011T222536Z
+DTSTAMP:20261208T014157Z
 DTSTART;VALUE=DATE:20261003
 DTEND;VALUE=DATE:20261004
 SUMMARY:🏁 Campeonato Interno RTP — R1
@@ -123,56 +123,526 @@ URL:https://racingteamproject.eu/calendar.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:liga-endurance-1-etapa-laguna-seca-20261010@racingteamproject.eu
-DTSTAMP:20261011T222536Z
-DTSTART;VALUE=DATE:20261010
-DTEND;VALUE=DATE:20261011
-SUMMARY:🏁 Liga Endurance — 1ª Etapa
-LOCATION:Laguna Seca (Gran Turismo 7)
-DESCRIPTION:Liga Endurance · 1ª Etapa\nCircuito: Laguna Seca\nPilotos: Wi
- lson_TheFirst · SemDestino75 · pandafrass · RafaelAgostinh44\n\nhttps:/
- /racingteamproject.eu/calendar.html
-URL:https://racingteamproject.eu/calendar.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:liga-endurance-2-etapa-spa-francorchamps-layout-24h-20261017@racingteam
  project.eu
-DTSTAMP:20261011T222536Z
+DTSTAMP:20261208T014157Z
 DTSTART;VALUE=DATE:20261017
 DTEND;VALUE=DATE:20261018
 SUMMARY:🏁 Liga Endurance — 2ª Etapa
 LOCATION:Spa-Francorchamps (Layout 24h) (Gran Turismo 7)
 DESCRIPTION:Liga Endurance · 2ª Etapa\nCircuito: Spa-Francorchamps (Layou
- t 24h)\nPilotos: Wilson_TheFirst · SemDestino75 · pandafrass · RafaelAg
- ostinh44\n\nhttps://racingteamproject.eu/calendar.html
+ t 24h)\nPilotos: Wilson_TheFirst · RafaelAgostinh44\n\nhttps://racingteam
+ project.eu/calendar.html
 URL:https://racingteamproject.eu/calendar.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:liga-endurance-3-etapa-interlagos-20261024@racingteamproject.eu
-DTSTAMP:20261011T222536Z
-DTSTART;VALUE=DATE:20261024
-DTEND;VALUE=DATE:20261025
-SUMMARY:🏁 Liga Endurance — 3ª Etapa
-LOCATION:Interlagos (Gran Turismo 7)
-DESCRIPTION:Liga Endurance · 3ª Etapa\nCircuito: Interlagos\nPilotos: Wil
- son_TheFirst · SemDestino75 · pandafrass · RafaelAgostinh44\n\nhttps://
- racingteamproject.eu/calendar.html
+UID:campeonato-interno-rtp-r2-autodromo-de-interlagos-20261025@racingteampr
+ oject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20261025
+DTEND;VALUE=DATE:20261026
+SUMMARY:🏁 Campeonato Interno RTP — R2
+LOCATION:Autódromo de Interlagos (Gran Turismo 7)
+DESCRIPTION:Campeonato Interno RTP · R2\nCircuito: Autódromo de Interlago
+ s\nPilotos: Equipa RTP\n\nhttps://racingteamproject.eu/calendar.html
 URL:https://racingteamproject.eu/calendar.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:liga-endurance-4-etapa-24-heures-du-mans-le-mans-20261031@racingteampro
- ject.eu
-DTSTAMP:20261011T222536Z
+UID:liga-endurance-4-etapa-daytona-road-course-20261031@racingteamproject.e
+ u
+DTSTAMP:20261208T014157Z
 DTSTART;VALUE=DATE:20261031
 DTEND;VALUE=DATE:20261101
 SUMMARY:🏁 Liga Endurance — 4ª Etapa
-LOCATION:24 Heures du Mans (Le Mans) (Gran Turismo 7)
-DESCRIPTION:Liga Endurance · 4ª Etapa\nCircuito: 24 Heures du Mans (Le Ma
- ns)\nPilotos: Wilson_TheFirst · SemDestino75 · pandafrass · RafaelAgost
- inh44\n\nhttps://racingteamproject.eu/calendar.html
+LOCATION:Daytona Road Course (Gran Turismo 7)
+DESCRIPTION:Liga Endurance · 4ª Etapa\nCircuito: Daytona Road Course\nPil
+ otos: Wilson_TheFirst · SemDestino75\n\nhttps://racingteamproject.eu/cale
+ ndar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:pitbox-endurance-r1-spa-francorchamps-20261031@racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20261031
+DTEND;VALUE=DATE:20261101
+SUMMARY:🏁 Pitbox Endurance — R1
+LOCATION:Spa-Francorchamps (Gran Turismo 7)
+DESCRIPTION:Pitbox Endurance · R1\nCircuito: Spa-Francorchamps\nPilotos: W
+ ilson_TheFirst · RafaelAgostinh44\n\nhttps://racingteamproject.eu/calenda
+ r.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:liga-endurance-fase-final-corrida-1-le-mans-circuit-de-la-sarthe-2h-202
+ 61107@racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20261107
+DTEND;VALUE=DATE:20261108
+SUMMARY:🏁 Liga Endurance — Fase Final · Corrida 1
+LOCATION:Le Mans (Circuit de la Sarthe) · 2h (Gran Turismo 7)
+DESCRIPTION:Liga Endurance · Fase Final · Corrida 1\nCircuito: Le Mans (C
+ ircuit de la Sarthe) · 2h\nPilotos: Wilson_TheFirst · RafaelAgostinh44\n
+ \nhttps://racingteamproject.eu/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:liga-endurance-fase-final-corrida-2-le-mans-circuit-de-la-sarthe-2h-202
+ 61107@racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20261107
+DTEND;VALUE=DATE:20261108
+SUMMARY:🏁 Liga Endurance — Fase Final · Corrida 2
+LOCATION:Le Mans (Circuit de la Sarthe) · 2h (Gran Turismo 7)
+DESCRIPTION:Liga Endurance · Fase Final · Corrida 2\nCircuito: Le Mans (C
+ ircuit de la Sarthe) · 2h\nPilotos: Wilson_TheFirst · RafaelAgostinh44\n
+ \nhttps://racingteamproject.eu/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:pitbox-endurance-r2-suzuka-circuit-20261107@racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20261107
+DTEND;VALUE=DATE:20261108
+SUMMARY:🏁 Pitbox Endurance — R2
+LOCATION:Suzuka Circuit (Gran Turismo 7)
+DESCRIPTION:Pitbox Endurance · R2\nCircuito: Suzuka Circuit\nPilotos: Wils
+ on_TheFirst · RafaelAgostinh44\n\nhttps://racingteamproject.eu/calendar.h
+ tml
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:campeonato-interno-rtp-r3-autodrome-lago-maggiore-completo-sprint-corri
+ da-20261108@racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20261108
+DTEND;VALUE=DATE:20261109
+SUMMARY:🏁 Campeonato Interno RTP — R3
+LOCATION:Autodrome Lago Maggiore — Completo (Sprint + Corrida) (Gran Turi
+ smo 7)
+DESCRIPTION:Campeonato Interno RTP · R3\nCircuito: Autodrome Lago Maggiore
+  — Completo (Sprint + Corrida)\nPilotos: Equipa RTP\n\nhttps://racingtea
+ mproject.eu/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:pitbox-endurance-r3-daytona-road-course-20261114@racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20261114
+DTEND;VALUE=DATE:20261115
+SUMMARY:🏁 Pitbox Endurance — R3
+LOCATION:Daytona Road Course (Gran Turismo 7)
+DESCRIPTION:Pitbox Endurance · R3\nCircuito: Daytona Road Course\nPilotos:
+  Wilson_TheFirst · RafaelAgostinh44\n\nhttps://racingteamproject.eu/calen
+ dar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:pitbox-endurance-r4-fuji-international-speedway-20261121@racingteamproj
+ ect.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20261121
+DTEND;VALUE=DATE:20261122
+SUMMARY:🏁 Pitbox Endurance — R4
+LOCATION:Fuji International Speedway (Gran Turismo 7)
+DESCRIPTION:Pitbox Endurance · R4\nCircuito: Fuji International Speedway\n
+ Pilotos: Wilson_TheFirst · RafaelAgostinh44\n\nhttps://racingteamproject.
+ eu/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:campeonato-interno-rtp-r4-spa-francorchamps-tracado-24h-20261122@racing
+ teamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20261122
+DTEND;VALUE=DATE:20261123
+SUMMARY:🏁 Campeonato Interno RTP — R4
+LOCATION:Spa-Francorchamps — Traçado 24h (Gran Turismo 7)
+DESCRIPTION:Campeonato Interno RTP · R4\nCircuito: Spa-Francorchamps — T
+ raçado 24h\nPilotos: Equipa RTP\n\nhttps://racingteamproject.eu/calendar.
+ html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cpgt-teams-26-c3-21-40-autodromo-monza-full-course-20261125@racingteamp
+ roject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20261125
+DTEND;VALUE=DATE:20261126
+SUMMARY:🏁 CPGT Teams 26 — C3 · 21:40
+LOCATION:Autodromo Monza — Full Course (Gran Turismo 7)
+DESCRIPTION:CPGT Teams 26 · C3 · 21:40\nCircuito: Autodromo Monza — Ful
+ l Course\nPilotos: Wilson_TheFirst\n\nhttps://racingteamproject.eu/calenda
+ r.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:pitbox-endurance-r5-autodromo-de-interlagos-20261128@racingteamproject.
+ eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20261129
+SUMMARY:🏁 Pitbox Endurance — R5
+LOCATION:Autódromo de Interlagos (Gran Turismo 7)
+DESCRIPTION:Pitbox Endurance · R5\nCircuito: Autódromo de Interlagos\nPil
+ otos: Wilson_TheFirst · RafaelAgostinh44\n\nhttps://racingteamproject.eu/
+ calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:pitbox-endurance-r6-le-mans-circuit-de-la-sarthe-20261205@racingteampro
+ ject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:🏁 Pitbox Endurance — R6
+LOCATION:Le Mans — Circuit de la Sarthe (Gran Turismo 7)
+DESCRIPTION:Pitbox Endurance · R6\nCircuito: Le Mans — Circuit de la Sar
+ the\nPilotos: Wilson_TheFirst · RafaelAgostinh44\n\nhttps://racingteampro
+ ject.eu/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:campeonato-interno-rtp-r5-nurburgring-gp-sprint-24h-endurance-20261206@
+ racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:🏁 Campeonato Interno RTP — R5
+LOCATION:Nürburgring — GP (Sprint) + 24h (Endurance) (Gran Turismo 7)
+DESCRIPTION:Campeonato Interno RTP · R5\nCircuito: Nürburgring — GP (Sp
+ rint) + 24h (Endurance)\nPilotos: Equipa RTP\n\nhttps://racingteamproject.
+ eu/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:liga-portugal-gt-2027-r1-gt1-sala-b-sugo-22h00-20270112@racingteamproje
+ ct.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:🏁 Liga Portugal GT 2027 — R1 · GT1 Sala B
+LOCATION:SUGO · 22h00 (Gran Turismo 7)
+DESCRIPTION:Liga Portugal GT 2027 · R1 · GT1 Sala B\nCircuito: SUGO · 22
+ h00\nPilotos: Wilson Barreto\n\nhttps://racingteamproject.eu/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:liga-portugal-gt-2027-r2-gt1-sala-b-brands-hatch-22h00-20270209@racingt
+ eamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20270209
+DTEND;VALUE=DATE:20270210
+SUMMARY:🏁 Liga Portugal GT 2027 — R2 · GT1 Sala B
+LOCATION:Brands Hatch · 22h00 (Gran Turismo 7)
+DESCRIPTION:Liga Portugal GT 2027 · R2 · GT1 Sala B\nCircuito: Brands Hat
+ ch · 22h00\nPilotos: Wilson Barreto\n\nhttps://racingteamproject.eu/calen
+ dar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:taca-portugal-gt-2027-e1-a-definir-20270215@racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:🏁 Taça Portugal GT 2027 — E1
+LOCATION:A definir (Gran Turismo 7)
+DESCRIPTION:Taça Portugal GT 2027 · E1\nCircuito: A definir\nPilotos: Bru
+ no Teixeira · Wilson Barreto · Pedro Venda\n\nhttps://racingteamproject.
+ eu/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:taca-portugal-gt-2027-e1-a-definir-20270216@racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:🏁 Taça Portugal GT 2027 — E1
+LOCATION:A definir (Gran Turismo 7)
+DESCRIPTION:Taça Portugal GT 2027 · E1\nCircuito: A definir\nPilotos: Bru
+ no Teixeira · Wilson Barreto · Pedro Venda\n\nhttps://racingteamproject.
+ eu/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:taca-portugal-gt-2027-e1-a-definir-20270217@racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20270217
+DTEND;VALUE=DATE:20270218
+SUMMARY:🏁 Taça Portugal GT 2027 — E1
+LOCATION:A definir (Gran Turismo 7)
+DESCRIPTION:Taça Portugal GT 2027 · E1\nCircuito: A definir\nPilotos: Bru
+ no Teixeira · Wilson Barreto · Pedro Venda\n\nhttps://racingteamproject.
+ eu/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:taca-portugal-gt-2027-e1-a-definir-20270218@racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+SUMMARY:🏁 Taça Portugal GT 2027 — E1
+LOCATION:A definir (Gran Turismo 7)
+DESCRIPTION:Taça Portugal GT 2027 · E1\nCircuito: A definir\nPilotos: Bru
+ no Teixeira · Wilson Barreto · Pedro Venda\n\nhttps://racingteamproject.
+ eu/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:liga-portugal-gt-2027-r3-gt1-sala-b-barcelona-catalunya-22h00-20270309@
+ racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+SUMMARY:🏁 Liga Portugal GT 2027 — R3 · GT1 Sala B
+LOCATION:Barcelona-Catalunya · 22h00 (Gran Turismo 7)
+DESCRIPTION:Liga Portugal GT 2027 · R3 · GT1 Sala B\nCircuito: Barcelona-
+ Catalunya · 22h00\nPilotos: Wilson Barreto\n\nhttps://racingteamproject.e
+ u/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:taca-portugal-gt-2027-e2-a-definir-20270315@racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:🏁 Taça Portugal GT 2027 — E2
+LOCATION:A definir (Gran Turismo 7)
+DESCRIPTION:Taça Portugal GT 2027 · E2\nCircuito: A definir\nPilotos: Bru
+ no Teixeira · Wilson Barreto · Pedro Venda\n\nhttps://racingteamproject.
+ eu/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:taca-portugal-gt-2027-e2-a-definir-20270316@racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20270316
+DTEND;VALUE=DATE:20270317
+SUMMARY:🏁 Taça Portugal GT 2027 — E2
+LOCATION:A definir (Gran Turismo 7)
+DESCRIPTION:Taça Portugal GT 2027 · E2\nCircuito: A definir\nPilotos: Bru
+ no Teixeira · Wilson Barreto · Pedro Venda\n\nhttps://racingteamproject.
+ eu/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:taca-portugal-gt-2027-e2-a-definir-20270317@racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+SUMMARY:🏁 Taça Portugal GT 2027 — E2
+LOCATION:A definir (Gran Turismo 7)
+DESCRIPTION:Taça Portugal GT 2027 · E2\nCircuito: A definir\nPilotos: Bru
+ no Teixeira · Wilson Barreto · Pedro Venda\n\nhttps://racingteamproject.
+ eu/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:taca-portugal-gt-2027-e2-a-definir-20270318@racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:🏁 Taça Portugal GT 2027 — E2
+LOCATION:A definir (Gran Turismo 7)
+DESCRIPTION:Taça Portugal GT 2027 · E2\nCircuito: A definir\nPilotos: Bru
+ no Teixeira · Wilson Barreto · Pedro Venda\n\nhttps://racingteamproject.
+ eu/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:taca-portugal-gt-2027-e3-a-definir-20270405@racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20270405
+DTEND;VALUE=DATE:20270406
+SUMMARY:🏁 Taça Portugal GT 2027 — E3
+LOCATION:A definir (Gran Turismo 7)
+DESCRIPTION:Taça Portugal GT 2027 · E3\nCircuito: A definir\nPilotos: Bru
+ no Teixeira · Wilson Barreto · Pedro Venda\n\nhttps://racingteamproject.
+ eu/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:taca-portugal-gt-2027-e3-a-definir-20270406@racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270407
+SUMMARY:🏁 Taça Portugal GT 2027 — E3
+LOCATION:A definir (Gran Turismo 7)
+DESCRIPTION:Taça Portugal GT 2027 · E3\nCircuito: A definir\nPilotos: Bru
+ no Teixeira · Wilson Barreto · Pedro Venda\n\nhttps://racingteamproject.
+ eu/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:taca-portugal-gt-2027-e3-a-definir-20270407@racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20270407
+DTEND;VALUE=DATE:20270408
+SUMMARY:🏁 Taça Portugal GT 2027 — E3
+LOCATION:A definir (Gran Turismo 7)
+DESCRIPTION:Taça Portugal GT 2027 · E3\nCircuito: A definir\nPilotos: Bru
+ no Teixeira · Wilson Barreto · Pedro Venda\n\nhttps://racingteamproject.
+ eu/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:taca-portugal-gt-2027-e3-a-definir-20270408@racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20270408
+DTEND;VALUE=DATE:20270409
+SUMMARY:🏁 Taça Portugal GT 2027 — E3
+LOCATION:A definir (Gran Turismo 7)
+DESCRIPTION:Taça Portugal GT 2027 · E3\nCircuito: A definir\nPilotos: Bru
+ no Teixeira · Wilson Barreto · Pedro Venda\n\nhttps://racingteamproject.
+ eu/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:taca-portugal-gt-2027-e3-a-definir-20270409@racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270410
+SUMMARY:🏁 Taça Portugal GT 2027 — E3
+LOCATION:A definir (Gran Turismo 7)
+DESCRIPTION:Taça Portugal GT 2027 · E3\nCircuito: A definir\nPilotos: Bru
+ no Teixeira · Wilson Barreto · Pedro Venda\n\nhttps://racingteamproject.
+ eu/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:liga-portugal-gt-2027-r4-gt1-sala-b-nurburgring-gp-22h00-20270413@racin
+ gteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20270413
+DTEND;VALUE=DATE:20270414
+SUMMARY:🏁 Liga Portugal GT 2027 — R4 · GT1 Sala B
+LOCATION:Nürburgring GP · 22h00 (Gran Turismo 7)
+DESCRIPTION:Liga Portugal GT 2027 · R4 · GT1 Sala B\nCircuito: Nürburgri
+ ng GP · 22h00\nPilotos: Wilson Barreto\n\nhttps://racingteamproject.eu/ca
+ lendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:liga-portugal-gt-2027-r5-gt1-sala-b-red-bull-ring-22h00-20270504@racing
+ teamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:🏁 Liga Portugal GT 2027 — R5 · GT1 Sala B
+LOCATION:Red Bull Ring · 22h00 (Gran Turismo 7)
+DESCRIPTION:Liga Portugal GT 2027 · R5 · GT1 Sala B\nCircuito: Red Bull R
+ ing · 22h00\nPilotos: Wilson Barreto\n\nhttps://racingteamproject.eu/cale
+ ndar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:taca-portugal-gt-2027-e4-a-definir-20270517@racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:🏁 Taça Portugal GT 2027 — E4
+LOCATION:A definir (Gran Turismo 7)
+DESCRIPTION:Taça Portugal GT 2027 · E4\nCircuito: A definir\nPilotos: Bru
+ no Teixeira · Wilson Barreto · Pedro Venda\n\nhttps://racingteamproject.
+ eu/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:taca-portugal-gt-2027-e4-a-definir-20270518@racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270519
+SUMMARY:🏁 Taça Portugal GT 2027 — E4
+LOCATION:A definir (Gran Turismo 7)
+DESCRIPTION:Taça Portugal GT 2027 · E4\nCircuito: A definir\nPilotos: Bru
+ no Teixeira · Wilson Barreto · Pedro Venda\n\nhttps://racingteamproject.
+ eu/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:taca-portugal-gt-2027-e4-a-definir-20270519@racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270520
+SUMMARY:🏁 Taça Portugal GT 2027 — E4
+LOCATION:A definir (Gran Turismo 7)
+DESCRIPTION:Taça Portugal GT 2027 · E4\nCircuito: A definir\nPilotos: Bru
+ no Teixeira · Wilson Barreto · Pedro Venda\n\nhttps://racingteamproject.
+ eu/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:liga-portugal-gt-2027-r6-gt1-sala-b-circuit-de-spa-francorchamps-22h00-
+ 20270601@racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:🏁 Liga Portugal GT 2027 — R6 · GT1 Sala B
+LOCATION:Circuit de Spa-Francorchamps · 22h00 (Gran Turismo 7)
+DESCRIPTION:Liga Portugal GT 2027 · R6 · GT1 Sala B\nCircuito: Circuit de
+  Spa-Francorchamps · 22h00\nPilotos: Wilson Barreto\n\nhttps://racingteam
+ project.eu/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:taca-portugal-gt-2027-e5-a-definir-20270607@racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20270607
+DTEND;VALUE=DATE:20270608
+SUMMARY:🏁 Taça Portugal GT 2027 — E5
+LOCATION:A definir (Gran Turismo 7)
+DESCRIPTION:Taça Portugal GT 2027 · E5\nCircuito: A definir\nPilotos: Bru
+ no Teixeira · Wilson Barreto · Pedro Venda\n\nhttps://racingteamproject.
+ eu/calendar.html
+URL:https://racingteamproject.eu/calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:taca-portugal-gt-2027-e5-a-definir-20270608@racingteamproject.eu
+DTSTAMP:20261208T014157Z
+DTSTART;VALUE=DATE:20270608
+DTEND;VALUE=DATE:20270609
+SUMMARY:🏁 Taça Portugal GT 2027 — E5
+LOCATION:A definir (Gran Turismo 7)
+DESCRIPTION:Taça Portugal GT 2027 · E5\nCircuito: A definir\nPilotos: Bru
+ no Teixeira · Wilson Barreto · Pedro Venda\n\nhttps://racingteamproject.
+ eu/calendar.html
 URL:https://racingteamproject.eu/calendar.html
 TRANSP:TRANSPARENT
 END:VEVENT

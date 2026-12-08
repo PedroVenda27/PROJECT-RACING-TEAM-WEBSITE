@@ -230,7 +230,8 @@ const SITE_DATA = {
       nationality: "Cabo Verde",
       series: "Gran Turismo 7",
       image: "images/drivers/Wilson Barreto/WilsonBarreto_Preto.png",
-      flag: "🇨🇻"
+      flag: "🇨🇻",
+      pilotoMes: true
     },
     {
       name: "Leonnardo Raucci",
@@ -260,8 +261,7 @@ const SITE_DATA = {
       nationality: "Portugal",
       series: "Gran Turismo 7",
       image: "images/drivers/Hugo Seixas/HugoSeixas_Laranja.png",
-      flag: "🇵🇹",
-      pilotoMes: true
+      flag: "🇵🇹"
     },
     {
       name: "Tiago Freitas",
