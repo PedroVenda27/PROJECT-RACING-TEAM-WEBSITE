@@ -8,8 +8,8 @@
    history: semanas anteriores { week, year, races, times }, mais recente primeiro
    ===================================================================== */
 const EDGE_DAILIES = {
-  updated: "2026-12-09",
-  updatedAt: "2026-12-09T23:58:00+00:00",
+  updated: "2026-12-10",
+  updatedAt: "2026-12-10T00:04:00+00:00",
   races: [
     {"type":"A","id":715,"week":50,"year":2026,"from":"2026-12-07 08:00:00","to":"2026-12-14 07:59:59","track":"Daytona International Speedway — Road Course","car":"Mazda SPIRIT RACING ROADSTER 12R '25","tyres":"SH","lead":131402,"leader":"Rid Blackliar 紗夏","players":11637,"url":"https://www.dg-edge.com/events/dailies/week-50-2026-race-a-daytona-international-speedway-road-course/715"},
     {"type":"B","id":716,"week":50,"year":2026,"from":"2026-12-07 08:00:00","to":"2026-12-14 07:59:59","track":"Autodrome Lago Maggiore — Full Course Reverse","car":"Gr.4","tyres":"RM","lead":126129,"leader":"L. Pobric","players":23566,"url":"https://www.dg-edge.com/events/dailies/week-50-2026-race-b-autodrome-lago-maggiore-full-course-reverse/716"},
