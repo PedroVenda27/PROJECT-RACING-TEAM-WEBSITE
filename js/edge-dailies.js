@@ -8,16 +8,17 @@
    history: semanas anteriores { week, year, races, times }, mais recente primeiro
    ===================================================================== */
 const EDGE_DAILIES = {
-  updated: "2026-12-10",
-  updatedAt: "2026-12-10T16:08:00+00:00",
+  updated: "2026-12-11",
+  updatedAt: "2026-12-11T17:42:00+00:00",
   races: [
-    {"type":"A","id":715,"week":50,"year":2026,"from":"2026-12-07 08:00:00","to":"2026-12-14 07:59:59","track":"Daytona International Speedway — Road Course","car":"Mazda SPIRIT RACING ROADSTER 12R '25","tyres":"SH","lead":131402,"leader":"Rid Blackliar 紗夏","players":11847,"url":"https://www.dg-edge.com/events/dailies/week-50-2026-race-a-daytona-international-speedway-road-course/715"},
-    {"type":"B","id":716,"week":50,"year":2026,"from":"2026-12-07 08:00:00","to":"2026-12-14 07:59:59","track":"Autodrome Lago Maggiore — Full Course Reverse","car":"Gr.4","tyres":"RM","lead":126129,"leader":"L. Pobric","players":23698,"url":"https://www.dg-edge.com/events/dailies/week-50-2026-race-b-autodrome-lago-maggiore-full-course-reverse/716"},
-    {"type":"C","id":717,"week":50,"year":2026,"from":"2026-12-07 08:00:00","to":"2026-12-14 07:59:59","track":"Yas Marina Circuit","car":"Gr.3","tyres":"RM, RS","lead":110702,"leader":"J. Veyrunes","players":31261,"url":"https://www.dg-edge.com/events/dailies/week-50-2026-race-c-yas-marina-circuit/717"}
+    {"type":"A","id":715,"week":50,"year":2026,"from":"2026-12-07 08:00:00","to":"2026-12-14 07:59:59","track":"Daytona International Speedway — Road Course","car":"Mazda SPIRIT RACING ROADSTER 12R '25","tyres":"SH","lead":131354,"leader":"どれみふぁそ","players":13471,"url":"https://www.dg-edge.com/events/dailies/week-50-2026-race-a-daytona-international-speedway-road-course/715"},
+    {"type":"B","id":716,"week":50,"year":2026,"from":"2026-12-07 08:00:00","to":"2026-12-14 07:59:59","track":"Autodrome Lago Maggiore — Full Course Reverse","car":"Gr.4","tyres":"RM","lead":126129,"leader":"L. Pobric","players":26923,"url":"https://www.dg-edge.com/events/dailies/week-50-2026-race-b-autodrome-lago-maggiore-full-course-reverse/716"},
+    {"type":"C","id":717,"week":50,"year":2026,"from":"2026-12-07 08:00:00","to":"2026-12-14 07:59:59","track":"Yas Marina Circuit","car":"Gr.3","tyres":"RM, RS","lead":110483,"leader":"J. Veyrunes","players":35608,"url":"https://www.dg-edge.com/events/dailies/week-50-2026-race-c-yas-marina-circuit/717"}
   ],
   times: {
+    "KajuNN": {"B":{"ms":126982,"time":"02:06.982","pos":74,"posPT":2,"car":"Lamborghini Huracán Gr.4"}},
     "CyberserGT": {"C":{"ms":112142,"time":"01:52.142","pos":529,"posPT":6,"car":"Jaguar F-type Gr.3"}},
-    "KajuNN": {"B":{"ms":127037,"time":"02:07.037","pos":78,"posPT":2,"car":"Lamborghini Huracán Gr.4"}}
+    "Wilson_TheFirst": {"C":{"ms":111712,"time":"01:51.712","pos":284,"posPT":3,"car":"HRC Prelude Gr.3"}}
   },
   history: [
     { week: 49, year: 2026,
