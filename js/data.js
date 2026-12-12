@@ -410,7 +410,10 @@ const SITE_DATA = {
     "Wilson_TheFirst":  "https://www.gran-turismo.com/pt/gt7/user/mymenu/3f58b62d-2d23-4f15-9506-df3efe9e9b91/profile",
     "LeonnardoYR_":     "https://www.gran-turismo.com/gb/gt7/user/mymenu/936be38f-a657-480b-a821-350c53f8faa9/profile",
     "laferia777":       "https://www.gran-turismo.com/gb/gt7/user/mymenu/ea843535-6436-41c5-bd7e-314ef3f80ca2/profile",
-    "h_seixas13":       "https://www.gran-turismo.com/pt/gt7/user/mymenu/7e3a2165-f780-4130-ac4c-895a1c6c576e/profile"
+    "h_seixas13":       "https://www.gran-turismo.com/pt/gt7/user/mymenu/7e3a2165-f780-4130-ac4c-895a1c6c576e/profile",
+    "tiagofreitas_27":  "https://www.gran-turismo.com/pt/gt7/user/mymenu/17afadf9-6a69-425c-9131-973b4c036842/profile",
+    "LuisHGarcia":      "https://www.gran-turismo.com/pt/gt7/user/mymenu/21b94c27-2a63-4f9d-a859-f7e75caa4a83/profile",
+    "shedowripper2896": "https://www.gran-turismo.com/pt/gt7/user/mymenu/cbb65bc7-8090-41df-b5cb-fc011b0adcbb/profile"
   },
 
   /* ─────────────────────────────────────────────
