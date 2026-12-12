@@ -4222,3 +4222,40 @@ html.rtp-locked body > *:not(#site-header):not(#rtp-gate):not(script) { display:
 #rtp-user-chip button { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: var(--gray-300, #ccc); border-radius: 999px; padding: 0.2rem 0.7rem; font-size: 0.75rem; cursor: pointer; }
 #rtp-user-chip button:hover { border-color: var(--yellow); color: var(--yellow); }
 @media print { #rtp-user-chip { display: none !important; } }
+/* ══ Ferramentas RTP — só Administração + Controlo de Atividade (atividade.html) ══ */
+.rtp-admin-only { display: none !important; }
+html.rtp-admin .rtp-admin-only { display: flex !important; }
+.act-badge { display: inline-block; vertical-align: middle; margin-left: 0.4rem; font-family: var(--font-body); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.2rem 0.5rem; border-radius: 999px; background: rgba(255,107,0,0.15); color: var(--yellow); border: 1px solid rgba(255,107,0,0.45); }
+.rtp-admin-deny { max-width: 560px; text-align: center; padding: 3rem 1rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.rtp-admin-deny h2 { font-family: var(--font-display); margin: 0; }
+.rtp-admin-deny p { color: var(--gray-400); margin: 0; }
+.act-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.2rem; margin-bottom: 1.4rem; }
+.act-bar label { display: flex; align-items: center; gap: 0.6rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-400); }
+.act-bar select { background: #0d0d0e; border: 1px solid rgba(255,255,255,0.14); color: var(--white); border-radius: 10px; padding: 0.55rem 0.8rem; font-size: 0.95rem; font-family: var(--font-body); }
+.act-meta { color: var(--gray-400); font-size: 0.85rem; flex: 1; }
+.act-dl { padding: 0.55rem 1.1rem; }
+.act-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.8rem; margin-bottom: 2rem; }
+.act-card { background: linear-gradient(160deg, #1b1b1d, #121213); border: 1px solid rgba(255,255,255,0.08); border-top: 3px solid var(--yellow); border-radius: 12px; padding: 0.9rem 1rem; }
+.act-card span { display: block; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray-400); }
+.act-card b { font-family: var(--font-display); font-size: 1.35rem; }
+.act-card.st-ativo { border-top-color: #22c55e; } .act-card.st-pouco { border-top-color: #eab308; } .act-card.st-inativo { border-top-color: #ef4444; }
+.act-h { font-family: var(--font-display); font-size: 1.1rem; margin: 0 0 0.8rem; }
+.act-wrap { overflow-x: auto; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; margin-bottom: 0.8rem; background: #111112; }
+.act-table, .act-heat { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.act-table th, .act-heat th { background: rgba(255,107,0,0.9); color: #111; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.6rem 0.5rem; text-align: center; white-space: nowrap; }
+.act-table td { padding: 0.55rem 0.6rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.06); white-space: nowrap; }
+.act-table .l, .act-heat .l { text-align: left; }
+.act-who { display: flex; align-items: center; gap: 0.6rem; }
+.act-who img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: top; border: 1px solid rgba(255,107,0,0.5); }
+.act-who small { display: block; color: var(--gray-500); font-size: 0.72rem; }
+.bar-col { min-width: 200px; }
+.act-bar-v { position: relative; height: 24px; border-radius: 6px; background: rgba(255,255,255,0.04); overflow: hidden; }
+.act-bar-v i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, rgba(255,107,0,0.35), rgba(255,107,0,0.85)); border-radius: 6px; }
+.act-bar-v b { position: relative; padding-left: 0.5rem; line-height: 24px; font-weight: 700; }
+.act-st { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+.act-st.st-ativo { background: rgba(34,197,94,0.15); color: #4ade80; } .act-st.st-pouco { background: rgba(234,179,8,0.15); color: #facc15; } .act-st.st-inativo { background: rgba(239,68,68,0.15); color: #f87171; }
+.act-note { color: var(--gray-500); font-size: 0.78rem; margin: 0 0 2.2rem; }
+.act-heat th { padding: 0.45rem 0.25rem; font-size: 0.66rem; }
+.act-heat td { padding: 0.35rem 0.2rem; text-align: center; font-size: 0.68rem; border-top: 1px solid rgba(255,255,255,0.05); border-left: 1px solid rgba(255,255,255,0.03); min-width: 30px; }
+.act-heat td.l { padding-left: 0.6rem; font-size: 0.8rem; white-space: nowrap; position: sticky; left: 0; background: #111112; }
+.act-heat td.t { font-weight: 700; padding: 0 0.6rem; }

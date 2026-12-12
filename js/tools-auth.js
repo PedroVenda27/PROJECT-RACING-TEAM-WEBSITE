@@ -3,8 +3,12 @@
    Palavra-passe inicial: o nome do piloto seguido de RTP (ex.: Pedro Venda → PedroVendaRTP);
    tem de ser escrita exatamente assim (maiúsculas, acentos e espaços contam).
    Para dar uma palavra-passe própria a um piloto, junta aqui o hash dela (rtpHash("novapasse")):
+   Conta "Administração" (ADMIN): vê também as ferramentas só da direção (ex.: Controlo de Atividade);
+   elementos com a classe "rtp-admin-only" só aparecem a esta conta; páginas com
+   <html data-rtp-admin-only> mostram "acesso reservado" aos outros pilotos.
    NOTA: o site é estático (GitHub Pages) — isto evita o acesso casual, não é segurança de servidor. */
 const TOOLS_PASSWORD_HASH = {
+  "ADMIN": "b78cba6817bfe",
   // "Pedro Venda": "0000000000000",
 };
 
@@ -20,12 +24,15 @@ const TOOLS_PASSWORD_HASH = {
     return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
   }
   window.rtpHash = p => rtpHash(norm(p));
+  const ADMIN = "ADMIN", ADMIN_LABEL = "Administração";
   const drivers = (typeof SITE_DATA !== "undefined" && SITE_DATA.drivers) || [];
+  const known = name => name === ADMIN || drivers.some(d => d.name === name);
+  const label = name => name === ADMIN ? ADMIN_LABEL : name;
   const expected = name => TOOLS_PASSWORD_HASH[name] || rtpHash(name.replace(/\s+/g, "") + "RTP");
   const html = document.documentElement;
 
   function session() {
-    try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && drivers.some(d => d.name === s.driver) && s.key === expected(s.driver)) return s; } catch (e) {}
+    try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && known(s.driver) && s.key === expected(s.driver)) return s; } catch (e) {}
     return null;
   }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -35,12 +42,21 @@ const TOOLS_PASSWORD_HASH = {
     html.classList.remove("rtp-locked");
     const g = document.getElementById("rtp-gate"); if (g) g.remove();
     window.RTP_TOOLS_USER = s.driver;
+    const isAdmin = s.driver === ADMIN;
+    window.RTP_TOOLS_ADMIN = isAdmin;
+    html.classList.toggle("rtp-admin", isAdmin);
+    // admin-only pages: other drivers see a "reserved" notice instead of the content
+    if (html.hasAttribute("data-rtp-admin-only") && !isAdmin) {
+      const main = document.querySelector("main");
+      if (main) main.innerHTML = `<section class="section"><div class="container rtp-admin-deny"><h2>🔒 Acesso reservado à Administração</h2><p>Esta ferramenta só está disponível para a conta da Administração da RTP.</p><a href="ferramentas.html" class="btn btn-primary">Voltar às Ferramentas</a></div></section>`;
+    }
+    document.dispatchEvent(new CustomEvent("rtp-tools-auth", { detail: { user: s.driver, admin: isAdmin } }));
     // chip with the signed-in driver + "Sair"
     if (!document.getElementById("rtp-user-chip")) {
       const d = drivers.find(x => x.name === s.driver) || {};
       const chip = document.createElement("div");
       chip.id = "rtp-user-chip";
-      chip.innerHTML = `${photo(d) ? `<img src="${encodeURI(photo(d))}" alt="">` : ""}<span>${esc(s.driver)}</span><button type="button">Sair</button>`;
+      chip.innerHTML = `${isAdmin ? `<img src="images/RTP_LOGO.png" alt="" style="object-fit:contain">` : photo(d) ? `<img src="${encodeURI(photo(d))}" alt="">` : ""}<span>${esc(label(s.driver))}</span><button type="button">Sair</button>`;
       chip.querySelector("button").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
       const host = document.querySelector(".page-hero .container") || document.body;
       host.insertBefore(chip, host.firstChild);
@@ -70,6 +86,7 @@ const TOOLS_PASSWORD_HASH = {
           <label>Piloto
             <select id="rtp-gate-driver" name="username" required>
               <option value="">— escolhe o teu perfil —</option>
+              <option value="${ADMIN}">${ADMIN_LABEL}</option>
               ${drivers.slice().sort((a, b) => a.name.localeCompare(b.name, "pt")).map(d => `<option value="${esc(d.name)}">${esc(d.name)}${d.number ? " #" + esc(d.number) : ""}</option>`).join("")}
             </select>
           </label>
