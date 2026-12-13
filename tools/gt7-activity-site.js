@@ -5,7 +5,8 @@ const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, "..");
 const BASE = path.join(ROOT, "..", "Atividade GT7");
 const months = fs.readdirSync(path.join(BASE, "dados")).filter(f => /^\d{4}-\d{2}\.json$/.test(f)).sort().reverse()
-  .map(f => JSON.parse(fs.readFileSync(path.join(BASE, "dados", f), "utf8")));
+  .map(f => JSON.parse(fs.readFileSync(path.join(BASE, "dados", f), "utf8")))
+  .filter(m => !m.partial);          // recolha incompleta (site a limitar pedidos): ainda não se publica
 const outDir = path.join(ROOT, "files", "atividade");
 fs.mkdirSync(outDir, { recursive: true });
 for (const m of months) {

@@ -13,17 +13,20 @@
   function render(M) {
     const [y, mo] = M.month.split("-").map(Number);
     const nd = new Date(y, mo, 0).getDate();
+    // mês em curso: limites proporcionais aos dias já passados
+    const f = M.upTo && M.upTo < nd ? M.upTo / nd : 1;
+    const A = Math.max(1, Math.round(ATIVO * f)), P = Math.max(1, Math.min(A - 1, Math.round(POUCO * f)));
     const rows = M.pilots.map(([psn, name, total, avg, mar, days]) => {
       days = (days || []).concat(Array(nd).fill(0)).slice(0, nd);
       const act = days.filter(v => v > 0).length;
-      const st = act >= ATIVO ? "ativo" : act >= POUCO ? "pouco" : "inativo";
+      const st = act >= A ? "ativo" : act >= P ? "pouco" : "inativo";
       return { psn, name, total, avg, mar, days, act, st };
     }).sort((a, b) => b.total - a.total);
     const max = Math.max(1, ...rows.map(r => r.total));
     const team = rows.reduce((s, r) => s + r.total, 0);
     const count = k => rows.filter(r => r.st === k).length;
 
-    $("act-meta").textContent = `${monthName(M.month)} · ${rows.length} pilotos · recolhido em ${M.collected.split("-").reverse().join("/")}`;
+    $("act-meta").textContent = `${monthName(M.month)} · ${rows.length} pilotos · recolhido em ${M.collected.split("-").reverse().join("/")}${f < 1 ? ` · mês em curso (dados até dia ${M.upTo})` : ""}`;
     const dl = $("act-xlsx");
     if (M.xlsx) { dl.href = M.xlsx; dl.style.display = ""; } else dl.style.display = "none";
 
@@ -42,10 +45,10 @@
         <td class="l"><span class="act-who">${photo(r.name)}<span>${esc(r.name)}<small>${esc(r.psn)}</small></span></span></td>
         <td class="l bar-col"><div class="act-bar-v"><i style="width:${(r.total / max * 100).toFixed(1)}%"></i><b>${km(r.total)}</b></div></td>
         <td>${km(r.avg)}</td>
-        <td>${r.act}/${nd}</td>
+        <td>${r.act}/${f < 1 ? M.upTo : nd}</td>
         <td>${r.mar}</td>
         <td><span class="act-st st-${r.st}">${label[r.st]}</span></td></tr>`).join("") + `</tbody>`;
-    $("act-note").textContent = `Estado pelos dias com atividade no mês: Ativo ≥ ${ATIVO} dias · Pouco ativo ${POUCO}–${ATIVO - 1} dias · Inativo ≤ ${POUCO - 1} dias. Maratona = dia com 42,195 km ou mais.`;
+    $("act-note").textContent = `Estado pelos dias com atividade${f < 1 ? ` até dia ${M.upTo}` : " no mês"}: Ativo ≥ ${A} dias · Pouco ativo ${P}–${A - 1} dias · Inativo ≤ ${P - 1} dias. Maratona = dia com 42,195 km ou mais.`;
 
     const heat = v => { if (!v) return ""; const a = Math.min(1, 0.15 + v / 900); return `style="background:rgba(255,107,0,${a.toFixed(2)})"`; };
     $("act-heat").innerHTML = `<thead><tr><th class="l">Piloto</th>${Array.from({ length: nd }, (_, i) => `<th>${i + 1}</th>`).join("")}<th>Total</th></tr></thead><tbody>` +

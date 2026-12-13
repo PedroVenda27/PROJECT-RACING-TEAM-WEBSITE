@@ -15,6 +15,9 @@ ym = sys.argv[1]
 y, m = map(int, ym.split("-"))
 nd = calendar.monthrange(y, m)[1]
 D = json.load(open(os.path.join(BASE, "dados", ym + ".json"), encoding="utf-8"))
+up = D.get("upTo") or nd                 # mês em curso: limites proporcionais aos dias já passados
+if up < nd:
+    ATIVO = max(1, round(ATIVO * up / nd)); POUCO = max(1, min(ATIVO - 1, round(POUCO * up / nd)))
 rows = []
 for psn, name, total, avg, mar, days in D["pilots"]:
     days = (days + [0] * nd)[:nd]
