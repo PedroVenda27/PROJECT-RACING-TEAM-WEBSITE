@@ -36,7 +36,7 @@ stfill = {"Ativo": "C6EFCE", "Pouco ativo": "FFEB9C", "Inativo": "FFC7CE"}
 wb = Workbook()
 ws = wb.active
 ws.title = "Resumo"
-ws["A1"] = f"RTP · Atividade GT7 — {MESES[m]} {y}"
+ws["A1"] = f"RTP · Atividade GT7 — {MESES[m]} {y}" + (f" (mês em curso, até dia {up})" if up < nd else "")
 ws["A1"].font = Font(bold=True, size=16, color=OR)
 ws["A2"] = (f"Fonte: Exercício Diário do perfil gran-turismo.com · recolhido em {D['collected']} · "
             f"Ativo ≥ {ATIVO} dias · Pouco ativo {POUCO}–{ATIVO-1} dias · Inativo ≤ {POUCO-1} dias")
@@ -46,7 +46,7 @@ for c, h in enumerate(hdr, 1):
     x = ws.cell(row=4, column=c, value=h); x.font = hfont; x.fill = hfill
     x.alignment = Alignment(horizontal="center", vertical="center"); x.border = box
 for i, r in enumerate(rows, 1):
-    vals = [i, r["name"], r["psn"], r["total"], r["avg"], f'{r["act"]}/{nd}', r["mar"], r["st"]]
+    vals = [i, r["name"], r["psn"], r["total"], r["avg"], f'{r["act"]}/{up}', r["mar"], r["st"]]
     for c, v in enumerate(vals, 1):
         x = ws.cell(row=4 + i, column=c, value=v); x.border = box
         x.alignment = Alignment(horizontal="left" if c in (2, 3) else "center")
@@ -96,4 +96,4 @@ out = os.path.join(BASE, f"Atividade_GT7_{y}-{m:02d}_{MESES[m]}.xlsx")
 wb.save(out)
 print(out)
 for r in rows:
-    print(f'{r["name"]:18} {r["total"]:>9.2f} km  {r["act"]:>2}/{nd} dias  {r["mar"]:>2} mar  {r["st"]}')
+    print(f'{r["name"]:18} {r["total"]:>9.2f} km  {r["act"]:>2}/{up} dias  {r["mar"]:>2} mar  {r["st"]}')
