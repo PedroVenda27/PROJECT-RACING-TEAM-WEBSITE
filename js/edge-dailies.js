@@ -8,19 +8,29 @@
    history: semanas anteriores { week, year, races, times }, mais recente primeiro
    ===================================================================== */
 const EDGE_DAILIES = {
-  updated: "2026-12-13",
-  updatedAt: "2026-12-13T23:10:00+00:00",
+  updated: "2026-12-15",
+  updatedAt: "2026-12-15T16:19:00+00:00",
   races: [
-    {"type":"A","id":715,"week":50,"year":2026,"from":"2026-12-07 08:00:00","to":"2026-12-14 07:59:59","track":"Daytona International Speedway — Road Course","car":"Mazda SPIRIT RACING ROADSTER 12R '25","tyres":"SH","lead":131354,"leader":"どれみふぁそ","players":17003,"url":"https://www.dg-edge.com/events/dailies/week-50-2026-race-a-daytona-international-speedway-road-course/715"},
-    {"type":"B","id":716,"week":50,"year":2026,"from":"2026-12-07 08:00:00","to":"2026-12-14 07:59:59","track":"Autodrome Lago Maggiore — Full Course Reverse","car":"Gr.4","tyres":"RM","lead":126129,"leader":"L. Pobric","players":33395,"url":"https://www.dg-edge.com/events/dailies/week-50-2026-race-b-autodrome-lago-maggiore-full-course-reverse/716"},
-    {"type":"C","id":717,"week":50,"year":2026,"from":"2026-12-07 08:00:00","to":"2026-12-14 07:59:59","track":"Yas Marina Circuit","car":"Gr.3","tyres":"RM, RS","lead":110395,"leader":"G. Rosson","players":43529,"url":"https://www.dg-edge.com/events/dailies/week-50-2026-race-c-yas-marina-circuit/717"}
+    {"type":"A","id":719,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Autumn Ring","car":"BMW M5 '05","tyres":"SH","lead":83584,"leader":"AT__1826","players":8486,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-a-autumn-ring/719"},
+    {"type":"B","id":720,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Brands Hatch — Grand Prix Circuit","car":"Gr.3","tyres":"RH","lead":84088,"leader":"D. Chafe","players":17774,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-b-brands-hatch-grand-prix-circuit/720"},
+    {"type":"C","id":721,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Circuit de Barcelona-Catalunya — Grand Prix Layout No Chicane","car":"Gr.4","tyres":"RM, RS","lead":105493,"leader":"GiulZ Racing Hub","players":11992,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-c-circuit-de-barcelona-catalunya-grand-prix-layout-no-chicane/721"}
   ],
   times: {
-    "KajuNN": {"B":{"ms":126923,"time":"02:06.923","pos":78,"posPT":3,"car":"Lamborghini Huracán Gr.4"}},
-    "Wilson_TheFirst": {"C":{"ms":111712,"time":"01:51.712","pos":284,"posPT":3,"car":"HRC Prelude Gr.3"}},
-    "CyberserGT": {"C":{"ms":112142,"time":"01:52.142","pos":529,"posPT":6,"car":"Jaguar F-type Gr.3"}}
+    "LeonnardoYR_": {"C":{"ms":109783,"time":"01:49.783","pos":6205,"posPT":88,"car":"Audi TT Cup '16"}},
+    "KajuNN": {"C":{"ms":105946,"time":"01:45.946","pos":54,"posPT":1,"car":"Audi TT Cup '16"},"B":{"ms":85108,"time":"01:25.108","pos":134,"posPT":1,"car":"HRC Prelude Gr.3"}}
   },
   history: [
+    { week: 50, year: 2026,
+      races: [
+        {"type":"A","id":715,"week":50,"year":2026,"from":"2026-12-07 08:00:00","to":"2026-12-14 07:59:59","track":"Daytona International Speedway — Road Course","car":"Mazda SPIRIT RACING ROADSTER 12R '25","tyres":"SH","lead":131354,"leader":"どれみふぁそ","players":17003,"url":"https://www.dg-edge.com/events/dailies/week-50-2026-race-a-daytona-international-speedway-road-course/715"},
+        {"type":"B","id":716,"week":50,"year":2026,"from":"2026-12-07 08:00:00","to":"2026-12-14 07:59:59","track":"Autodrome Lago Maggiore — Full Course Reverse","car":"Gr.4","tyres":"RM","lead":126129,"leader":"L. Pobric","players":33395,"url":"https://www.dg-edge.com/events/dailies/week-50-2026-race-b-autodrome-lago-maggiore-full-course-reverse/716"},
+        {"type":"C","id":717,"week":50,"year":2026,"from":"2026-12-07 08:00:00","to":"2026-12-14 07:59:59","track":"Yas Marina Circuit","car":"Gr.3","tyres":"RM, RS","lead":110395,"leader":"G. Rosson","players":43529,"url":"https://www.dg-edge.com/events/dailies/week-50-2026-race-c-yas-marina-circuit/717"}
+      ],
+      times: {
+        "KajuNN": {"B":{"ms":126923,"time":"02:06.923","pos":78,"posPT":3,"car":"Lamborghini Huracán Gr.4"}},
+        "Wilson_TheFirst": {"C":{"ms":111712,"time":"01:51.712","pos":284,"posPT":3,"car":"HRC Prelude Gr.3"}},
+        "CyberserGT": {"C":{"ms":112142,"time":"01:52.142","pos":529,"posPT":6,"car":"Jaguar F-type Gr.3"}}
+      } },
     { week: 49, year: 2026,
       races: [
         {"type":"A","id":711,"week":49,"year":2026,"from":"2026-11-30 08:00:00","to":"2026-12-07 07:59:59","track":"Sardegna - Road Track","car":"Toyota 2000GT '67","tyres":"CM","lead":134445,"leader":"holl01","players":13044,"url":"https://www.dg-edge.com/events/dailies/week-49-2026-race-a-sardegna-road-track/711"},
