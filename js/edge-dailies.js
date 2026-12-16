@@ -9,9 +9,9 @@
    ===================================================================== */
 const EDGE_DAILIES = {
   updated: "2026-12-16",
-  updatedAt: "2026-12-16T15:08:00+00:00",
+  updatedAt: "2026-12-16T16:10:00+00:00",
   races: [
-    {"type":"A","id":719,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Autumn Ring","car":"BMW M5 '05","tyres":"SH","lead":83584,"leader":"AT__1826","players":12765,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-a-autumn-ring/719"},
+    {"type":"A","id":719,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Autumn Ring","car":"BMW M5 '05","tyres":"SH","lead":83584,"leader":"AT__1826","players":12813,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-a-autumn-ring/719"},
     {"type":"B","id":720,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Brands Hatch — Grand Prix Circuit","car":"Gr.3","tyres":"RH","lead":84055,"leader":"K.Ishino","players":28446,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-b-brands-hatch-grand-prix-circuit/720"},
     {"type":"C","id":721,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Circuit de Barcelona-Catalunya — Grand Prix Layout No Chicane","car":"Gr.4","tyres":"RM, RS","lead":105397,"leader":"J.Brea13","players":18183,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-c-circuit-de-barcelona-catalunya-grand-prix-layout-no-chicane/721"}
   ],
