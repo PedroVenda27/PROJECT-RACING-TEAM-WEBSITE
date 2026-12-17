@@ -8,8 +8,8 @@
    history: semanas anteriores { week, year, races, times }, mais recente primeiro
    ===================================================================== */
 const EDGE_DAILIES = {
-  updated: "2026-12-16",
-  updatedAt: "2026-12-16T23:50:00+00:00",
+  updated: "2026-12-17",
+  updatedAt: "2026-12-17T00:08:00+00:00",
   races: [
     {"type":"A","id":719,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Autumn Ring","car":"BMW M5 '05","tyres":"SH","lead":83584,"leader":"AT__1826","players":13132,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-a-autumn-ring/719"},
     {"type":"B","id":720,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Brands Hatch — Grand Prix Circuit","car":"Gr.3","tyres":"RH","lead":83994,"leader":"G. Rosson","players":28719,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-b-brands-hatch-grand-prix-circuit/720"},
