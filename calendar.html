@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://racingteamproject.eu/images/WALPAPER_RTP1.jpeg" />
   <meta name="twitter:card" content="summary_large_image" />
   <title>Calendário de Corridas — RTP Racing Team Project</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261217a" />
+  <link rel="stylesheet" href="css/styles.css?v=20261217b" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
@@ -220,39 +220,59 @@
           <img src="images/LOGO%20LPGTEVENTS.png" alt="LPGT Events 2027" class="cal-comp-logo" style="object-fit:contain;" />
           <div>
             <h2 class="cal-comp-title">Liga <span class="text-yellow">Portugal GT 2027</span></h2>
-            <p class="cal-comp-sub">Sprint Series · 6 rondas — Gran Turismo 7 · Salas RTP (22h00): Bruno Teixeira GT1 Sala A (segundas) · Wilson Barreto GT1 Sala B (terças) · Pedro Venda GT3 Sala A (sextas)</p>
+            <p class="cal-comp-sub">Sprint Series · 6 rondas — Gran Turismo 7 · Todas as corridas às 22h00 · Escolhe a sala</p>
           </div>
           <a href="standings-lpgt2027.html" class="cal-standings-btn">
             <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M7 21h2v-2H7v2Zm-4-4h2v-6H3v6Zm8 4h2v-8h-2v8Zm4-4h2V7h-2v10Zm4-14h-2v18h2V3Z"/></svg>
             Classificações
           </a>
         </div>
+        <div class="lpgt27-salas" role="tablist" aria-label="Sala">
+            <button type="button" class="lpgt27-sala-btn active" data-sala="GT1A">GT1 · Sala A<small>Bruno Teixeira · seg</small></button>
+            <button type="button" class="lpgt27-sala-btn" data-sala="GT1B">GT1 · Sala B<small>Wilson Barreto · ter</small></button>
+            <button type="button" class="lpgt27-sala-btn" data-sala="GT3A">GT3 · Sala A<small>Pedro Venda · sex</small></button>
+            <button type="button" class="lpgt27-sala-btn" data-sala="all">Todas<small>18 corridas</small></button>
+          </div>
         <div class="cal-table-wrap">
-          <table class="cal-table">
+          <table class="cal-table lpgt27-table one-sala">
             <thead>
-              <tr><th>#</th><th>Data</th><th>Circuito</th><th>Piloto</th><th>Estado</th></tr>
+              <tr><th>#</th><th>Data</th><th>Circuito</th><th>Piloto</th><th>Sala</th><th>Estado</th></tr>
             </thead>
-            <tbody>
-              <tr><td>R1 · GT1 Sala A</td><td>11/JAN</td><td><img src="https://flagcdn.com/w20/jp.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">SUGO · 22h00</td><td>Bruno Teixeira</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>R1 · GT1 Sala B</td><td>12/JAN</td><td><img src="https://flagcdn.com/w20/jp.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">SUGO · 22h00</td><td>Wilson Barreto</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>R1 · GT3 Sala A</td><td>15/JAN</td><td><img src="https://flagcdn.com/w20/jp.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">SUGO · 22h00</td><td>Pedro Venda</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>R2 · GT1 Sala A</td><td>08/FEV</td><td><img src="https://flagcdn.com/w20/gb.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Brands Hatch · 22h00</td><td>Bruno Teixeira</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>R2 · GT1 Sala B</td><td>09/FEV</td><td><img src="https://flagcdn.com/w20/gb.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Brands Hatch · 22h00</td><td>Wilson Barreto</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>R2 · GT3 Sala A</td><td>12/FEV</td><td><img src="https://flagcdn.com/w20/gb.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Brands Hatch · 22h00</td><td>Pedro Venda</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>R3 · GT1 Sala A</td><td>08/MAR</td><td><img src="https://flagcdn.com/w20/es.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Barcelona-Catalunya · 22h00</td><td>Bruno Teixeira</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>R3 · GT1 Sala B</td><td>09/MAR</td><td><img src="https://flagcdn.com/w20/es.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Barcelona-Catalunya · 22h00</td><td>Wilson Barreto</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>R3 · GT3 Sala A</td><td>12/MAR</td><td><img src="https://flagcdn.com/w20/es.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Barcelona-Catalunya · 22h00</td><td>Pedro Venda</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>R4 · GT1 Sala A</td><td>12/ABR</td><td><img src="https://flagcdn.com/w20/de.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Nürburgring GP · 22h00</td><td>Bruno Teixeira</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>R4 · GT1 Sala B</td><td>13/ABR</td><td><img src="https://flagcdn.com/w20/de.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Nürburgring GP · 22h00</td><td>Wilson Barreto</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>R4 · GT3 Sala A</td><td>16/ABR</td><td><img src="https://flagcdn.com/w20/de.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Nürburgring GP · 22h00</td><td>Pedro Venda</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>R5 · GT1 Sala A</td><td>03/MAI</td><td><img src="https://flagcdn.com/w20/at.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Red Bull Ring · 22h00</td><td>Bruno Teixeira</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>R5 · GT1 Sala B</td><td>04/MAI</td><td><img src="https://flagcdn.com/w20/at.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Red Bull Ring · 22h00</td><td>Wilson Barreto</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>R5 · GT3 Sala A</td><td>07/MAI</td><td><img src="https://flagcdn.com/w20/at.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Red Bull Ring · 22h00</td><td>Pedro Venda</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>R6 · GT1 Sala A</td><td>31/MAI</td><td><img src="https://flagcdn.com/w20/be.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Circuit de Spa-Francorchamps · 22h00</td><td>Bruno Teixeira</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>R6 · GT1 Sala B</td><td>01/JUN</td><td><img src="https://flagcdn.com/w20/be.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Circuit de Spa-Francorchamps · 22h00</td><td>Wilson Barreto</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>R6 · GT3 Sala A</td><td>04/JUN</td><td><img src="https://flagcdn.com/w20/be.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Circuit de Spa-Francorchamps · 22h00</td><td>Pedro Venda</td><td><span class="cal-status pendente">Pendente</span></td></tr>
+            <tbody id="lpgt27-tbody">
+              <tr data-sala="GT1A"><td>R1</td><td>11/JAN</td><td><img src="https://flagcdn.com/w20/jp.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">SUGO</td><td>Bruno Teixeira</td><td class="lpgt27-sala">GT1 · A</td><td><span class="cal-status pendente">Pendente</span></td></tr>
+              <tr data-sala="GT1B" style="display:none;"><td>R1</td><td>12/JAN</td><td><img src="https://flagcdn.com/w20/jp.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">SUGO</td><td>Wilson Barreto</td><td class="lpgt27-sala">GT1 · B</td><td><span class="cal-status pendente">Pendente</span></td></tr>
+              <tr data-sala="GT3A" style="display:none;"><td>R1</td><td>15/JAN</td><td><img src="https://flagcdn.com/w20/jp.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">SUGO</td><td>Pedro Venda</td><td class="lpgt27-sala">GT3 · A</td><td><span class="cal-status pendente">Pendente</span></td></tr>
+              <tr data-sala="GT1A"><td>R2</td><td>08/FEV</td><td><img src="https://flagcdn.com/w20/gb.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Brands Hatch</td><td>Bruno Teixeira</td><td class="lpgt27-sala">GT1 · A</td><td><span class="cal-status pendente">Pendente</span></td></tr>
+              <tr data-sala="GT1B" style="display:none;"><td>R2</td><td>09/FEV</td><td><img src="https://flagcdn.com/w20/gb.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Brands Hatch</td><td>Wilson Barreto</td><td class="lpgt27-sala">GT1 · B</td><td><span class="cal-status pendente">Pendente</span></td></tr>
+              <tr data-sala="GT3A" style="display:none;"><td>R2</td><td>12/FEV</td><td><img src="https://flagcdn.com/w20/gb.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Brands Hatch</td><td>Pedro Venda</td><td class="lpgt27-sala">GT3 · A</td><td><span class="cal-status pendente">Pendente</span></td></tr>
+              <tr data-sala="GT1A"><td>R3</td><td>08/MAR</td><td><img src="https://flagcdn.com/w20/es.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Barcelona-Catalunya</td><td>Bruno Teixeira</td><td class="lpgt27-sala">GT1 · A</td><td><span class="cal-status pendente">Pendente</span></td></tr>
+              <tr data-sala="GT1B" style="display:none;"><td>R3</td><td>09/MAR</td><td><img src="https://flagcdn.com/w20/es.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Barcelona-Catalunya</td><td>Wilson Barreto</td><td class="lpgt27-sala">GT1 · B</td><td><span class="cal-status pendente">Pendente</span></td></tr>
+              <tr data-sala="GT3A" style="display:none;"><td>R3</td><td>12/MAR</td><td><img src="https://flagcdn.com/w20/es.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Barcelona-Catalunya</td><td>Pedro Venda</td><td class="lpgt27-sala">GT3 · A</td><td><span class="cal-status pendente">Pendente</span></td></tr>
+              <tr data-sala="GT1A"><td>R4</td><td>12/ABR</td><td><img src="https://flagcdn.com/w20/de.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Nürburgring GP</td><td>Bruno Teixeira</td><td class="lpgt27-sala">GT1 · A</td><td><span class="cal-status pendente">Pendente</span></td></tr>
+              <tr data-sala="GT1B" style="display:none;"><td>R4</td><td>13/ABR</td><td><img src="https://flagcdn.com/w20/de.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Nürburgring GP</td><td>Wilson Barreto</td><td class="lpgt27-sala">GT1 · B</td><td><span class="cal-status pendente">Pendente</span></td></tr>
+              <tr data-sala="GT3A" style="display:none;"><td>R4</td><td>16/ABR</td><td><img src="https://flagcdn.com/w20/de.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Nürburgring GP</td><td>Pedro Venda</td><td class="lpgt27-sala">GT3 · A</td><td><span class="cal-status pendente">Pendente</span></td></tr>
+              <tr data-sala="GT1A"><td>R5</td><td>03/MAI</td><td><img src="https://flagcdn.com/w20/at.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Red Bull Ring</td><td>Bruno Teixeira</td><td class="lpgt27-sala">GT1 · A</td><td><span class="cal-status pendente">Pendente</span></td></tr>
+              <tr data-sala="GT1B" style="display:none;"><td>R5</td><td>04/MAI</td><td><img src="https://flagcdn.com/w20/at.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Red Bull Ring</td><td>Wilson Barreto</td><td class="lpgt27-sala">GT1 · B</td><td><span class="cal-status pendente">Pendente</span></td></tr>
+              <tr data-sala="GT3A" style="display:none;"><td>R5</td><td>07/MAI</td><td><img src="https://flagcdn.com/w20/at.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Red Bull Ring</td><td>Pedro Venda</td><td class="lpgt27-sala">GT3 · A</td><td><span class="cal-status pendente">Pendente</span></td></tr>
+              <tr data-sala="GT1A"><td>R6</td><td>31/MAI</td><td><img src="https://flagcdn.com/w20/be.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Circuit de Spa-Francorchamps</td><td>Bruno Teixeira</td><td class="lpgt27-sala">GT1 · A</td><td><span class="cal-status pendente">Pendente</span></td></tr>
+              <tr data-sala="GT1B" style="display:none;"><td>R6</td><td>01/JUN</td><td><img src="https://flagcdn.com/w20/be.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Circuit de Spa-Francorchamps</td><td>Wilson Barreto</td><td class="lpgt27-sala">GT1 · B</td><td><span class="cal-status pendente">Pendente</span></td></tr>
+              <tr data-sala="GT3A" style="display:none;"><td>R6</td><td>04/JUN</td><td><img src="https://flagcdn.com/w20/be.png" alt="" style="width:20px;height:14px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;">Circuit de Spa-Francorchamps</td><td>Pedro Venda</td><td class="lpgt27-sala">GT3 · A</td><td><span class="cal-status pendente">Pendente</span></td></tr>
             </tbody>
           </table>
+          <script>
+            (function () {
+              var btns = document.querySelectorAll(".lpgt27-sala-btn");
+              var rows = document.querySelectorAll("#lpgt27-tbody tr");
+              btns.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                  var sala = btn.getAttribute("data-sala");
+                  btns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+                  document.querySelector(".lpgt27-table").classList.toggle("one-sala", sala !== "all");
+                  rows.forEach(function (r) { r.style.display = (sala === "all" || r.getAttribute("data-sala") === sala) ? "" : "none"; });
+                });
+              });
+            })();
+          </script>
         </div>
       </div>
 
@@ -314,113 +334,6 @@
           </table>
         </div>
       </div>
-
-      <!-- -- LIGA ENDURANCE -- -->
-      <div class="cal-block" id="liga-endurance">
-        <div class="cal-block-header">
-          <img src="images/LIGA ENDURANCE/LIGA_ENDURANCE_LOGO.png" alt="Liga Endurance" class="cal-comp-logo" onerror="this.style.display='none';" />
-          <div>
-            <h2 class="cal-comp-title">Liga <span class="text-yellow">Endurance</span></h2>
-            <p class="cal-comp-sub">Campeonato de resistência com equipas de todo o mundo — Gran Turismo 7</p>
-          </div>
-          <a href="arquivo/liga-endurance.html" class="cal-standings-btn" title="Página da Liga Endurance">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M11 7h2v2h-2V7Zm0 4h2v6h-2v-6Zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2Zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8Z"/></svg>
-            Informação
-          </a>
-          <a href="https://www.youtube.com/live/RwNe1oVRsWs" target="_blank" rel="noopener noreferrer" class="cal-standings-btn" title="Transmissão no YouTube">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M21.54 7.2a2.74 2.74 0 0 0-1.94-1.93C17.88 4.8 12 4.8 12 4.8s-5.88 0-7.6.47A2.74 2.74 0 0 0 2.46 7.2 28.7 28.7 0 0 0 2 12a28.7 28.7 0 0 0 .46 4.8 2.74 2.74 0 0 0 1.94 1.93c1.72.47 7.6.47 7.6.47s5.88 0 7.6-.47a2.74 2.74 0 0 0 1.94-1.93A28.7 28.7 0 0 0 22 12a28.7 28.7 0 0 0-.46-4.8ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z"/></svg>
-            Transmissão
-          </a>
-          <a href="standings-endurance.html" class="cal-standings-btn">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M7 21h2v-2H7v2Zm-4-4h2v-6H3v6Zm8 4h2v-8h-2v8Zm4-4h2V7h-2v10Zm4-14h-2v18h2V3Z"/></svg>
-            Classificações
-          </a>
-          <a href="images/LIGA%20ENDURANCE/Regulamento_Liga_Endurance.pdf" target="_blank" rel="noopener" class="cal-standings-btn" title="Regulamento oficial da Liga Endurance (PDF)">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm4 18H6V4h7v5h5v11ZM8 12h8v2H8v-2Zm0 4h8v2H8v-2Z"/></svg>
-            Regulamento
-          </a>
-        </div>
-        <div class="cal-table-wrap">
-          <table class="cal-table">
-            <thead>
-              <tr><th>Etapa</th><th>Data</th><th>Circuito</th><th>Piloto</th><th>Estado</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>1ª Etapa</td><td>10/OUT</td><td>Laguna Seca</td><td>RafaelAgostinh44 &middot; pandafrass</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>2ª Etapa</td><td>17/OUT</td><td>Spa-Francorchamps (Layout 24h)</td><td>Wilson_TheFirst &middot; RafaelAgostinh44</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>3ª Etapa</td><td>24/OUT</td><td>Interlagos</td><td>RafaelAgostinh44 &middot; pandafrass</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>4ª Etapa</td><td>31/OUT</td><td>Daytona Road Course</td><td>Wilson_TheFirst &middot; SemDestino75</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr class="cal-out cal-phase"><td colspan="6">&#10003; Passagem &#224; Fase Final &middot; RTP apurada (2.&#186; na Sala A)</td></tr>
-              <tr><td>Fase Final &middot; Corrida 1</td><td>07/NOV</td><td>Le Mans (Circuit de la Sarthe) &middot; 2h</td><td>Wilson_TheFirst &middot; RafaelAgostinh44</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>Fase Final &middot; Corrida 2</td><td>07/NOV</td><td>Le Mans (Circuit de la Sarthe) &middot; 2h</td><td>Wilson_TheFirst &middot; RafaelAgostinh44</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr class="cal-out cal-phase cal-phase-gold"><td colspan="6">&#127942; Campe&#245;es Liga Endurance Brasil &middot; 1.&#186; lugar na Fase Final</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- -- PITBOX ENDURANCE -- -->
-      <div class="cal-block" id="pitbox-endurance">
-        <div class="cal-block-header">
-          <img src="images/PITBOX_TEAM_LOGO.png" alt="Pitbox Endurance" class="cal-comp-logo" onerror="this.style.display='none';" />
-          <div>
-            <h2 class="cal-comp-title">Pitbox <span class="text-yellow">Endurance</span></h2>
-            <p class="cal-comp-sub">Campeonato de resistência da Pitbox — 6 rondas · Gran Turismo 7 · RTP na Sala B</p>
-          </div>
-          <a href="standings-pitbox-endurance.html" class="cal-standings-btn">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M7 21h2v-2H7v2Zm-4-4h2v-6H3v6Zm8 4h2v-8h-2v8Zm4-4h2V7h-2v10Zm4-14h-2v18h2V3Z"/></svg>
-            Classificações
-          </a>
-        </div>
-        <div class="cal-table-wrap">
-          <table class="cal-table">
-            <thead>
-              <tr><th>#</th><th>Data</th><th>Circuito</th><th>Piloto</th><th>Estado</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>R1</td><td>31/OUT</td><td>Spa-Francorchamps</td><td>Wilson_TheFirst &middot; RafaelAgostinh44</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>R2</td><td>07/NOV</td><td>Suzuka Circuit</td><td>Wilson_TheFirst &middot; RafaelAgostinh44</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>R3</td><td>14/NOV</td><td>Daytona Road Course</td><td>Wilson_TheFirst &middot; RafaelAgostinh44</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>R4</td><td>21/NOV</td><td>Fuji International Speedway</td><td>Wilson_TheFirst &middot; RafaelAgostinh44</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>R5</td><td>28/NOV</td><td>Autódromo de Interlagos</td><td>Wilson_TheFirst &middot; RafaelAgostinh44</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>R6</td><td>05/DEZ</td><td>Le Mans — Circuit de la Sarthe</td><td>Wilson_TheFirst &middot; RafaelAgostinh44</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- -- CPGT TEAMS 26 -- -->
-      <div class="cal-block" id="cpgt-teams-26">
-        <div class="cal-block-header">
-          <img src="images/CPGT/CPGT_LOGO.png" alt="CPGT Teams 26" class="cal-comp-logo" onerror="this.style.display='none';" />
-          <div>
-            <h2 class="cal-comp-title">CPGT <span class="text-yellow">Teams 26</span></h2>
-            <p class="cal-comp-sub">Campeonato Portugal GT — Teams · 4 rondas, 8 corridas · Suplentes correm na conta Caceteira_RTP</p>
-          </div>
-          <a href="images/CPGT/CPGT_TEAMS26_CALENDARIO.webp" target="_blank" rel="noopener" class="cal-standings-btn" title="Cartaz com os circuitos e datas">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 16H5V5h14v14Zm-5.04-6.71-2.75 3.54-1.96-2.36L6.5 17h11l-3.54-4.71Z"/></svg>
-            Cartaz
-          </a>
-        </div>
-        <div class="cal-table-wrap">
-          <table class="cal-table">
-            <thead>
-              <tr><th>Corrida</th><th>Data</th><th>Circuito</th><th>Piloto</th><th>Estado</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>C1 · 21:40</td><td>24/NOV</td><td>Autódromo de Interlagos</td><td>pandafrass &middot; (conta Caceteira_RTP)</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>C2 · 22:30</td><td>24/NOV</td><td>Autódromo de Interlagos</td><td>LeonnardoYR_</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>C3 · 21:40</td><td>25/NOV</td><td>Autodromo Monza — Full Course</td><td>Wilson_TheFirst</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>C4 · 22:30</td><td>25/NOV</td><td>Autodromo Monza — Full Course</td><td>mattifroskes</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>C5 · 21:40</td><td>26/NOV</td><td>Barcelona — GP Layout No Chicane</td><td>FVenda117</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>C6 · 22:30</td><td>26/NOV</td><td>Barcelona — GP Layout No Chicane</td><td>RafaelAgostinh44</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>C7 · 21:40</td><td>27/NOV</td><td>Daytona Road Course</td><td>Travincas24</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-              <tr><td>C8 · 22:30</td><td>27/NOV</td><td>Daytona Road Course</td><td>BrunoCm1997</td><td><span class="cal-status pendente">Pendente</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
 
       <!-- -- CPGT 2027 -- -->
       <div class="cal-block" id="cpgt-27">
@@ -526,6 +439,76 @@
 
       <!-- -- ARQUIVO — COMPETIÇÕES CONCLUÍDAS -- -->
       <div id="tab-arquivo" style="display:none;">
+
+        <!-- -- LIGA ENDURANCE (concluída a 07/NOV · RTP campeã) -- -->
+        <div class="cal-block" id="liga-endurance" style="border-color:rgba(255,107,0,0.2);opacity:0.9;margin-bottom:2rem;">
+          <div class="cal-block-header">
+            <img src="images/LIGA ENDURANCE/LIGA_ENDURANCE_LOGO.png" alt="Liga Endurance" class="cal-comp-logo" style="filter:grayscale(0.3);" onerror="this.style.display='none';" />
+            <div>
+              <h2 class="cal-comp-title">Liga <span class="text-yellow">Endurance</span></h2>
+              <p class="cal-comp-sub">Campeonato de resistência com equipas de todo o mundo — Gran Turismo 7</p>
+            </div>
+            <a href="arquivo/liga-endurance.html" class="cal-standings-btn" title="Página da Liga Endurance">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M11 7h2v2h-2V7Zm0 4h2v6h-2v-6Zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2Zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8Z"/></svg>
+              Informação
+            </a>
+            <a href="https://www.youtube.com/live/RwNe1oVRsWs" target="_blank" rel="noopener noreferrer" class="cal-standings-btn" title="Transmissão no YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M21.54 7.2a2.74 2.74 0 0 0-1.94-1.93C17.88 4.8 12 4.8 12 4.8s-5.88 0-7.6.47A2.74 2.74 0 0 0 2.46 7.2 28.7 28.7 0 0 0 2 12a28.7 28.7 0 0 0 .46 4.8 2.74 2.74 0 0 0 1.94 1.93c1.72.47 7.6.47 7.6.47s5.88 0 7.6-.47a2.74 2.74 0 0 0 1.94-1.93A28.7 28.7 0 0 0 22 12a28.7 28.7 0 0 0-.46-4.8ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z"/></svg>
+              Transmissão
+            </a>
+            <a href="standings-endurance.html" class="cal-standings-btn">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M7 21h2v-2H7v2Zm-4-4h2v-6H3v6Zm8 4h2v-8h-2v8Zm4-4h2V7h-2v10Zm4-14h-2v18h2V3Z"/></svg>
+              Classificações
+            </a>
+            <a href="images/LIGA%20ENDURANCE/Regulamento_Liga_Endurance.pdf" target="_blank" rel="noopener" class="cal-standings-btn" title="Regulamento oficial da Liga Endurance (PDF)">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm4 18H6V4h7v5h5v11ZM8 12h8v2H8v-2Zm0 4h8v2H8v-2Z"/></svg>
+              Regulamento
+            </a>
+          </div>
+          <div class="cal-table-wrap">
+            <table class="cal-table">
+              <thead>
+                <tr><th>Etapa</th><th>Data</th><th>Circuito</th><th>Piloto</th><th>Estado</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1ª Etapa</td><td>10/OUT</td><td>Laguna Seca</td><td>RafaelAgostinh44 &middot; pandafrass</td><td><span class="cal-status feito">Feito</span></td></tr>
+                <tr><td>2ª Etapa</td><td>17/OUT</td><td>Spa-Francorchamps (Layout 24h)</td><td>Wilson_TheFirst &middot; RafaelAgostinh44</td><td><span class="cal-status feito">Feito</span></td></tr>
+                <tr><td>3ª Etapa</td><td>24/OUT</td><td>Interlagos</td><td>RafaelAgostinh44 &middot; pandafrass</td><td><span class="cal-status feito">Feito</span></td></tr>
+                <tr><td>4ª Etapa</td><td>31/OUT</td><td>Daytona Road Course</td><td>Wilson_TheFirst &middot; SemDestino75</td><td><span class="cal-status feito">Feito</span></td></tr>
+                <tr class="cal-out cal-phase"><td colspan="6">&#10003; Passagem &#224; Fase Final &middot; RTP apurada (2.&#186; na Sala A)</td></tr>
+                <tr><td>Fase Final &middot; Corrida 1</td><td>07/NOV</td><td>Le Mans (Circuit de la Sarthe) &middot; 2h</td><td>Wilson_TheFirst &middot; RafaelAgostinh44</td><td><span class="cal-status feito">Feito</span></td></tr>
+                <tr><td>Fase Final &middot; Corrida 2</td><td>07/NOV</td><td>Le Mans (Circuit de la Sarthe) &middot; 2h</td><td>Wilson_TheFirst &middot; RafaelAgostinh44</td><td><span class="cal-status feito">Feito</span></td></tr>
+                <tr class="cal-out cal-phase cal-phase-gold"><td colspan="6">&#127942; Campe&#245;es Liga Endurance Brasil &middot; 1.&#186; lugar na Fase Final</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- -- PITBOX ENDURANCE (concluída a 05/DEZ) -- -->
+        <div class="cal-block" id="pitbox-endurance" style="border-color:rgba(255,107,0,0.2);opacity:0.9;margin-bottom:2rem;">
+          <div class="cal-block-header">
+            <img src="images/PITBOX_TEAM_LOGO.png" alt="Pitbox Endurance" class="cal-comp-logo" style="filter:grayscale(0.3);" onerror="this.style.display='none';" />
+            <div>
+              <h2 class="cal-comp-title">Pitbox <span class="text-yellow">Endurance</span></h2>
+              <p class="cal-comp-sub">Campeonato de resistência da Pitbox — 6 rondas · Gran Turismo 7 · RTP na Sala B</p>
+            </div>
+          </div>
+          <div class="cal-table-wrap">
+            <table class="cal-table">
+              <thead>
+                <tr><th>#</th><th>Data</th><th>Circuito</th><th>Piloto</th><th>Estado</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>R1</td><td>31/OUT</td><td>Spa-Francorchamps</td><td>Wilson_TheFirst &middot; RafaelAgostinh44</td><td><span class="cal-status feito">Feito</span></td></tr>
+                <tr><td>R2</td><td>07/NOV</td><td>Suzuka Circuit</td><td>Wilson_TheFirst &middot; RafaelAgostinh44</td><td><span class="cal-status feito">Feito</span></td></tr>
+                <tr><td>R3</td><td>14/NOV</td><td>Daytona Road Course</td><td>Wilson_TheFirst &middot; RafaelAgostinh44</td><td><span class="cal-status feito">Feito</span></td></tr>
+                <tr><td>R4</td><td>21/NOV</td><td>Fuji International Speedway</td><td>Wilson_TheFirst &middot; RafaelAgostinh44</td><td><span class="cal-status feito">Feito</span></td></tr>
+                <tr><td>R5</td><td>28/NOV</td><td>Autódromo de Interlagos</td><td>Wilson_TheFirst &middot; RafaelAgostinh44</td><td><span class="cal-status feito">Feito</span></td></tr>
+                <tr><td>R6</td><td>05/DEZ</td><td>Le Mans — Circuit de la Sarthe</td><td>Wilson_TheFirst &middot; RafaelAgostinh44</td><td><span class="cal-status feito">Feito</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
 
         <!-- -- PITBOX KART CUP (concluída a 04/NOV) -- -->
         <div class="cal-block" id="pitbox-kart-cup" style="border-color:rgba(255,107,0,0.2);opacity:0.9;margin-bottom:2rem;">
@@ -1189,9 +1172,9 @@
     </div>
   </footer>
 
-  <script src="js/data.js?v=20261217a"></script>
-  <script src="js/race-calendar.js?v=20261217a"></script>
-  <script src="js/lang.js?v=20261217a"></script>
-  <script src="js/main.js?v=20261217a"></script>
+  <script src="js/data.js?v=20261217b"></script>
+  <script src="js/race-calendar.js?v=20261217b"></script>
+  <script src="js/lang.js?v=20261217b"></script>
+  <script src="js/main.js?v=20261217b"></script>
 </body>
 </html>
