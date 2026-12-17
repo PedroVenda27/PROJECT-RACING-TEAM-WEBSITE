@@ -35,6 +35,7 @@ const SITE_DATA = {
     { comp: "WRT x Pitbox", detail: "Nürburgring", place: 2, team: true, individual: true, drivers: ["Rodrigo Marques"], logo: "images/WRT_LOGO.jpg", link: "standings-wrtdaytona.html" },
     { comp: "WRT Fun Endurance", detail: "Spa", place: 2, team: true, individual: true, drivers: ["Wilson Barreto"], logo: "images/WRT_LOGO.jpg", link: "standings-wrtdaytona.html" },
     { comp: "Street Cars Pitbox Cup II", detail: "", place: 2, team: true, individual: true, drivers: ["Bruno Teixeira"], logo: "images/PITBOX_TEAM_LOGO.png", link: "standings-pitbox.html" },
+    { comp: "Liga Portugal GT 2026", detail: "GT6 · Classificação final", place: 2, date: "Dez 2026", team: true, individual: true, drivers: ["Pedro Venda"], logo: "images/LPGT_WORLDSERIES_LOGO.jpg", link: "standings-lpgt.html" },
     { comp: "2H LeMans Grid Masters", detail: "", place: 3, team: true, individual: true, drivers: ["Nuno Bravo"] },
     { comp: "WRT Daytona", detail: "", place: 3, team: true, individual: true, drivers: ["Elias Torres"], logo: "images/WRT_LOGO.jpg", link: "standings-wrtdaytona.html" }
   ],
@@ -1772,6 +1773,19 @@ const SITE_DATA = {
           ]
         }
       ]
+    },
+    /* Pitbox Endurance (EXTERNAL, 6 rondas, RTP na Sala B): ainda sem
+       classificação oficial — a tabela fica vazia até chegarem os resultados. */
+    {
+      competition: "pitboxend",
+      title: "Pitbox Endurance",
+      subtitle: "Gran Turismo 7 · Competição Externa · 6 rondas · RTP na Sala B (Rafael Agostinho e Wilson Barreto)",
+      logo: "images/PITBOX_TEAM_LOGO.png",
+      type: "drivers",
+      nullLabel: "—",
+      emptyLabel: "Ainda não há classificação — os resultados serão publicados quando a organização os divulgar.",
+      roundLabels: ["R1", "R2", "R3", "R4", "R5", "R6"],
+      drivers: []
     },
     {
       competition: "pitbox",
