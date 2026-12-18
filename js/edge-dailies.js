@@ -8,12 +8,12 @@
    history: semanas anteriores { week, year, races, times }, mais recente primeiro
    ===================================================================== */
 const EDGE_DAILIES = {
-  updated: "2026-12-17",
-  updatedAt: "2026-12-17T19:08:00+00:00",
+  updated: "2026-12-18",
+  updatedAt: "2026-12-18T00:11:00+00:00",
   races: [
-    {"type":"A","id":719,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Autumn Ring","car":"BMW M5 '05","tyres":"SH","lead":83584,"leader":"AT__1826","players":15928,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-a-autumn-ring/719"},
-    {"type":"B","id":720,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Brands Hatch — Grand Prix Circuit","car":"Gr.3","tyres":"RH","lead":83994,"leader":"G. Rosson","players":34938,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-b-brands-hatch-grand-prix-circuit/720"},
-    {"type":"C","id":721,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Circuit de Barcelona-Catalunya — Grand Prix Layout No Chicane","car":"Gr.4","tyres":"RM, RS","lead":105354,"leader":"TGX_Zagaam","players":21298,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-c-circuit-de-barcelona-catalunya-grand-prix-layout-no-chicane/721"}
+    {"type":"A","id":719,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Autumn Ring","car":"BMW M5 '05","tyres":"SH","lead":83584,"leader":"AT__1826","players":16065,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-a-autumn-ring/719"},
+    {"type":"B","id":720,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Brands Hatch — Grand Prix Circuit","car":"Gr.3","tyres":"RH","lead":83994,"leader":"G. Rosson","players":38500,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-b-brands-hatch-grand-prix-circuit/720"},
+    {"type":"C","id":721,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Circuit de Barcelona-Catalunya — Grand Prix Layout No Chicane","car":"Gr.4","tyres":"RM, RS","lead":105354,"leader":"TGX_Zagaam","players":21402,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-c-circuit-de-barcelona-catalunya-grand-prix-layout-no-chicane/721"}
   ],
   times: {
     "Caceteira_RTP": {"B":{"ms":86194,"time":"01:26.194","pos":2245,"posPT":22,"car":"HRC Prelude Gr.3"}},
