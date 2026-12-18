@@ -6,6 +6,24 @@ const TEST_RESULTS = [
   {
     driver: "Pedro Venda",
     cat: "Gr.3",
+    track: "Deep Forest Raceway",
+    bop: "1.72",
+    tyrex: "x5",
+    fuelx: "x4",
+    unit: "%",
+    uploaded: "2026-12-18",
+    maps: [1],
+    tyres: [],
+    cars: {
+      "MAZDA RX-VISION GT3 CONCEPT": { fuel1: "9", laps1: "11,1" },
+      "Dodge Viper SRT GT3-R '15": { fuel1: "8,2", laps1: "12,2" },
+      "HRC Prelude Gr.3": { fuel1: "7,6", laps1: "13,2" },
+      "Jaguar F-type Gr.3": { fuel1: "8", laps1: "12,5" }
+    }
+  },
+  {
+    driver: "Pedro Venda",
+    cat: "Gr.3",
     track: "Nürburgring 24h",
     bop: "1.72",
     tyrex: "x4",

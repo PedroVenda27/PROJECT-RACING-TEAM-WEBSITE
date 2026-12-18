@@ -510,8 +510,8 @@
   <script src="js/data.js?v=20261217c"></script>
   <script src="js/lang.js?v=20261217b"></script>
   <script src="js/main.js?v=20261217b"></script>
-  <script src="js/garage-data.js?v=20261217c"></script>
-  <script src="js/test-results.js?v=20261217b"></script>
+  <script src="js/garage-data.js?v=20261218a"></script>
+  <script src="js/test-results.js?v=20261218a"></script>
   <script>
 (function () {
   const GARAGE = typeof GARAGE_DATA !== "undefined" ? GARAGE_DATA : [];
@@ -897,7 +897,16 @@
     if (!SHEET_URL) return;
     try {
       const out = await (await fetch(SHEET_URL, { cache: "no-store" })).json();
-      if (out && out.ok) { REMOTE_ROWS = out.rows || []; RESULTS = rowsToResults(REMOTE_ROWS); }
+      if (out && out.ok) {
+        REMOTE_ROWS = out.rows || []; RESULTS = rowsToResults(REMOTE_ROWS);
+        // testes carregados só no site (js/test-results.js) e que ainda não estão na Folha também aparecem
+        const k = (r, f) => [r.driver, r.cat, r.track, f ? "f" + normX(r.fuelx) : "t" + normX(r.tyrex)].join("|");
+        const have = new Set(RESULTS.map(r => (r.maps || []).length ? k(r, 1) : k(r, 0)));
+        (typeof TEST_RESULTS !== "undefined" ? TEST_RESULTS : []).forEach(r => {
+          if (((r.maps || []).length && !have.has(k(r, 1))) || (!(r.maps || []).length && (r.tyres || []).length && !have.has(k(r, 0)))) RESULTS.push(r);
+        });
+        RESULTS.sort((x, y) => String(y.uploaded).localeCompare(String(x.uploaded)));
+      }
     } catch (e) { /* offline: keep js/test-results.js */ }
   }
   const fmtDate = d => { const p = String(d || "").split("-"); return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : d || ""; };
