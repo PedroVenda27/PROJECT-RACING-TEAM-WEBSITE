@@ -9,16 +9,16 @@
    ===================================================================== */
 const EDGE_DAILIES = {
   updated: "2026-12-20",
-  updatedAt: "2026-12-20T14:10:00+00:00",
+  updatedAt: "2026-12-20T15:08:00+00:00",
   races: [
     {"type":"A","id":719,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Autumn Ring","car":"BMW M5 '05","tyres":"SH","lead":83584,"leader":"AT__1826","players":23258,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-a-autumn-ring/719"},
-    {"type":"B","id":720,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Brands Hatch — Grand Prix Circuit","car":"Gr.3","tyres":"RH","lead":83908,"leader":"L. Burton","players":50165,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-b-brands-hatch-grand-prix-circuit/720"},
-    {"type":"C","id":721,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Circuit de Barcelona-Catalunya — Grand Prix Layout No Chicane","car":"Gr.4","tyres":"RM, RS","lead":105275,"leader":"G. Dal Pont","players":31098,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-c-circuit-de-barcelona-catalunya-grand-prix-layout-no-chicane/721"}
+    {"type":"B","id":720,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Brands Hatch — Grand Prix Circuit","car":"Gr.3","tyres":"RH","lead":83908,"leader":"L. Burton","players":50180,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-b-brands-hatch-grand-prix-circuit/720"},
+    {"type":"C","id":721,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Circuit de Barcelona-Catalunya — Grand Prix Layout No Chicane","car":"Gr.4","tyres":"RM, RS","lead":105275,"leader":"G. Dal Pont","players":31112,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-c-circuit-de-barcelona-catalunya-grand-prix-layout-no-chicane/721"}
   ],
   times: {
     "Caceteira_RTP": {"B":{"ms":86194,"time":"01:26.194","pos":2245,"posPT":22,"car":"HRC Prelude Gr.3"}},
-    "LeonnardoYR_": {"C":{"ms":109783,"time":"01:49.783","pos":10030,"posPT":149,"car":"Audi TT Cup '16"}},
     "KajuNN": {"C":{"ms":105946,"time":"01:45.946","pos":117,"posPT":2,"car":"Audi TT Cup '16"},"B":{"ms":85108,"time":"01:25.108","pos":269,"posPT":1,"car":"HRC Prelude Gr.3"}},
+    "LeonnardoYR_": {"C":{"ms":109783,"time":"01:49.783","pos":10030,"posPT":149,"car":"Audi TT Cup '16"}},
     "laferia777": {"B":{"ms":87883,"time":"01:27.883","pos":15882,"posPT":219,"car":"HRC Prelude Gr.3"}}
   },
   history: [
