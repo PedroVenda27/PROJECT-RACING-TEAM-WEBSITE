@@ -883,28 +883,28 @@ const SITE_DATA = {
     {
       competition: "interno",
       title: "Campeonato Interno RTP",
-      subtitle: "Gran Turismo 7 · RTP Racing Team Project · 7 rondas",
+      subtitle: "Gran Turismo 7 · RTP Racing Team Project · 7 rondas · Após Ronda 6",
       logo: "images/favicon-192.png",
       type: "drivers",
       nullLabel: "—",
       raceLegend: "Corrida (pontuação F1): 25 · 18 · 15 · 12 · 10 · 8 · 6 · 4 · 2 · 1 &nbsp;·&nbsp; Sprint: 8 · 7 · 6 · 5 · 4 · 3 · 2 · 1",
       roundLabels: ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
       drivers: [
-        { name: "Rafael Agostinho", driverRef: "Rafael Agostinho",rounds: [25, 15, 25, 12, 25, null, null], total: 102 },
-        { name: "Pedro Dias",       driverRef: "Pedro Dias",      rounds: [18, 12, 16, 18, 31, null, null], total: 95 },
-        { name: "Bruno Teixeira",   driverRef: "Bruno Teixeira",  rounds: [6, 18, 20, 25, 20, null, null], total: 89 },
-        { name: "Wilson Barreto",   driverRef: "Wilson Barreto",  rounds: [12, 25, 20, 15, 16, null, null], total: 88 },
-        { name: "Miguel Cabral",    driverRef: "Miguel Cabral",   rounds: [15, 1, 9, 8, null, null, null], total: 33 },
-        { name: "Pedro Venda",      driverRef: "Pedro Venda",     rounds: [null, 0, 6, 10, 12, null, null], total: 28 },
-        { name: "Tiago Freitas",    driverRef: "Tiago Freitas",   rounds: [null, null, 25, null, null, null, null], total: 25 },
-        { name: "Hugo Costa",       driverRef: "Hugo Costa",      rounds: [1, 8, 1, 6, 7, null, null], total: 23 },
-        { name: "Sérgio Marques",   driverRef: "Sérgio Marques",  rounds: [null, 6, null, null, 16, null, null], total: 22 },
-        { name: "Rui Silva",        driverRef: "Rui Silva",       rounds: [10, null, 6, null, null, null, null], total: 16 },
-        { name: "Rodrigo Marques",  driverRef: "Rodrigo Marques", rounds: [4, 10, null, null, null, null, null], total: 14 },
-        { name: "Luís Dantas",      driverRef: "Luís Dantas",     rounds: [8, 2, null, null, null, null, null], total: 10 },
-        { name: "Pinto Moreira",    driverRef: "Pinto Moreira",   rounds: [null, null, 9, null, null, null, null], total: 9 },
-        { name: "Luis Gomes",       driverRef: "Luis Gomes",      rounds: [2, 0, 0, null, 7, null, null], total: 9 },
-        { name: "Leonnardo Raucci", driverRef: "Leonnardo Raucci",rounds: [null, 4, null, null, null, null, null], total: 4 }
+        { name: "Rafael Agostinho",driverRef: "Rafael Agostinho",rounds: [25, 15, 25, 12, 25, 25, null], total: 127 },
+        { name: "Pedro Dias",      driverRef: "Pedro Dias",     rounds: [18, 12, 16, 18, 31, 18, null], total: 113 },
+        { name: "Bruno Teixeira",  driverRef: "Bruno Teixeira", rounds: [6, 18, 20, 25, 20, 15, null], total: 104 },
+        { name: "Wilson Barreto",  driverRef: "Wilson Barreto", rounds: [12, 25, 20, 15, 16, 12, null], total: 100 },
+        { name: "Miguel Cabral",   driverRef: "Miguel Cabral",  rounds: [15, 1, 9, 8, null, 10, null], total: 43 },
+        { name: "Pedro Venda",     driverRef: "Pedro Venda",    rounds: [null, 0, 6, 10, 12, 6, null], total: 34 },
+        { name: "Hugo Costa",      driverRef: "Hugo Costa",     rounds: [1, 8, 1, 6, 7, 8, null], total: 31 },
+        { name: "Tiago Freitas",   driverRef: "Tiago Freitas",  rounds: [null, null, 25, null, null, null, null], total: 25 },
+        { name: "Sérgio Marques",  driverRef: "Sérgio Marques", rounds: [null, 6, null, null, 16, null, null], total: 22 },
+        { name: "Rui Silva",       driverRef: "Rui Silva",      rounds: [10, null, 6, null, null, null, null], total: 16 },
+        { name: "Rodrigo Marques", driverRef: "Rodrigo Marques",rounds: [4, 10, null, null, null, null, null], total: 14 },
+        { name: "Luís Dantas",     driverRef: "Luís Dantas",    rounds: [8, 2, null, null, null, null, null], total: 10 },
+        { name: "Pinto Moreira",   driverRef: "Pinto Moreira",  rounds: [null, null, 9, null, null, null, null], total: 9 },
+        { name: "Luis Gomes",      driverRef: "Luis Gomes",     rounds: [2, 0, 0, null, 7, null, null], total: 9 },
+        { name: "Leonnardo Raucci",driverRef: "Leonnardo Raucci",rounds: [null, 4, null, null, null, null, null], total: 4 }
       ],
       raceResults: [
         {
@@ -1060,6 +1060,29 @@ const SITE_DATA = {
                 { pos: 6, name: "Sérgio Marques", driverRef: "Sérgio Marques", psnId: "S. Marques", time: "", gap: "Em pista", penalty: "", points: 8, pole: false, fastestLap: false },
                 { pos: 7, name: "Luis Gomes", driverRef: "Luis Gomes", psnId: "Laferia", time: "", gap: "Em pista", penalty: "", points: 6, pole: false, fastestLap: false },
                 { pos: 8, name: "Hugo Costa", driverRef: "Hugo Costa", psnId: "Hugo Costa", time: "", gap: "Em pista", penalty: "", points: 4, pole: false, fastestLap: false }
+              ]
+            }
+          ]
+        },
+        {
+          round: 6,
+          label: "Ronda 6",
+          date: "20 de Dezembro de 2026",
+          track: "Daytona — Circuito de Estrada",
+          sessions: [
+            {
+              type: "race",
+              label: "Corrida",
+              duration: "60 min",
+              fastestLapTime: "1:33.642 · Wilson Barreto",
+              results: [
+                { pos: 1, name: "Rafael Agostinho", driverRef: "Rafael Agostinho", psnId: "R. Agostinho", time: "1:00:37.580", gap: "", penalty: "", points: 25, pole: false, fastestLap: false, bestLap: "1:33.847", car: "499P '23" },
+                { pos: 2, name: "Pedro Dias", driverRef: "Pedro Dias", psnId: "RTP_Travincas24", time: "", gap: "+17.606", penalty: "", points: 18, pole: false, fastestLap: false, bestLap: "1:34.420", car: "9X8 '25" },
+                { pos: 3, name: "Bruno Teixeira", driverRef: "Bruno Teixeira", psnId: "RTP_Brunocm97", time: "", gap: "+21.488", penalty: "", points: 15, pole: false, fastestLap: false, bestLap: "1:34.087", car: "499P '23" },
+                { pos: 4, name: "Wilson Barreto", driverRef: "Wilson Barreto", psnId: "Barreto", time: "", gap: "+27.008", penalty: "", points: 12, pole: false, fastestLap: true, bestLap: "1:33.642", car: "499P '23" },
+                { pos: 5, name: "Miguel Cabral", driverRef: "Miguel Cabral", psnId: "MattiAzores", time: "", gap: "+1 Volta", penalty: "", points: 10, pole: false, fastestLap: false, bestLap: "1:36.038", car: "963 '24" },
+                { pos: 6, name: "Hugo Costa", driverRef: "Hugo Costa", psnId: "Hugo Costa", time: "", gap: "+1 Volta", penalty: "", points: 8, pole: false, fastestLap: false, bestLap: "1:36.442", car: "9X8 '25" },
+                { pos: 7, name: "Pedro Venda", driverRef: "Pedro Venda", psnId: "Pedro Venda", time: "", gap: "+2 Voltas", penalty: "", points: 6, pole: false, fastestLap: false, bestLap: "1:37.181", car: "499P '23" }
               ]
             }
           ]
