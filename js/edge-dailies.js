@@ -8,20 +8,27 @@
    history: semanas anteriores { week, year, races, times }, mais recente primeiro
    ===================================================================== */
 const EDGE_DAILIES = {
-  updated: "2026-12-20",
-  updatedAt: "2026-12-20T19:10:00+00:00",
+  updated: "2026-12-21",
+  updatedAt: "2026-12-21T13:39:00+00:00",
   races: [
-    {"type":"A","id":719,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Autumn Ring","car":"BMW M5 '05","tyres":"SH","lead":83584,"leader":"AT__1826","players":23340,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-a-autumn-ring/719"},
-    {"type":"B","id":720,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Brands Hatch — Grand Prix Circuit","car":"Gr.3","tyres":"RH","lead":83908,"leader":"L. Burton","players":50236,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-b-brands-hatch-grand-prix-circuit/720"},
-    {"type":"C","id":721,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Circuit de Barcelona-Catalunya — Grand Prix Layout No Chicane","car":"Gr.4","tyres":"RM, RS","lead":105273,"leader":"G. Dal Pont","players":31160,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-c-circuit-de-barcelona-catalunya-grand-prix-layout-no-chicane/721"}
+    {"type":"A","id":725,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"SUGO International Racing Course","car":"Toyota Prius Z Plug-in Hybrid '23","tyres":"CS","lead":105496,"leader":"Windfire1010","players":81,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-a-sugo-international-racing-course/725"},
+    {"type":"B","id":726,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"Red Bull Ring","car":"Gr.4","tyres":"RM","lead":97043,"leader":"nissitypes","players":330,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-b-red-bull-ring/726"},
+    {"type":"C","id":727,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"Autumn Ring — West","car":"Gr.3","tyres":"RS","lead":141588,"leader":"T. Hashimoto","players":695,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-c-autumn-ring-west/727"}
   ],
-  times: {
-    "Caceteira_RTP": {"B":{"ms":86194,"time":"01:26.194","pos":2245,"posPT":22,"car":"HRC Prelude Gr.3"}},
-    "KajuNN": {"C":{"ms":105946,"time":"01:45.946","pos":117,"posPT":2,"car":"Audi TT Cup '16"},"B":{"ms":85108,"time":"01:25.108","pos":269,"posPT":1,"car":"HRC Prelude Gr.3"}},
-    "LeonnardoYR_": {"C":{"ms":109783,"time":"01:49.783","pos":10030,"posPT":149,"car":"Audi TT Cup '16"}},
-    "laferia777": {"B":{"ms":87883,"time":"01:27.883","pos":15882,"posPT":219,"car":"HRC Prelude Gr.3"}}
-  },
+  times: {},
   history: [
+    { week: 51, year: 2026,
+      races: [
+        {"type":"A","id":719,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Autumn Ring","car":"BMW M5 '05","tyres":"SH","lead":83584,"leader":"AT__1826","players":23340,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-a-autumn-ring/719"},
+        {"type":"B","id":720,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Brands Hatch — Grand Prix Circuit","car":"Gr.3","tyres":"RH","lead":83908,"leader":"L. Burton","players":50236,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-b-brands-hatch-grand-prix-circuit/720"},
+        {"type":"C","id":721,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Circuit de Barcelona-Catalunya — Grand Prix Layout No Chicane","car":"Gr.4","tyres":"RM, RS","lead":105273,"leader":"G. Dal Pont","players":31160,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-c-circuit-de-barcelona-catalunya-grand-prix-layout-no-chicane/721"}
+      ],
+      times: {
+        "Caceteira_RTP": {"B":{"ms":86194,"time":"01:26.194","pos":2245,"posPT":22,"car":"HRC Prelude Gr.3"}},
+        "KajuNN": {"C":{"ms":105946,"time":"01:45.946","pos":117,"posPT":2,"car":"Audi TT Cup '16"},"B":{"ms":85108,"time":"01:25.108","pos":269,"posPT":1,"car":"HRC Prelude Gr.3"}},
+        "LeonnardoYR_": {"C":{"ms":109783,"time":"01:49.783","pos":10030,"posPT":149,"car":"Audi TT Cup '16"}},
+        "laferia777": {"B":{"ms":87883,"time":"01:27.883","pos":15882,"posPT":219,"car":"HRC Prelude Gr.3"}}
+      } },
     { week: 50, year: 2026,
       races: [
         {"type":"A","id":715,"week":50,"year":2026,"from":"2026-12-07 08:00:00","to":"2026-12-14 07:59:59","track":"Daytona International Speedway — Road Course","car":"Mazda SPIRIT RACING ROADSTER 12R '25","tyres":"SH","lead":131354,"leader":"どれみふぁそ","players":17003,"url":"https://www.dg-edge.com/events/dailies/week-50-2026-race-a-daytona-international-speedway-road-course/715"},
