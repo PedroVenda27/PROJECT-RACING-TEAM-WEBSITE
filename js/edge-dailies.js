@@ -9,13 +9,17 @@
    ===================================================================== */
 const EDGE_DAILIES = {
   updated: "2026-12-21",
-  updatedAt: "2026-12-21T13:39:00+00:00",
+  updatedAt: "2026-12-21T15:19:00+00:00",
   races: [
-    {"type":"A","id":725,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"SUGO International Racing Course","car":"Toyota Prius Z Plug-in Hybrid '23","tyres":"CS","lead":105496,"leader":"Windfire1010","players":81,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-a-sugo-international-racing-course/725"},
-    {"type":"B","id":726,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"Red Bull Ring","car":"Gr.4","tyres":"RM","lead":97043,"leader":"nissitypes","players":330,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-b-red-bull-ring/726"},
-    {"type":"C","id":727,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"Autumn Ring — West","car":"Gr.3","tyres":"RS","lead":141588,"leader":"T. Hashimoto","players":695,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-c-autumn-ring-west/727"}
+    {"type":"A","id":725,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"SUGO International Racing Course","car":"Toyota Prius Z Plug-in Hybrid '23","tyres":"CS","lead":104213,"leader":"holl01","players":2000,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-a-sugo-international-racing-course/725"},
+    {"type":"B","id":726,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"Red Bull Ring","car":"Gr.4","tyres":"RM","lead":96257,"leader":"mmzzss","players":5028,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-b-red-bull-ring/726"},
+    {"type":"C","id":727,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"Autumn Ring — West","car":"Gr.3","tyres":"RS","lead":140238,"leader":"Brake_ApEx","players":5184,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-c-autumn-ring-west/727"}
   ],
-  times: {},
+  times: {
+    "SemDestino75": {"B":{"ms":98673,"time":"01:38.673","pos":980,"posPT":10,"car":"Mazda Atenza Gr.4"}},
+    "Wilson_TheFirst": {"C":{"ms":142488,"time":"02:22.488","pos":211,"posPT":4,"car":"HRC Prelude Gr.3"}},
+    "KajuNN": {"C":{"ms":141867,"time":"02:21.867","pos":107,"posPT":3,"car":"HRC Prelude Gr.3"}}
+  },
   history: [
     { week: 51, year: 2026,
       races: [
