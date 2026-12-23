@@ -9,7 +9,9 @@
    Strategy    = fewest equal stints that fit in the tank, but at least
                  (mandatory stops + 1); every stint carries its laps +
                  reserve (+ formation on stint 1).
-   Start       = always a full tank; each stop adds only what the next
+   Start       = the starting fuel if given (e.g. 75 of 100), else a full tank;
+                 it only limits the first stint. Stops can fill up to the
+                 tank capacity; each stop adds only what the next
                  stint needs minus what is left (rounded UP to the increment).
    ===================================================================== */
 document.addEventListener("DOMContentLoaded", () => {
@@ -64,7 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function setChipState() {
     form.querySelectorAll(".fc-chips").forEach(group => {
       const v = String($(group.dataset.for).value).replace(",", ".");
-      group.querySelectorAll("button").forEach(c => c.classList.toggle("active", parseFloat(c.dataset.v) === parseFloat(v)));
+      group.querySelectorAll("button").forEach(c => c.classList.toggle("active", c.dataset.v === "" ? !(parseFloat(v) > 0) : parseFloat(c.dataset.v) === parseFloat(v)));
     });
   }
 
@@ -287,11 +289,11 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   // maxStint = most laps one full tank allows (keeping the reserve): a tyre
   // can never run longer than that in one stint, so its life is capped to it.
-  function renderTyres(laps, fuelStops, maxStint = Infinity) {
+  function renderTyres(laps, fuelStops, maxStint = Infinity, startNote = "") {
     const box = $("fc-tyre-result");
     const hint = $("fc-tyre-max");
     hint.hidden = !Number.isFinite(maxStint) || maxStint < 1;
-    if (!hint.hidden) hint.innerHTML = `Limite do combustível: um stint dá no máximo <strong>${maxStint} voltas</strong> com o depósito cheio — a duração de cada pneu conta até este valor.`;
+    if (!hint.hidden) hint.innerHTML = `Limite do combustível: um stint dá no máximo <strong>${maxStint} voltas</strong> com o depósito cheio — a duração de cada pneu conta até este valor.${startNote}`;
     // blank = not filled in yet (counted as 0 s and flagged in the table)
     // seconds ("25", "25,5") or m:ss ("1:05.5")
     const pitVal = id => {
@@ -443,7 +445,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ? "Indica o número de voltas e o consumo por volta."
         : "Indica a duração, o consumo e o tempo por volta (médio ou de um pneu).";
       ["fc-laps-out", "fc-race-fuel", "fc-range", "fc-refuel"].forEach(id => $(id).textContent = "—");
-      $("fc-laps-note").textContent = ""; $("fc-distance").textContent = "";
+      $("fc-laps-note").textContent = ""; $("fc-distance").textContent = ""; $("fc-range-note").textContent = "";
       $("fc-timeline").innerHTML = ""; $("fc-total").hidden = true; $("fc-export-btns").hidden = true;
       $("fc-plan").innerHTML = "";
       renderTyres(0, 0);
@@ -474,13 +476,26 @@ document.addEventListener("DOMContentLoaded", () => {
     if (mStops >= laps) warn = `Com ${laps} voltas só cabem ${laps - 1} paragens.`;
 
     const stints = [];
+    const fullTank = tank > 0 ? tank : total;
+    // fuel at the start: may be less than the tank holds (blank = full tank)
+    const startIn = num("fc-start");
+    const startFuel = startIn > 0 ? (tank > 0 ? Math.min(startIn, tank) : startIn) : fullTank;
+    const partial = startFuel < fullTank - 1e-9;
+    if (tank > 0 && startIn > tank) warn += (warn ? "<br>" : "") + `O combustível na partida (${startIn}) é mais do que o depósito leva (${tank}) — usei ${tank}.`;
     const usable = tank > 0 ? tank - (reserve + formation) * perLap : Infinity;
     const impossible = usable <= 0;
     // most laps one full tank allows (keeping the reserve) — also caps every tyre's life
     const maxStint = tank > 0 ? Math.floor(tank / perLap - reserve + 1e-9) : Infinity;
-    const nFuel = !impossible && Number.isFinite(usable) ? Math.max(1, Math.ceil(laps * perLap / usable - 1e-9)) : 1;
+    // most laps of the first stint: limited by the starting fuel when it isn't a full tank
+    const startLaps = Math.floor(startFuel / perLap - reserve - formation + 1e-9);
+    const firstMax = partial ? Math.max(1, startLaps) : Infinity;
+    const nFuel = impossible ? 1
+      : partial ? (laps <= firstMax ? 1 : 1 + Math.ceil((laps - firstMax) / Math.max(1, maxStint) - 1e-9))
+      : Number.isFinite(usable) ? Math.max(1, Math.ceil(laps * perLap / usable - 1e-9)) : 1;
+    $("fc-range-note").textContent = partial ? `na partida (${out(startFuel)}): ${(startFuel / perLap).toFixed(1)} voltas` : "";
+    const startNote = partial ? ` O 1.º stint, com ${out(startFuel)} na partida, dá no máximo <strong>${Math.max(0, startLaps)} ${startLaps === 1 ? "volta" : "voltas"}</strong>.` : "";
     // tyre table + the compound that drives the strategy
-    const T = impossible ? renderTyres(0, 0) : renderTyres(laps, Math.min(laps, Math.max(nFuel, mStops + 1)) - 1, maxStint);
+    const T = impossible ? renderTyres(0, 0) : renderTyres(laps, Math.min(laps, Math.max(nFuel, mStops + 1)) - 1, maxStint, startNote);
     const effOf = k => {
       const t = k && T.allTyres[k];
       if (!t || !(t.life > 0)) return Infinity;
@@ -488,7 +503,6 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     const tyreLabel = k => (k && T.allTyres[k] ? T.allTyres[k].label : "");
     const lapOf = k => (k && T.allTyres[k] && T.allTyres[k].lap > 0 ? T.allTyres[k].lap : 0);
-    const fullTank = tank > 0 ? tank : total;
     const reserveFuel = reserve * perLap;
     // estimates used for blank pit times (so the planner never treats a stop as free)
     const P = T.pit, firstOf = (...v) => v.find(x => x !== null && x !== undefined);
@@ -546,15 +560,17 @@ document.addEventListener("DOMContentLoaded", () => {
              e.g. 4 laps on Hard + 7 on Soft from one tank = a tyres-only stop. */
           const free = seq.map((s, i) => i).filter(i => !seq[i].fixed);
           const first = free[0];
+          // the stint at the start can't outlast the starting fuel
+          const capAt = i => Math.min(cap(seq[i].tyre), i === 0 ? firstMax : Infinity);
           const tries = [null];
-          for (let L = 1; L <= Math.min(cap(seq[first].tyre), laps); L++) tries.push(L);
+          for (let L = 1; L <= Math.min(capAt(first), laps); L++) tries.push(L);
           tries.forEach(L => {
             const lens = seq.map(() => 1);
             let rest = laps - seq.length;
             if (L !== null) { const add = Math.min(rest, L - 1); lens[first] += add; rest -= add; }
             free.filter(i => L === null || i !== first)
               .sort((a, b) => lapOf(seq[a].tyre) - lapOf(seq[b].tyre))
-              .forEach(i => { const add = Math.min(rest, cap(seq[i].tyre) - 1); lens[i] += add; rest -= add; });
+              .forEach(i => { const add = Math.min(rest, capAt(i) - 1); lens[i] += add; rest -= add; });
             if (rest > 0) return; // not enough tyre / fuel range with this many stops
             const list = seq.map((s, i) => ({ laps: lens[i], tyre: s.tyre }));
             const sim = simulate(list);
@@ -572,7 +588,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const mLap = main && main.mand ? main.mand.filter(m => m.opt === "lap") : [];
       const mStint = main && main.mand ? main.mand.filter(m => m.opt === "stint") : [];
       const base = laps - mLap.length;
-      const nT = main ? Math.ceil(base / effOf(main.k) - 1e-9) : 1;
+      const eff = main ? effOf(main.k) : Infinity;
+      const nT = !main ? 1 : partial && !mLap.length && base > firstMax
+        ? 1 + Math.ceil((base - Math.min(firstMax, eff)) / eff - 1e-9) : Math.ceil(base / eff - 1e-9);
       const n = Math.max(1, Math.min(base, Math.max(nFuel, mStops + 1 - mLap.length, nT)));
       // 1-lap mandatory sets at the very start, slowest first
       const list = mLap.slice().sort((a, b) => lapOf(b.x) - lapOf(a.x)).map(m => ({ laps: 1, tyre: m.x }));
@@ -589,11 +607,18 @@ document.addEventListener("DOMContentLoaded", () => {
         // whole-stint mandatory sets: slower ones on the first main stints, faster ones on the last
         slower.forEach((m, i) => { const st = list[mLap.length + i]; if (st) st.tyre = m.x; });
         faster.forEach((m, i) => { const st = list[list.length - 1 - i]; if (st && st.tyre === (main && main.k)) st.tyre = m.x; });
+        // laps the starting fuel can't cover go to the shortest of the later stints
+        for (let over = list[0].laps - firstMax; over > 0; over--) {
+          const room = list.slice(Math.max(1, mLap.length))
+            .filter(s => s.laps < Math.min(effOf(s.tyre), maxStint)).sort((a, b) => a.laps - b.laps)[0];
+          if (!room) break;
+          room.laps++; list[0].laps--;
+        }
       }
       return list;
     }
 
-    /* Runs a plan: always start full; refuel only when the fuel left can't
+    /* Runs a plan: start with the starting fuel; refuel only when the fuel left can't
        finish the next stint, and then put in everything that is still useful
        (up to a full tank) so later stops can skip fuel. A stop changes tyres
        when the compound changes or the set would go past its life, and is
@@ -602,7 +627,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const sts = []; let cum = 0;
       list.forEach(s => { sts.push({ from: cum, to: cum + s.laps, laps: s.laps, tyre: s.tyre }); cum += s.laps; });
       const warns = [];
-      let left = fullTank - (sts[0].laps + formation) * perLap, refuel = 0;
+      let left = startFuel - (sts[0].laps + formation) * perLap, refuel = 0;
       sts[0].dry = left < -1e-9;
       sts[0].short = !sts[0].dry && left < reserveFuel - 1e-9;
       for (let i = 1; i < sts.length; i++) {
@@ -619,7 +644,8 @@ document.addEventListener("DOMContentLoaded", () => {
         sts[i].short = !sts[i].dry && left < reserveFuel - 1e-9;
       }
       sts.forEach((st, i) => {
-        if (st.dry) warns.push(`Stint ${i + 1}: ${st.laps} voltas não cabem num depósito — ficas sem combustível. Encurta este stint.`);
+        if (st.dry && i === 0 && partial) warns.push(`Stint 1: ${st.laps} ${st.laps === 1 ? "volta" : "voltas"} não cabem nos ${out(startFuel)} da partida — ficas sem combustível. Encurta este stint.`);
+        else if (st.dry) warns.push(`Stint ${i + 1}: ${st.laps} voltas não cabem num depósito — ficas sem combustível. Encurta este stint.`);
         else if (st.short) warns.push(`Stint ${i + 1}: chegas ao fim com menos do que a reserva de ${reserve} ${reserve === 1 ? "volta" : "voltas"}.`);
       });
       const withT = sts.some(st => st.tyre);
@@ -728,7 +754,7 @@ document.addEventListener("DOMContentLoaded", () => {
     $("fc-drag-hint").hidden = stints.length < 2;
     const stops = stints.length - 1;
     $("fc-load").textContent = String(stops);
-    $("fc-load-sub").textContent = `Partida com depósito cheio (${out(fullTank)})`
+    $("fc-load-sub").textContent = (partial ? `Partida com ${out(startFuel)} (depósito de ${out(fullTank)})` : `Partida com depósito cheio (${out(fullTank)})`)
       + (stops > 0 ? ` · ${stops === 1 ? "1 paragem" : stops + " paragens"} nas boxes` : " · sem paragens");
     $("fc-refuel").textContent = out(refuelTotal);
 
@@ -748,10 +774,10 @@ document.addEventListener("DOMContentLoaded", () => {
     let plan = "";
     if (warn) plan += `<p class="fc-plan-warn">${warn}</p>`;
     if (stops === 0 && stints[0].dry) {
-      plan += `<p>Sem paragens precisas de ${out(total)}, mas o depósito só leva ${out(fullTank)}. Adiciona pelo menos uma paragem.</p>`;
+      plan += `<p>Sem paragens precisas de ${out(total)}, mas ${partial ? `partes com ${out(startFuel)}` : `o depósito só leva ${out(fullTank)}`}. Adiciona pelo menos uma paragem.</p>`;
     } else if (stops === 0) {
-      const finishLeft = fullTank - (laps + formation) * perLap;
-      plan += `<p class="fc-plan-ok">Um depósito cheio chega para a corrida toda — sem paragens${stints[0].tyre ? `, com ${tyreLabel(stints[0].tyre)} do início ao fim` : ""}.</p>
+      const finishLeft = startFuel - (laps + formation) * perLap;
+      plan += `<p class="fc-plan-ok">${partial ? `Os ${out(startFuel)} da partida chegam` : "Um depósito cheio chega"} para a corrida toda — sem paragens${stints[0].tyre ? `, com ${tyreLabel(stints[0].tyre)} do início ao fim` : ""}.</p>
         <p>Acabas com cerca de <strong>${out(finishLeft)}</strong> no depósito (${(finishLeft / perLap).toFixed(1)} voltas de margem).</p>`;
     } else {
       // One clear row per stop: when (lap), tyres, fuel to add, time lost
@@ -765,7 +791,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="fc-stop-fuel">${fuel}</div>
           ${withTyres ? `<div class="fc-stop-time">${time}</div>` : ""}
         </div>`;
-      const rows = [row("Partida", "volta 0", stints[0], tyreCell(stints[0], true), `<span class="fc-st-none">depósito cheio</span>`, "")];
+      const rows = [row("Partida", "volta 0", stints[0], tyreCell(stints[0], true), partial ? `<span class="fc-st-fuel">${out(startFuel)}</span><small>na partida</small>` : `<span class="fc-st-none">depósito cheio</span>`, "")];
       for (let i = 1; i < stints.length; i++) {
         const st = stints[i], prev = stints[i - 1];
         rows.push(row(`Paragem ${i}`, `volta ${prev.to}`, st, tyreCell(st, st.change),
@@ -856,7 +882,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
         <div class="fc-ex-meta">
           <span>${race}</span>
-          <span>Consumo ${$("fc-perlap").value}/volta · depósito ${$("fc-tank").value}</span>
+          <span>Consumo ${$("fc-perlap").value}/volta · depósito ${$("fc-tank").value}${num("fc-start") > 0 ? ` · partida ${$("fc-start").value}` : ""}</span>
           <span>${strategy === "custom" ? "Estratégia personalizada" : "Estratégia automática"}</span>
         </div>
       </div>`;
@@ -885,6 +911,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <span class="fc-ex-label">Dados da corrida</span>
         <div class="fc-ex-kv"><span>Consumo por volta</span><strong>${$("fc-perlap").value}</strong></div>
         <div class="fc-ex-kv"><span>Depósito</span><strong>${$("fc-tank").value}</strong></div>
+        ${num("fc-start") > 0 ? `<div class="fc-ex-kv"><span>Na partida</span><strong>${$("fc-start").value}</strong></div>` : ""}
         <div class="fc-ex-kv"><span>Reserva</span><strong>${$("fc-reserve").value} v</strong></div>
         ${pits.map(([l, v]) => `<div class="fc-ex-kv"><span>${l}</span><strong>${v} s</strong></div>`).join("")}
       </div>

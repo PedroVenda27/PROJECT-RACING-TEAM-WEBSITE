@@ -138,11 +138,19 @@
           </div>
 
           <div class="fc-field">
-            <label class="fc-label" for="fc-tank">Capacidade do depósito <small>Partida sempre com o depósito cheio (100 no GT7)</small></label>
+            <label class="fc-label" for="fc-tank">Capacidade do depósito <small>O máximo que leva ao abastecer nas boxes (100 no GT7)</small></label>
             <div class="fc-chips" data-for="fc-tank">
               <button type="button" data-v="50">50</button><button type="button" data-v="75">75</button><button type="button" data-v="100">100</button><button type="button" data-v="120">120</button>
             </div>
             <input type="number" id="fc-tank" min="0" step="1" value="100" inputmode="decimal" />
+          </div>
+
+          <div class="fc-field">
+            <label class="fc-label" for="fc-start">Combustível na partida <small>Com quanto começas a corrida — vazio = depósito cheio. Só limita o 1.º stint</small></label>
+            <div class="fc-chips" data-for="fc-start">
+              <button type="button" data-v="25">25</button><button type="button" data-v="50">50</button><button type="button" data-v="75">75</button><button type="button" data-v="">Cheio</button>
+            </div>
+            <input type="number" id="fc-start" min="0" step="1" placeholder="Depósito cheio" inputmode="decimal" />
           </div>
 
           <div class="fc-field">
@@ -220,7 +228,7 @@
           <div class="fc-stats">
             <div class="fc-stat"><span class="fc-stat-label">Voltas previstas</span><span class="fc-stat-value" id="fc-laps-out">—</span><span class="fc-stat-note" id="fc-laps-note"></span><span class="fc-stat-note" id="fc-distance"></span></div>
             <div class="fc-stat"><span class="fc-stat-label">Combustível da corrida</span><span class="fc-stat-value" id="fc-race-fuel">—</span><span class="fc-stat-note">sem reserva</span></div>
-            <div class="fc-stat"><span class="fc-stat-label">Autonomia do depósito</span><span class="fc-stat-value" id="fc-range">—</span></div>
+            <div class="fc-stat"><span class="fc-stat-label">Autonomia do depósito</span><span class="fc-stat-value" id="fc-range">—</span><span class="fc-stat-note" id="fc-range-note"></span></div>
             <div class="fc-stat"><span class="fc-stat-label">Total a abastecer</span><span class="fc-stat-value" id="fc-refuel">—</span><span class="fc-stat-note">nas boxes</span></div>
           </div>
           <div class="cal-block fc-strategy">
@@ -259,7 +267,7 @@
       <div class="fc-help">
         <div class="cal-block">
           <h2 class="fc-help-title">Como é calculado</h2>
-          <p>O combustível da corrida é o número de voltas multiplicado pelo consumo por volta. A carga recomendada soma a reserva de segurança e a volta de formação e arredonda sempre para cima. Nas corridas por tempo, as voltas previstas são arredondadas para cima; liga a volta extra só se o regulamento deixar começar mais uma volta quando o tempo acaba.</p>
+          <p>O combustível da corrida é o número de voltas multiplicado pelo consumo por volta. A carga recomendada soma a reserva de segurança e a volta de formação e arredonda sempre para cima. Se a corrida obrigar a partir com menos do que o depósito leva (ex.: 75 de 100), indica-o em “Combustível na partida”: só o primeiro stint fica limitado, e nas boxes podes abastecer até à capacidade. Nas corridas por tempo, as voltas previstas são arredondadas para cima; liga a volta extra só se o regulamento deixar começar mais uma volta quando o tempo acaba.</p>
         </div>
         <div class="cal-block">
           <h2 class="fc-help-title">Dicas para o GT7</h2>
@@ -328,7 +336,7 @@
   <script src="js/garage-data.js?v=20261218a"></script>
   <script src="js/gt7-tracks.js"></script>
   <script src="js/gt7-track-logos.js"></script>
-  <script src="js/fuel-calculator.js?v=20261217b"></script>
+  <script src="js/fuel-calculator.js?v=20261223a"></script>
   <script src="js/tools-auth.js?v=20261217b"></script>
 </body>
 </html>
