@@ -28,8 +28,8 @@
   try { off = localStorage.getItem(KEY) === "1"; } catch (e) { /* sem armazenamento */ }
 
   const TXT = {
-    pt: { natal: "A RTP deseja-te um <b>Feliz Natal</b>", count: `Faltam <b>{t}</b> para ${YEAR}`, novo: `<b>Feliz ${YEAR}!</b> Vemo-nos em pista`, on: "Ligar os efeitos festivos", off: "Desligar os efeitos festivos", d: "d" },
-    en: { natal: "<b>Merry Christmas</b> from RTP", count: `<b>{t}</b> to go until ${YEAR}`, novo: `<b>Happy ${YEAR}!</b> See you on track`, on: "Turn on the festive effects", off: "Turn off the festive effects", d: "d" }
+    pt: { count: `Faltam <b>{t}</b> para ${YEAR}`, novo: `<b>Feliz ${YEAR}!</b> Vemo-nos em pista`, on: "Ligar os efeitos festivos", off: "Desligar os efeitos festivos", d: "d" },
+    en: { count: `<b>{t}</b> to go until ${YEAR}`, novo: `<b>Happy ${YEAR}!</b> See you on track`, on: "Turn on the festive effects", off: "Turn off the festive effects", d: "d" }
   };
   const txt = () => TXT[document.documentElement.lang === "en" ? "en" : "pt"];
 
@@ -56,6 +56,10 @@
     .rtp-greet { display: inline-flex; align-items: center; gap: .55rem; margin: 0 auto 1.4rem; padding: .55rem 1.1rem; border-radius: 999px;
       background: rgba(0,0,0,.6); border: 1px solid ${xmas ? "rgba(255,90,80,.6)" : "rgba(255,211,77,.6)"}; color: #fff; font-size: .95rem; font-variant-numeric: tabular-nums; }
     .rtp-greet b { color: ${xmas ? "#ff7a6e" : "#ffd34d"}; }
+    .rtp-natal { display: flex; align-items: center; justify-content: center; gap: .35em; margin: 0 0 .9rem; white-space: nowrap; line-height: 1.15;
+      font-family: 'Mountains of Christmas', 'Segoe Script', cursive; font-weight: 700; font-size: clamp(2.9rem, 8.5vw, 5.6rem); color: #fff;
+      text-shadow: 0 2px 0 #c4161c, 0 4px 0 #8f0d12, 0 6px 16px rgba(0,0,0,.75), 0 0 34px rgba(255,60,50,.55); }
+    .rtp-natal span[aria-hidden] { font-size: .55em; text-shadow: none; }
     #rtp-fx-btn { position: fixed; left: 14px; bottom: 14px; z-index: 950; width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
       background: rgba(15,15,16,.85); border: 1px solid rgba(255,255,255,.22); font-size: 1.1rem; line-height: 1; padding: 0; color: #fff; }
     #rtp-fx-btn:hover, #rtp-fx-btn:focus-visible { border-color: #ff6b00; }
@@ -83,15 +87,16 @@
     // mensagem na página inicial (no Ano Novo, com contagem até à meia-noite)
     const hero = document.querySelector("#hero .hero-content");
     if (hero) {
+      if (xmas) document.head.insertAdjacentHTML("beforeend", `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap">`);
       const g = document.createElement("div");
-      g.className = "rtp-greet";
+      g.className = xmas ? "rtp-natal" : "rtp-greet";
       hero.insertBefore(g, hero.firstChild);
       let last = "";
       const two = n => String(n).padStart(2, "0");
       const draw = () => {
         const T = txt(), left = Math.ceil((MIDNIGHT - now()) / 1000);
         let html;
-        if (xmas) html = `<span aria-hidden="true">🎄</span><span>${T.natal}</span>`;
+        if (xmas) html = `<span aria-hidden="true">🎄</span><span lang="pt">Feliz Natal</span><span aria-hidden="true">🎄</span>`; // sempre em português
         else if (left > 0) {
           const d = Math.floor(left / 86400), t = `${d ? `${d}${T.d} ` : ""}${two(Math.floor(left % 86400 / 3600))}:${two(Math.floor(left % 3600 / 60))}:${two(left % 60)}`;
           html = `<span aria-hidden="true">🎆</span><span>${T.count.replace("{t}", t)}</span>`;
