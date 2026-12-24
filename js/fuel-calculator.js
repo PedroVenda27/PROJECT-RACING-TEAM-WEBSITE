@@ -4,6 +4,8 @@
    Lap race:   laps = scheduled laps
    Timed race: laps = ceil(duration / average lap time) (+1 if the rules
                let another lap start after time expires)
+               With tyre lap times, the time lost in the pits comes off the
+               clock: the plan has exactly the laps that fit in the time.
    Race fuel   = laps × fuel per lap
    Total       = race fuel + (reserve laps + formation laps) × fuel per lap
    Strategy    = fewest equal stints that fit in the tank, but at least
@@ -371,10 +373,7 @@ document.addEventListener("DOMContentLoaded", () => {
        the time lost in the pits (and on a mandatory tyre) comes off the clock. */
     const timed = mode === "time";
     if (timed) {
-      const dur = num("fc-duration") * 60, extra = $("fc-extra").checked ? 1 : 0;
-      rows.forEach(t => {
-        t.done = t.race === null ? null : Math.ceil((dur - (t.race - laps * t.lap)) / t.lap - 1e-9) + extra;
-      });
+      rows.forEach(t => { t.done = t.race === null || !(t.planLaps > 0) ? null : t.planLaps; });
     }
     const score = t => (timed ? (t.done === null ? null : -t.done) : t.race); // lower is better
     const scores = rows.map(score).filter(v => v !== null);
@@ -406,7 +405,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <p class="fc-plan-note">Cada linha é a estratégia automática com esse composto (as mesmas paragens e abastecimentos que aparecem na Estratégia ao escolhê-lo). Paragens com troca e abastecimento contam como pneus + combustível (${pit.both ?? "—"} s); só troca, como pneus (${pit.tyres ?? "—"} s); só abastecimento, como só paragem (${pit.stop ?? "—"} s).${rows.some(t => t.pitMissing) ? " Preenche os tempos de paragem em falta para o tempo de corrida ficar certo." : ""}${mand.length ? ` Pneus obrigatórios (${mand.map(k => allTyres[k].label).join(", ")}): basta calçá-los uma volta — a calculadora escolhe o mais barato entre 1 volta + paragem extra e um stint inteiro numa paragem que já existe.` : ""}</p>`;
     // best compound that can drive a strategy (needs a tyre life)
     const usable = rows.filter(t => t.life > 0 && score(t) !== null);
-    T.best = usable.length ? usable.reduce((a, b) => (score(b) < score(a) ? b : a)) : (rows.find(t => t.life > 0) || null);
+    T.best = usable.length ? usable.reduce((a, b) => (score(b) < score(a) || (timed && score(b) === score(a) && b.race < a.race) ? b : a)) : (rows.find(t => t.life > 0) || null);
   }
 
   function calc() {
@@ -456,15 +455,18 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const raceFuel = laps * perLap;
-    const total = raceFuel + (reserve + formation) * perLap;
+    let raceFuel = laps * perLap;
+    let total = raceFuel + (reserve + formation) * perLap;
     const range = tank > 0 ? tank / perLap : Infinity;
 
-    $("fc-laps-out").textContent = laps;
-    $("fc-laps-note").textContent = lapNote;
     const track = selectedTrack();
-    $("fc-distance").textContent = track ? `≈ ${fmtNum(laps * track.length / 1000, 1)} km` : "";
-    $("fc-race-fuel").textContent = out(raceFuel);
+    const showLaps = () => {
+      $("fc-laps-out").textContent = laps;
+      $("fc-laps-note").textContent = lapNote;
+      $("fc-distance").textContent = track ? `≈ ${fmtNum(laps * track.length / 1000, 1)} km` : "";
+      $("fc-race-fuel").textContent = out(raceFuel);
+    };
+    showLaps();
     $("fc-range").textContent = Number.isFinite(range) ? `${range.toFixed(1)} voltas` : "—";
 
     /* ── Stint plan ──
@@ -479,10 +481,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (mStops >= laps) warn = `Com ${laps} voltas só cabem ${laps - 1} paragens.`;
 
     const stints = [];
-    const fullTank = tank > 0 ? tank : total;
+    let fullTank = tank > 0 ? tank : total;
     // fuel at the start: may be less than the tank holds (blank = full tank)
     const startIn = num("fc-start");
-    const startFuel = startIn > 0 ? (tank > 0 ? Math.min(startIn, tank) : startIn) : fullTank;
+    let startFuel = startIn > 0 ? (tank > 0 ? Math.min(startIn, tank) : startIn) : fullTank;
     const partial = startFuel < fullTank - 1e-9;
     if (tank > 0 && startIn > tank) warn += (warn ? "<br>" : "") + `O combustível na partida (${startIn}) é mais do que o depósito leva (${tank}) — usei ${tank}.`;
     const usable = tank > 0 ? tank - (reserve + formation) * perLap : Infinity;
@@ -492,9 +494,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // most laps of the first stint: limited by the starting fuel when it isn't a full tank
     const startLaps = Math.floor(startFuel / perLap - reserve - formation + 1e-9);
     const firstMax = partial ? Math.max(1, startLaps) : Infinity;
-    const nFuel = impossible ? 1
-      : partial ? (laps <= firstMax ? 1 : 1 + Math.ceil((laps - firstMax) / Math.max(1, maxStint) - 1e-9))
-      : Number.isFinite(usable) ? Math.max(1, Math.ceil(laps * perLap / usable - 1e-9)) : 1;
+    const fuelStints = L => impossible ? 1
+      : partial ? (L <= firstMax ? 1 : 1 + Math.ceil((L - firstMax) / Math.max(1, maxStint) - 1e-9))
+      : Number.isFinite(usable) ? Math.max(1, Math.ceil(L * perLap / usable - 1e-9)) : 1;
+    let nFuel = fuelStints(laps);
     $("fc-range-note").textContent = partial ? `na partida (${out(startFuel)}): ${(startFuel / perLap).toFixed(1)} voltas` : "";
     const startNote = partial ? ` O 1.º stint, com ${out(startFuel)} na partida, dá no máximo <strong>${Math.max(0, startLaps)} ${startLaps === 1 ? "volta" : "voltas"}</strong>.` : "";
     // tyre table + the compound that drives the strategy
@@ -665,7 +668,8 @@ document.addEventListener("DOMContentLoaded", () => {
           kinds[st.pitKind]++;
           st.pitSec = T.pit[st.pitKind];
           // a blank pit time is never "free": it counts with the nearest one filled in
-          if (st.pitSec === null) { pitMissing = true; pitTotal += pitEst[st.pitKind]; } else pitTotal += st.pitSec;
+          if (st.pitSec === null) { pitMissing = true; st.pitCost = pitEst[st.pitKind]; } else st.pitCost = st.pitSec;
+          pitTotal += st.pitCost;
         }
         if (st.tyre && wear > eff) {
           warns.push(`Stint ${i + 1}: o ${tyreLabel(st.tyre)} só aguenta ${eff} voltas e este jogo já vai em ${wear}. Troca de pneus ou encurta o stint.`);
@@ -676,12 +680,58 @@ document.addEventListener("DOMContentLoaded", () => {
       return { stints: sts, refuel, pitTotal, pitMissing, kinds, trackTime, withTyres: withT, warns };
     }
 
+    /* Timed race: laps completed when the clock runs out, following the plan
+       lap by lap (each stop is paid before the first lap of its stint). The
+       race ends when the lap running at the bell is finished. */
+    const timed = mode === "time", durSec = num("fc-duration") * 60, extraLap = $("fc-extra").checked ? 1 : 0;
+    function clockLaps(sim) {
+      if (sim.trackTime === null) return null;
+      let t = 0, n = 0, lap = 0;
+      for (const st of sim.stints) {
+        t += st.pitCost || 0; lap = lapOf(st.tyre);
+        for (let k = 0; k < st.laps; k++) { t += lap; n++; if (t >= durSec - 1e-6) return n + extraLap; }
+      }
+      return n + Math.ceil((durSec - t) / lap - 1e-9) + extraLap;
+    }
+    const withLaps = (L, fn) => {
+      const keep = [laps, nFuel];
+      laps = L; nFuel = fuelStints(L);
+      try { return fn(); } finally { [laps, nFuel] = keep; }
+    };
+    const cutTo = (list, L) => {
+      const res = []; let left = L;
+      list.forEach(s => { const n = Math.min(s.laps, left); if (n > 0) res.push({ laps: n, tyre: s.tyre }); left -= n; });
+      return res;
+    };
+    /* Automatic plan and its number of laps. Timed race: starts from the laps
+       possible without stopping and comes down until the plan has exactly the
+       laps that fit in the time with its own stops. */
+    function autoPlan(main) {
+      const need = main && main.mand ? main.mand.filter(m => !m.missing).map(m => m.x) : [];
+      const times = main ? [main.k, ...need].map(lapOf) : [];
+      if (!timed || !times.length || times.some(v => !(v > 0))) return { list: autoList(main), laps };
+      let L = Math.ceil(durSec / Math.min(...times) - 1e-9) + extraLap, prev = null;
+      for (;;) {
+        const list = withLaps(L, () => autoList(main));
+        const n = clockLaps(simulate(list));
+        if (n === null || n === L) return { list, laps: L };
+        if (n > L) { // the plan for fewer laps saves a stop and leaves time for one more: keep the longer one, cut at the bell
+          if (!prev) return { list, laps: L };
+          const cut = cutTo(prev.list, L);
+          return cut.length - 1 >= mStops && need.every(x => cut.some(s => s.tyre === x)) ? { list: cut, laps: L } : prev;
+        }
+        prev = { list, laps: L };
+        L = n;
+      }
+    }
+
     // tyre table rows = the real automatic plan with each compound
     if (!impossible) {
       T.rows.forEach(t => {
         if (!(t.life > 0) || t.race === null && !(t.lap > 0)) return;
-        const plan = autoList(t);
+        const { list: plan, laps: planLaps } = autoPlan(t);
         const sim = simulate(plan);
+        t.planLaps = planLaps;
         t.stops = sim.stints.length - 1;
         // describe how the chosen plan uses each mandatory compound
         (t.mand || []).forEach(m => {
@@ -707,7 +757,22 @@ document.addEventListener("DOMContentLoaded", () => {
       : pick.value === "auto" ? T.best : (T.rows.find(t => t.k === pick.value && t.life > 0) || T.best);
     mainTyre = main ? main.k : "";
     if (strategy === "custom" && customReady && prevOpts !== tyreOpts.join()) renderEditor();
-    if (!impossible) autoList(main).forEach(s => stints.push(s));
+    // the race length on screen follows the plan (timed race: laps that fit with the stops)
+    const useLaps = (L, sim) => {
+      if (timed && sim.trackTime !== null) {
+        lapNote = `${num("fc-duration")} min${sim.pitTotal > 0 ? ` − ${sim.pitTotal.toFixed(1)} s nas boxes` : ""} ÷ ${fmtLap(sim.trackTime / L)}`;
+      }
+      laps = L; nFuel = fuelStints(L);
+      raceFuel = laps * perLap; total = raceFuel + (reserve + formation) * perLap;
+      if (!(tank > 0)) { fullTank = total; if (!(startIn > 0)) startFuel = total; }
+      showLaps();
+    };
+    const auto = impossible ? null : autoPlan(main);
+    if (auto) {
+      auto.list.forEach(s => stints.push(s));
+      auto.sim = simulate(auto.list);
+      if (strategy !== "custom") useLaps(auto.laps, auto.sim);
+    }
     if (impossible) {
       $("fc-load").textContent = "—";
       $("fc-load-sub").textContent = "O depósito não chega para a reserva e a volta de formação.";
@@ -726,15 +791,28 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       const rawSum = custom.reduce((a, c) => a + c, 0);
       const fallback = main ? main.k : undefined;
+      const buildCustom = L => {
+        const res = []; let cum = 0;
+        custom.forEach((c, i) => {
+          if (cum >= L) return;
+          const n = Math.min(L - cum, c);
+          res.push({ laps: n, tyre: customTyres[i] || fallback });
+          cum += n;
+        });
+        if (cum < L) res.push({ laps: L - cum, tyre: customTyres[custom.length] || fallback });
+        return res;
+      };
+      let list = buildCustom(laps);
+      if (timed) { // laps that fit in the time with these stops
+        const fastest = Math.min(...[...customTyres, fallback].map(lapOf).filter(v => v > 0));
+        if (Number.isFinite(fastest)) {
+          const L = Math.ceil(durSec / fastest - 1e-9) + extraLap;
+          const n = clockLaps(simulate(buildCustom(L)));
+          if (n !== null) { list = buildCustom(Math.min(L, n)); useLaps(Math.min(L, n), simulate(list)); }
+        }
+      }
       stints.length = 0;
-      let cum = 0;
-      custom.forEach((c, i) => {
-        if (cum >= laps) return;
-        const to = Math.min(laps, cum + c);
-        stints.push({ from: cum, to, laps: to - cum, tyre: customTyres[i] || fallback });
-        cum = to;
-      });
-      if (cum < laps) stints.push({ from: cum, to: laps, laps: laps - cum, tyre: customTyres[custom.length] || fallback });
+      list.forEach(s => stints.push(s));
       if (rawSum > laps) warn += (warn ? "<br>" : "") + `Os stints somam ${rawSum} voltas, mais do que as ${laps} da corrida — os últimos foram cortados.`;
       if (stints.length - 1 < mStops) {
         warn += (warn ? "<br>" : "") + `A estratégia tem ${stints.length - 1} ${stints.length - 1 === 1 ? "paragem" : "paragens"}, mas o regulamento obriga a ${mStops}. Adiciona paragens.`;
@@ -817,21 +895,19 @@ document.addEventListener("DOMContentLoaded", () => {
       ? stints.reduce((a, st) => a + st.laps * lapOf(st.tyre), 0) : null;
     totalEl.hidden = trackTime === null;
     // timed race: laps done in the time (the race ends when the lap running at the bell is finished)
-    const dur = num("fc-duration") * 60, extraLap = $("fc-extra").checked ? 1 : 0;
-    const lapsDone = (track, pits) => Math.ceil((dur - pits) / (track / laps) - 1e-9) + extraLap;
     if (trackTime !== null) {
       const pitTxt = pitMissing ? `≈ ${pitTotal.toFixed(1)} s (tempo de paragem estimado)` : `${pitTotal.toFixed(1)} s`;
       // custom strategy: compare with the automatic one
       let cmp = "";
       if (strategy === "custom") {
-        const a = simulate(autoList(main));
+        const a = auto.sim;
         if (a.trackTime !== null) {
-          if (mode === "laps") {
+          if (mode === "laps" || auto.laps === laps) {
             const d = (trackTime + pitTotal) - (a.trackTime + a.pitTotal);
-            cmp = `Automática: ${fmtRace(a.trackTime + a.pitTotal)} · a tua: ${Math.abs(d) < 0.05 ? "igual" : `${d > 0 ? "+" : "−"}${Math.abs(d).toFixed(1)} s ${d > 0 ? "mais lenta" : "mais rápida"}`}`;
+            cmp = `Automática: ${timed ? `${auto.laps} voltas em ` : ""}${fmtRace(a.trackTime + a.pitTotal)} · a tua: ${Math.abs(d) < 0.05 ? "igual" : `${d > 0 ? "+" : "−"}${Math.abs(d).toFixed(1)} s ${d > 0 ? "mais lenta" : "mais rápida"}`}`;
           } else {
-            const d = lapsDone(trackTime, pitTotal) - lapsDone(a.trackTime, a.pitTotal);
-            cmp = `Automática: ${lapsDone(a.trackTime, a.pitTotal)} voltas · a tua: ${d === 0 ? "igual" : `${d > 0 ? "+" : "−"}${Math.abs(d)} ${Math.abs(d) === 1 ? "volta" : "voltas"}`}`;
+            const d = laps - auto.laps;
+            cmp = `Automática: ${auto.laps} voltas · a tua: ${`${d > 0 ? "+" : "−"}${Math.abs(d)} ${Math.abs(d) === 1 ? "volta" : "voltas"}`}`;
           }
         }
       }
@@ -844,8 +920,8 @@ document.addEventListener("DOMContentLoaded", () => {
       } else {
         // in a timed race the laps decide the result, so they are the headline
         const avg = trackTime / laps;
-        const done = lapsDone(trackTime, pitTotal);
-        const total = done * avg + pitTotal;
+        const done = laps;
+        const total = trackTime + pitTotal;
         totalEl.innerHTML = `
           <span class="fc-result-label">Voltas em ${num("fc-duration")} min · corrida por tempo</span>
           <span class="fc-total-value">${done} voltas</span>
