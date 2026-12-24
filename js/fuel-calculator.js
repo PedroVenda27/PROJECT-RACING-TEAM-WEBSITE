@@ -24,9 +24,12 @@ document.addEventListener("DOMContentLoaded", () => {
     return Number.isFinite(v) ? v : 0;
   };
 
+  // m:ss.mmm typed with any separators ("1:27:500", "1.27.500", "1:27,500") -> "1:27.500"
+  const fixTime = str => String(str).trim().replace(/^(\d+)[:.,](\d{1,2})[:.,](\d{1,3})$/, "$1:$2.$3").replace(",", ".");
+
   // "1:42.350" / "1:42" / "102.35" (seconds) / "1.7" (minutes when < 10) -> seconds
   function parseLapTime(str) {
-    str = String(str).trim().replace(",", ".");
+    str = fixTime(str);
     if (!str) return 0;
     if (str.includes(":")) {
       const [m, s] = str.split(":");
@@ -297,7 +300,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // blank = not filled in yet (counted as 0 s and flagged in the table)
     // seconds ("25", "25,5") or m:ss ("1:05.5")
     const pitVal = id => {
-      const s = String($(id).value).trim().replace(",", ".");
+      const s = fixTime($(id).value);
       if (!s) return null;
       if (s.includes(":")) { const [m, sec] = s.split(":"); return Math.max(0, (parseFloat(m) || 0) * 60 + (parseFloat(sec) || 0)); }
       const v = parseFloat(s);
