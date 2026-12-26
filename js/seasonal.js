@@ -42,6 +42,31 @@
       xs.map((x, i) => `<circle cx="${x}" cy="${y(x) + 5}" r="7" fill="${cs[i]}" opacity=".22"/><ellipse cx="${x}" cy="${y(x) + 5}" rx="2.8" ry="4" fill="${cs[i]}"/>`).join("") + "</svg>")}")`;
   };
 
+  const HAT = `<svg class="rtp-hat" viewBox="0 0 60 44" aria-hidden="true"><path d="M9 34C12 14 26 3 40 5c8 1 13 7 14 15-5-5-9-5-12-3 4 5 6 11 7 17z" fill="#d9231c"/><path d="M42 17c4 5 6 11 7 17H36c4-6 6-11 6-17z" fill="#a81510"/><rect x="4" y="31" width="50" height="11" rx="5.5" fill="#fff"/><circle cx="54" cy="22" r="5.5" fill="#fff"/></svg>`;
+
+  /* "Feliz Natal" enfeitado como um pinheiro: desenha as letras num canvas à
+     parte para saber onde é o meio de cada traço e põe lá as luzes. */
+  function decorate(box) {
+    const F = 100, word = "Feliz Natal", cv = document.createElement("canvas"), x = cv.getContext("2d", { willReadFrequently: true });
+    const font = `700 ${F}px 'Mountains of Christmas', 'Segoe Script', cursive`;
+    x.font = font;
+    const m = x.measureText(word), up = m.fontBoundingBoxAscent, down = m.fontBoundingBoxDescent;
+    const base = (F * 1.15 - up - down) / 2 + up; // linha de base dentro da caixa de texto
+    const W = cv.width = Math.ceil(m.width) + 10, H = cv.height = Math.ceil(F * 1.6);
+    x.font = font; x.fillText(word, 0, base);
+    const px = x.getImageData(0, 0, W, H).data, ink = (a, b) => a >= 0 && b >= 0 && a < W && b < H && px[(b * W + a) * 4 + 3] > 128;
+    // espessura à volta de um ponto (até 9): os maiores valores são o meio do traço
+    const depth = (a, b) => { for (let r = 1; r < 9; r++) for (let k = 0; k < 12; k++) if (!ink(Math.round(a + r * Math.cos(k * .5236)), Math.round(b + r * Math.sin(k * .5236)))) return r; return 9; };
+    const spots = [];
+    for (let b = 0; b < H; b += 2) for (let a = 0; a < W; a += 2) if (ink(a, b)) { const d = depth(a, b); if (d >= 3) spots.push([a, b, d + Math.random() * .8]); }
+    const on = [];
+    spots.sort((p, q) => q[2] - p[2]).forEach(p => { if (on.every(o => Math.hypot(o[0] - p[0], o[1] - p[1]) > 17)) on.push(p); });
+    const C = ["#ff3b30", "#ffd84d", "#4db8ff", "#ff8a1f", "#ffffff"];
+    box.querySelectorAll(".rtp-bulb").forEach(e => e.remove());
+    box.insertAdjacentHTML("beforeend", on.sort((p, q) => p[0] - q[0]).map(([a, b], i) =>
+      `<i class="rtp-bulb" aria-hidden="true" style="left:${(a / F).toFixed(3)}em;top:${(b / F).toFixed(3)}em;--c:${C[i % 5]};animation-delay:-${(i % 4) * .55}s"></i>`).join(""));
+  }
+
   const css = document.createElement("style");
   css.textContent = `
     #rtp-fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 900; pointer-events: none; }
@@ -56,14 +81,18 @@
     .rtp-greet { display: inline-flex; align-items: center; gap: .55rem; margin: 0 auto 1.4rem; padding: .55rem 1.1rem; border-radius: 999px;
       background: rgba(0,0,0,.6); border: 1px solid ${xmas ? "rgba(255,90,80,.6)" : "rgba(255,211,77,.6)"}; color: #fff; font-size: .95rem; font-variant-numeric: tabular-nums; }
     .rtp-greet b { color: ${xmas ? "#ff7a6e" : "#ffd34d"}; }
-    .rtp-natal { display: flex; align-items: center; justify-content: center; gap: .35em; margin: 0 0 .9rem; white-space: nowrap; line-height: 1.15;
-      font-family: 'Mountains of Christmas', 'Segoe Script', cursive; font-weight: 700; font-size: clamp(2.9rem, 8.5vw, 5.6rem); color: #fff;
-      text-shadow: 0 2px 0 #c4161c, 0 4px 0 #8f0d12, 0 6px 16px rgba(0,0,0,.75), 0 0 34px rgba(255,60,50,.55); }
-    .rtp-natal span[aria-hidden] { font-size: .55em; text-shadow: none; }
+    .rtp-natal { margin: 0 0 1.6rem; line-height: 1.15; font-family: 'Mountains of Christmas', 'Segoe Script', cursive; font-weight: 700; font-size: clamp(3.6rem, 11vw, 7rem); }
+    .rtp-natal-in { position: relative; display: inline-block; white-space: nowrap; color: #1fc458;
+      text-shadow: 0 0 3px #02180a, 0 0 6px rgba(0,0,0,.7), 0 2px 0 #0b6b2e, 0 4px 0 #064a1f, 0 7px 16px rgba(0,0,0,.8), 0 0 30px rgba(60,255,130,.35); }
+    .rtp-natal-in .rtp-hat { left: -.17em; top: -.12em; width: .62em; transform: rotate(-20deg); filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)); }
+    .rtp-bulb { position: absolute; width: .07em; height: .07em; margin: -.035em 0 0 -.035em; border-radius: 50%; background: var(--c);
+      box-shadow: 0 0 .1em .01em var(--c); animation: rtpBlink 2.2s ease-in-out infinite; }
+    .rtp-fx-off .rtp-bulb { animation: none; }
+    @media (prefers-reduced-motion: reduce) { .rtp-bulb { animation: none; } }
     #rtp-fx-btn { position: fixed; left: 14px; bottom: 14px; z-index: 950; width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
       background: rgba(15,15,16,.85); border: 1px solid rgba(255,255,255,.22); font-size: 1.1rem; line-height: 1; padding: 0; color: #fff; }
     #rtp-fx-btn:hover, #rtp-fx-btn:focus-visible { border-color: #ff6b00; }
-    .rtp-fx-off #rtp-fx, .rtp-fx-off .rtp-lights, .rtp-fx-off .rtp-hat { display: none; }
+    .rtp-fx-off #rtp-fx, .rtp-fx-off .rtp-lights, .rtp-fx-off .nav-logo .rtp-hat { display: none; }
     .rtp-fx-off #rtp-fx-btn { opacity: .5; }
     @media (prefers-reduced-motion: reduce) { .rtp-lights i { animation: none !important; } }
     @media print { #rtp-fx, .rtp-lights, .rtp-hat, #rtp-fx-btn { display: none !important; } }`;
@@ -81,13 +110,17 @@
       header.appendChild(l);
       const logo = header.querySelector(".nav-logo");
       if (xmas && logo) logo.insertAdjacentHTML("beforeend",
-        `<svg class="rtp-hat" viewBox="0 0 60 44" aria-hidden="true"><path d="M9 34C12 14 26 3 40 5c8 1 13 7 14 15-5-5-9-5-12-3 4 5 6 11 7 17z" fill="#d9231c"/><path d="M42 17c4 5 6 11 7 17H36c4-6 6-11 6-17z" fill="#a81510"/><rect x="4" y="31" width="50" height="11" rx="5.5" fill="#fff"/><circle cx="54" cy="22" r="5.5" fill="#fff"/></svg>`);
+        HAT);
     }
 
     // mensagem na página inicial (no Ano Novo, com contagem até à meia-noite)
     const hero = document.querySelector("#hero .hero-content");
     if (hero) {
-      if (xmas) document.head.insertAdjacentHTML("beforeend", `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap">`);
+      const fontCss = document.createElement("link");
+      if (xmas) {
+        fontCss.rel = "stylesheet"; fontCss.href = "https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap";
+        document.head.appendChild(fontCss);
+      }
       const g = document.createElement("div");
       g.className = xmas ? "rtp-natal" : "rtp-greet";
       hero.insertBefore(g, hero.firstChild);
@@ -96,7 +129,7 @@
       const draw = () => {
         const T = txt(), left = Math.ceil((MIDNIGHT - now()) / 1000);
         let html;
-        if (xmas) html = `<span aria-hidden="true">🎄</span><span lang="pt">Feliz Natal</span><span aria-hidden="true">🎄</span>`; // sempre em português
+        if (xmas) html = `<span class="rtp-natal-in" lang="pt">Feliz Natal${HAT}</span>`; // sempre em português
         else if (left > 0) {
           const d = Math.floor(left / 86400), t = `${d ? `${d}${T.d} ` : ""}${two(Math.floor(left % 86400 / 3600))}:${two(Math.floor(left % 3600 / 60))}:${two(left % 60)}`;
           html = `<span aria-hidden="true">🎆</span><span>${T.count.replace("{t}", t)}</span>`;
@@ -104,8 +137,22 @@
         if (html !== last) { g.innerHTML = html; last = html; }
       };
       draw();
-      document.addEventListener("rtp:langchange", draw);
-      if (!xmas) setInterval(draw, 500);
+      if (xmas) {
+        // sobe as letras para junto do menu, sem nunca ficarem tapadas por ele
+        const place = () => {
+          g.style.transform = hero.style.paddingTop = "";
+          const gap = hero.offsetTop + g.offsetTop - (header ? header.offsetHeight : 70) - 34;
+          if (gap > 0) g.style.transform = `translateY(-${Math.round(Math.min(gap, innerHeight * .07))}px)`;
+          else hero.style.paddingTop = `${Math.round(32 - gap * 2)}px`;
+        };
+        const ready = () => { decorate(g.firstChild); place(); };
+        place(); addEventListener("resize", place);
+        (fontCss.sheet ? Promise.resolve() : new Promise(r => { fontCss.onload = fontCss.onerror = r; }))
+          .then(() => document.fonts.load("700 40px 'Mountains of Christmas'", "Feliz Natal")).then(ready, ready);
+      } else {
+        document.addEventListener("rtp:langchange", draw);
+        setInterval(draw, 500);
+      }
     }
 
     // botão para desligar / ligar os efeitos (fica guardado neste browser)
