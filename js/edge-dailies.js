@@ -8,17 +8,17 @@
    history: semanas anteriores { week, year, races, times }, mais recente primeiro
    ===================================================================== */
 const EDGE_DAILIES = {
-  updated: "2026-12-24",
-  updatedAt: "2026-12-24T02:43:00+00:00",
+  updated: "2026-12-26",
+  updatedAt: "2026-12-26T01:44:00+00:00",
   races: [
-    {"type":"A","id":725,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"SUGO International Racing Course","car":"Toyota Prius Z Plug-in Hybrid '23","tyres":"CS","lead":103987,"leader":"sirvia","players":9012,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-a-sugo-international-racing-course/725"},
-    {"type":"B","id":726,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"Red Bull Ring","car":"Gr.4","tyres":"RM","lead":95978,"leader":"P. Takács","players":34057,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-b-red-bull-ring/726"},
-    {"type":"C","id":727,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"Autumn Ring — West","car":"Gr.3","tyres":"RS","lead":140027,"leader":"Antonio Santos","players":32957,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-c-autumn-ring-west/727"}
+    {"type":"A","id":725,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"SUGO International Racing Course","car":"Toyota Prius Z Plug-in Hybrid '23","tyres":"CS","lead":103987,"leader":"sirvia","players":12083,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-a-sugo-international-racing-course/725"},
+    {"type":"B","id":726,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"Red Bull Ring","car":"Gr.4","tyres":"RM","lead":95916,"leader":"P. Takács","players":44735,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-b-red-bull-ring/726"},
+    {"type":"C","id":727,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"Autumn Ring — West","car":"Gr.3","tyres":"RS","lead":140027,"leader":"Antonio Santos","players":41496,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-c-autumn-ring-west/727"}
   ],
   times: {
-    "Wilson_TheFirst": {"C":{"ms":142212,"time":"02:22.212","pos":375,"posPT":7,"car":"HRC Prelude Gr.3"}},
-    "KajuNN": {"C":{"ms":141867,"time":"02:21.867","pos":351,"posPT":5,"car":"HRC Prelude Gr.3"}},
-    "SemDestino75": {"B":{"ms":98673,"time":"01:38.673","pos":980,"posPT":10,"car":"Mazda Atenza Gr.4"}}
+    "Wilson_TheFirst": {"C":{"ms":142095,"time":"02:22.095","pos":594,"posPT":8,"car":"HRC Prelude Gr.3"},"B":{"ms":96844,"time":"01:36.844","pos":240,"posPT":7,"car":"Mazda Atenza Gr.4"}},
+    "KajuNN": {"C":{"ms":141867,"time":"02:21.867","pos":443,"posPT":5,"car":"HRC Prelude Gr.3"}},
+    "SemDestino75": {"B":{"ms":98673,"time":"01:38.673","pos":5689,"posPT":111,"car":"Mazda Atenza Gr.4"}}
   },
   history: [
     { week: 51, year: 2026,
