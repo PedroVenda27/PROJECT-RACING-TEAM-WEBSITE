@@ -9,10 +9,10 @@
    ===================================================================== */
 const EDGE_DAILIES = {
   updated: "2026-12-27",
-  updatedAt: "2026-12-27T16:15:00+00:00",
+  updatedAt: "2026-12-27T17:07:00+00:00",
   races: [
-    {"type":"A","id":725,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"SUGO International Racing Course","car":"Toyota Prius Z Plug-in Hybrid '23","tyres":"CS","lead":103987,"leader":"sirvia","players":14087,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-a-sugo-international-racing-course/725"},
-    {"type":"B","id":726,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"Red Bull Ring","car":"Gr.4","tyres":"RM","lead":95901,"leader":"ORT_D.Marques","players":50435,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-b-red-bull-ring/726"},
+    {"type":"A","id":725,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"SUGO International Racing Course","car":"Toyota Prius Z Plug-in Hybrid '23","tyres":"CS","lead":103987,"leader":"sirvia","players":14113,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-a-sugo-international-racing-course/725"},
+    {"type":"B","id":726,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"Red Bull Ring","car":"Gr.4","tyres":"RM","lead":95901,"leader":"ORT_D.Marques","players":50445,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-b-red-bull-ring/726"},
     {"type":"C","id":727,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"Autumn Ring — West","car":"Gr.3","tyres":"RS","lead":140025,"leader":"J. Serrano","players":45687,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-c-autumn-ring-west/727"}
   ],
   times: {
