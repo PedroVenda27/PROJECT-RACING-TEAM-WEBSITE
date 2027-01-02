@@ -9,11 +9,11 @@
    ===================================================================== */
 const EDGE_DAILIES = {
   updated: "2027-01-02",
-  updatedAt: "2027-01-02T11:07:00+00:00",
+  updatedAt: "2027-01-02T13:04:00+00:00",
   races: [
-    {"type":"A","id":729,"week":53,"year":2026,"from":"2026-12-28 08:00:00","to":"2027-01-04 07:59:59","track":"Mount Panorama Circuit","car":"Gr.4","tyres":"RM","lead":133138,"leader":"おさかな","players":34110,"url":"https://www.dg-edge.com/events/dailies/week-53-2026-race-a-mount-panorama-circuit/729"},
-    {"type":"B","id":730,"week":53,"year":2026,"from":"2026-12-28 08:00:00","to":"2027-01-04 07:59:59","track":"WeatherTech Raceway Laguna Seca","car":"Gr.3","tyres":"RM","lead":80278,"leader":"K.Ishino","players":49372,"url":"https://www.dg-edge.com/events/dailies/week-53-2026-race-b-weathertech-raceway-laguna-seca/730"},
-    {"type":"C","id":731,"week":53,"year":2026,"from":"2026-12-28 08:00:00","to":"2027-01-04 07:59:59","track":"Dragon Trail — Seaside","car":"Gr.2","tyres":"RH, RM","lead":84820,"leader":"S.Spallanzani","players":40598,"url":"https://www.dg-edge.com/events/dailies/week-53-2026-race-c-dragon-trail-seaside/731"}
+    {"type":"A","id":729,"week":53,"year":2026,"from":"2026-12-28 08:00:00","to":"2027-01-04 07:59:59","track":"Mount Panorama Circuit","car":"Gr.4","tyres":"RM","lead":133138,"leader":"おさかな","players":34127,"url":"https://www.dg-edge.com/events/dailies/week-53-2026-race-a-mount-panorama-circuit/729"},
+    {"type":"B","id":730,"week":53,"year":2026,"from":"2026-12-28 08:00:00","to":"2027-01-04 07:59:59","track":"WeatherTech Raceway Laguna Seca","car":"Gr.3","tyres":"RM","lead":80278,"leader":"K.Ishino","players":49382,"url":"https://www.dg-edge.com/events/dailies/week-53-2026-race-b-weathertech-raceway-laguna-seca/730"},
+    {"type":"C","id":731,"week":53,"year":2026,"from":"2026-12-28 08:00:00","to":"2027-01-04 07:59:59","track":"Dragon Trail — Seaside","car":"Gr.2","tyres":"RH, RM","lead":84820,"leader":"S.Spallanzani","players":40611,"url":"https://www.dg-edge.com/events/dailies/week-53-2026-race-c-dragon-trail-seaside/731"}
   ],
   times: {
     "pandafrass": {"B":{"ms":81232,"time":"01:21.232","pos":290,"posPT":3,"car":"BMW M6 GT3 Sprint Model '16"},"A":{"ms":133975,"time":"02:13.975","pos":28,"posPT":4,"car":"Mazda Atenza Gr.4"}},
