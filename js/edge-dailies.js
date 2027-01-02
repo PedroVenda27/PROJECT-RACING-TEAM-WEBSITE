@@ -8,19 +8,34 @@
    history: semanas anteriores { week, year, races, times }, mais recente primeiro
    ===================================================================== */
 const EDGE_DAILIES = {
-  updated: "2026-12-28",
-  updatedAt: "2026-12-28T00:07:00+00:00",
+  updated: "2027-01-02",
+  updatedAt: "2027-01-02T10:05:00+00:00",
   races: [
-    {"type":"A","id":725,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"SUGO International Racing Course","car":"Toyota Prius Z Plug-in Hybrid '23","tyres":"CS","lead":103987,"leader":"sirvia","players":14227,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-a-sugo-international-racing-course/725"},
-    {"type":"B","id":726,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"Red Bull Ring","car":"Gr.4","tyres":"RM","lead":95852,"leader":"ORT_D.Marques","players":50502,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-b-red-bull-ring/726"},
-    {"type":"C","id":727,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"Autumn Ring — West","car":"Gr.3","tyres":"RS","lead":140025,"leader":"J. Serrano","players":45743,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-c-autumn-ring-west/727"}
+    {"type":"A","id":729,"week":53,"year":2026,"from":"2026-12-28 08:00:00","to":"2027-01-04 07:59:59","track":"Mount Panorama Circuit","car":"Gr.4","tyres":"RM","lead":133138,"leader":"おさかな","players":34098,"url":"https://www.dg-edge.com/events/dailies/week-53-2026-race-a-mount-panorama-circuit/729"},
+    {"type":"B","id":730,"week":53,"year":2026,"from":"2026-12-28 08:00:00","to":"2027-01-04 07:59:59","track":"WeatherTech Raceway Laguna Seca","car":"Gr.3","tyres":"RM","lead":80278,"leader":"K.Ishino","players":49365,"url":"https://www.dg-edge.com/events/dailies/week-53-2026-race-b-weathertech-raceway-laguna-seca/730"},
+    {"type":"C","id":731,"week":53,"year":2026,"from":"2026-12-28 08:00:00","to":"2027-01-04 07:59:59","track":"Dragon Trail — Seaside","car":"Gr.2","tyres":"RH, RM","lead":84820,"leader":"S.Spallanzani","players":40587,"url":"https://www.dg-edge.com/events/dailies/week-53-2026-race-c-dragon-trail-seaside/731"}
   ],
   times: {
-    "Wilson_TheFirst": {"C":{"ms":142095,"time":"02:22.095","pos":692,"posPT":13,"car":"HRC Prelude Gr.3"},"B":{"ms":96290,"time":"01:36.290","pos":32,"posPT":3,"car":"Mazda Atenza Gr.4"}},
-    "KajuNN": {"C":{"ms":141867,"time":"02:21.867","pos":515,"posPT":9,"car":"HRC Prelude Gr.3"}},
-    "SemDestino75": {"B":{"ms":98644,"time":"01:38.644","pos":6360,"posPT":126,"car":"Mazda Atenza Gr.4"}}
+    "pandafrass": {"B":{"ms":81232,"time":"01:21.232","pos":290,"posPT":3,"car":"BMW M6 GT3 Sprint Model '16"},"A":{"ms":133975,"time":"02:13.975","pos":28,"posPT":4,"car":"Mazda Atenza Gr.4"}},
+    "Wilson_TheFirst": {"A":{"ms":135094,"time":"02:15.094","pos":439,"posPT":13,"car":"Mazda Atenza Gr.4"}},
+    "SemDestino75": {"B":{"ms":83192,"time":"01:23.192","pos":7116,"posPT":110,"car":"HRC Prelude Gr.3"}},
+    "RafaelAgostinh44": {"C":{"ms":85467,"time":"01:25.467","pos":277,"posPT":6,"car":"Honda NSX CONCEPT-GT '16"},"B":{"ms":81193,"time":"01:21.193","pos":282,"posPT":2,"car":"HRC Prelude Gr.3"}},
+    "granadas10": {"C":{"ms":88020,"time":"01:28.020","pos":12280,"posPT":229,"car":"Honda NSX CONCEPT-GT '16"},"B":{"ms":83152,"time":"01:23.152","pos":6857,"posPT":104,"car":"Subaru BRZ GT300 '21"}},
+    "KajuNN": {"C":{"ms":85631,"time":"01:25.631","pos":461,"posPT":12,"car":"Nissan GT-R NISMO GT500 '16"},"B":{"ms":81234,"time":"01:21.234","pos":315,"posPT":4,"car":"BMW M6 GT3 Sprint Model '16"}},
+    "mattifroskes": {"C":{"ms":87650,"time":"01:27.650","pos":9577,"posPT":177,"car":"Honda NSX CONCEPT-GT '16"},"A":{"ms":137514,"time":"02:17.514","pos":4066,"posPT":85,"car":"Dodge Viper Gr.4"}}
   },
   history: [
+    { week: 52, year: 2026,
+      races: [
+        {"type":"A","id":725,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"SUGO International Racing Course","car":"Toyota Prius Z Plug-in Hybrid '23","tyres":"CS","lead":103987,"leader":"sirvia","players":14227,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-a-sugo-international-racing-course/725"},
+        {"type":"B","id":726,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"Red Bull Ring","car":"Gr.4","tyres":"RM","lead":95852,"leader":"ORT_D.Marques","players":50502,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-b-red-bull-ring/726"},
+        {"type":"C","id":727,"week":52,"year":2026,"from":"2026-12-21 08:00:00","to":"2026-12-28 07:59:59","track":"Autumn Ring — West","car":"Gr.3","tyres":"RS","lead":140025,"leader":"J. Serrano","players":45743,"url":"https://www.dg-edge.com/events/dailies/week-52-2026-race-c-autumn-ring-west/727"}
+      ],
+      times: {
+        "Wilson_TheFirst": {"C":{"ms":142095,"time":"02:22.095","pos":692,"posPT":13,"car":"HRC Prelude Gr.3"},"B":{"ms":96290,"time":"01:36.290","pos":32,"posPT":3,"car":"Mazda Atenza Gr.4"}},
+        "KajuNN": {"C":{"ms":141867,"time":"02:21.867","pos":515,"posPT":9,"car":"HRC Prelude Gr.3"}},
+        "SemDestino75": {"B":{"ms":98644,"time":"01:38.644","pos":6360,"posPT":126,"car":"Mazda Atenza Gr.4"}}
+      } },
     { week: 51, year: 2026,
       races: [
         {"type":"A","id":719,"week":51,"year":2026,"from":"2026-12-14 08:00:00","to":"2026-12-21 07:59:59","track":"Autumn Ring","car":"BMW M5 '05","tyres":"SH","lead":83584,"leader":"AT__1826","players":23340,"url":"https://www.dg-edge.com/events/dailies/week-51-2026-race-a-autumn-ring/719"},
